@@ -1,0 +1,125 @@
+<div class="mb-24">
+  <ng-template #tipContent >
+    <div class="tooltip-content" [innerHTML]="'home.bubbles.activePersonalGroup.totalActivatedAsk' | translate "></div>
+  </ng-template>
+    <app-bubble-group-template [Titulo]="'home.bubbles.activePersonalGroup.title' | translate"  (onOpen)="open()" [TagComponent]="this.tagComponent">
+      <ng-container value>
+        <div class="flex-vr g-6">
+            <span class="s-16 bold"> {{ statusTotal() }}</span>
+          </div>
+      </ng-container>
+        <ng-container body>
+
+          <!--<ul ngbNav #navActivas="ngbNav" class="nav-tabs" [style.display]="this.authService.isAndinoCountry() ? 'flex' : 'none'">-->
+          <ul ngbNav #navActivas="ngbNav" class="nav-tabs">
+            <li ngbNavItem>
+              <button ngbNavLink (click)="eventClickAccordionActivasPorActividad()">{{"seguimiento.activasGrupoPersonal.textoTab01" | translate}}</button>
+              <ng-template ngbNavContent>
+
+                <div class="card mb-16">
+
+                  <div class="flex-sw mb-24">
+                    <div>
+                      {{'home.bubbles.activePersonalGroup.retained' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.reactiveGrpCnt ? this.detalleService?.detail?.reactiveGrpCnt :0}}
+                    </div>
+                  </div>
+                  <div class="flex-sw mb-24">
+                    <div>
+                      {{'home.bubbles.activePersonalGroup.reactivated' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.repeatGrpCnt ? this.detalleService?.detail?.repeatGrpCnt :0 }}
+                    </div>
+                  </div>
+                  <div class="flex-sw">
+                    <div>
+                      {{'home.bubbles.activePersonalGroup.firstOrders' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.ppedGrpCnt ? this.detalleService?.detail?.ppedGrpCnt :0}}
+                    </div>
+                  </div>
+
+                </div>
+              </ng-template>
+            </li>
+            <li ngbNavItem>
+              <button ngbNavLink (click)="eventClickAccordionActivasPorNiveles()">{{"seguimiento.activasGrupoPersonal.textoTab02" | translate}}</button>
+              <ng-template ngbNavContent>
+                <div class="card mb-16">
+                  <div class="flex-sw  mb-16">
+                    <div>
+                      {{'seguimiento.CNS' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.statusCNSCnt}}
+                    </div>
+                  </div>
+                  <div class="flex-sw  mb-16">
+                    <div>
+                      {{'seguimiento.CEM' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.statusCEMCnt}}
+                    </div>
+                  </div>
+                  <div class="flex-sw  mb-16">
+                    <div>
+                      {{'seguimiento.CEMSenior' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.statusCEMSCnt}}
+                    </div>
+                  </div>
+                  <div class="flex-sw  ">
+                    <div>
+                      {{'seguimiento.ASP' | translate}}
+                    </div>
+                    <div>
+                      {{this.detalleService?.detail?.statusASPCnt}}
+                    </div>
+                  </div>
+                </div>
+              </ng-template>
+            </li>
+          </ul>
+          <div [ngbNavOutlet]="navActivas"></div>
+          <div class="desk">
+          <div class="card bg-gray">
+            <div class="flex-sw ">
+              <div>
+              {{'home.bubbles.activePersonalGroup.totalActivated' | translate }}
+            </div>
+            <div>
+               <img loading="lazy"  [ngbTooltip]="tipContent"  tooltipClass="tooltip-activas-gp"  placement="bottom"  src="../../../../../assets/v2/icons/icon-ask-filled.svg"/> {{ statusTotal() }}
+            </div>  
+          </div>
+          </div>
+        </div>
+          <div class="mob">
+          <div class="card bg-gray">
+            <div class="flex-sw ">
+              <div>
+              {{'home.bubbles.activePersonalGroup.totalActivated' | translate }}
+            </div>
+            <div>
+               <img loading="lazy"  [ngbTooltip]="tipContent"  tooltipClass="tooltip-activas-gp" placement="bottom" triggers="click:blur"  src="../../../../../assets/v2/icons/icon-ask-filled.svg"/> {{ statusTotal() }}
+            </div>  
+          </div>
+          </div>
+          </div>
+
+          <div *ngIf="this.urlredirect!=''" style="padding:7px;">
+              <div class="row">
+                  <a class="btn-v2 secondary medium mb-8" href="{{this.urlredirect}}">
+                  Ver Reporte
+                  </a>
+              </div>
+          </div>
+
+        </ng-container>
+    </app-bubble-group-template>
+</div>

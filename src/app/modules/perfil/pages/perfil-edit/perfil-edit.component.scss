@@ -1,0 +1,39 @@
+.ggp-v3 .row {
+  margin-right: -20px;
+  margin-left: -20px;
+}
+
+.ggp-v3 .row > * {
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+
+:host{
+
+
+  .cursor-pointer{
+    cursor: pointer;
+  }
+  .back-hover:hover{
+    cursor: pointer;
+    background-color: #75777c42;
+    border-radius: 2px;
+
+  }
+  .pr-top-1{
+    top: 20px;  
+  }
+  
+  @media (hover: hover) { 
+    .btn-primary:hover{
+      color:#fff;
+      background-color: #75777C !important;
+      border: 1px solid #75777C !important;
+    }
+  }
+
+  .icon-control-position-email {
+    top: 20px ! important; // Si tiene esta clase adicional, cambia el top
+  }
+}

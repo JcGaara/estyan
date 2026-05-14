@@ -1,0 +1,29 @@
+
+.login-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.login-wrap .content{
+    flex:1;
+}
+
+header .brand img {
+    width: 120px;
+}
+
+header  .top-bar .container {
+    display: flex;
+    justify-content: center;
+}
+
+.login-container{
+    padding: 64px 0;
+}
+
+.centerRc{
+    
+    display: grid;
+    justify-content: center;
+
+}

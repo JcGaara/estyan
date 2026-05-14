@@ -1,0 +1,390 @@
+<!-- TABS -->
+@if (type() === "tabs" || type() === 'all') {
+<section style="display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0px; margin-bottom: 24px;">
+  @for (item of [1,1,1]; track $index) {
+  <section>
+    <section style="display: flex; justify-content: center; margin-bottom: 8px;">
+      <div class="skel-bold" style="--skel-width: 30px;"></div>
+    </section>
+    <div class="skel-bold" style="--skel-width: 100%; --skel-height: 4px;"></div>
+  </section>
+  }
+</section>
+}
+
+<!-- CARD DE VENTAS -->
+@if(viewCamp()) {
+@if (type() === 'ventas' || type() === 'all') {
+<div class="ske_card ske_venta">
+  <div class="ske_venta-desk">
+    <div class="ske_venta-desk-items">
+      @for (item of [1,1,1]; track $index) {
+      <div class="ske_venta-desk-items-value">
+        <div class="skel-bold" style="--skel-width: 92px;"></div>
+        <div class="skel-bold" style="--skel-width: 114px;"></div>
+      </div>
+      }
+    </div>
+    <div class="skel-bold" style="--skel-width: 128px; --skel-height: 32px;"></div>
+  </div>
+  <div class="ske_venta-mobi">
+    <section class="ske_venta-mobi-item1">
+      <section class="ske_venta-mobi-item1-sub1">
+        <div class="skel-bold" style="--skel-width: 99px;"></div>
+        <div class="skel-bold" style="--skel-width: 148px; --skel-height: 26px;"></div>
+      </section>
+      <section class="ske_venta-mobi-item1-sub2">
+        <div class="skel-bold" style="--skel-width: 149px;"></div>
+        <div class="skel-bold" style="--skel-width: 149px;"></div>
+      </section>
+    </section>
+    <section class="ske_venta-mobi-item2">
+      <div class="skel-bold" style="--skel-width: 73px; --skel-height: 32px;"></div>
+    </section>
+  </div>
+</div>
+}
+} @else {
+@if (type() === 'ventas' || type() === 'all') {
+<div class="ske_card ske_venta_det">
+  <div class="ske_venta_det-desk">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div class="skel-bold" style="--skel-width: 92px;"></div>
+        <div class="skel-bold" style="--skel-width: 75px;"></div>
+        <div class="skel-bold" style="--skel-width: 75px;"></div>
+      </div>
+      <div class="skel-bold" style="--skel-width: 64px;"></div>
+    </div>
+  </div>
+  <div class="ske_venta_det-mobi">
+    <div style="display: flex; justify-content: space-between;">
+      <div style="display: flex; gap: 12px; flex-direction: column;">
+        <div class="skel-bold" style="--skel-width: 99px;"></div>
+        <div class="skel-bold" style="--skel-width: 148px; --skel-height: 26px;"></div>
+      </div>
+      <div style="align-self: flex-end;">
+        <div class="skel-bold" style="--skel-width: 73px; --skel-height: 32px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+}
+
+<!-- CARD DE ACTIVAS -->
+@if (type() === 'activas' || (type() === 'all' && viewCamp())) {
+<div class="ske_card ske_indi">
+  <div class="ske_indi-headdesk">
+    <div class="skel-regular-circle" style="--skel-height: 32px;"></div>
+    <div class="skel-regular" style="--skel-width: 286px;"></div>
+  </div>
+  <div class="ske_indi-headmobi">
+    <div class="ske_indi-headmobi-info">
+      <div class="skel-regular-circle" style="--skel-height: 30px;"></div>
+      <div class="ske_indi-headmobi-info-list">
+        <div class="skel-regular" style="--skel-width: 116px;"></div>
+        <div class="skel-regular" style="--skel-width: 127px;"></div>
+      </div>
+    </div>
+    <div class="skel-regular-circle" style="--skel-height: 16px;"></div>
+  </div>
+  <div class="ske_indi-main">
+    @for (item of [1,1,1]; track $index) {
+    <div class="ske_indi-main-item">
+      <div class="ske_indi-main-item-card">
+        <div class="skel-regular" style="--skel-width: 87px;"></div>
+        <div class="skel-regular" style="--skel-width: 71px;"></div>
+      </div>
+      <div class="skel-regular-circle" style="--skel-height: 16px;"></div>
+    </div>
+    }
+  </div>
+</div>
+}
+
+<!-- CARD DE GANAMAS -->
+@if(viewCamp()) {
+@if (type() === 'ganamas' || type() === 'all') {
+<div class="ske_card ske_gana">
+  <div class="ske_gana-headdesk">
+    <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+    <div class="skel-bold" style="--skel-width: 128px;"></div>
+  </div>
+  <div class="ske_gana-headmobi">
+    <div class="ske_gana-headmobi-item1">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </div>
+    <div class="ske_gana-headmobi-item1">
+      <div class="skel-bold" style="--skel-width: 49px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </div>
+  </div>
+  <div class="ske_gana-info">
+    <div class="skel-bold" style="--skel-width: 123px;"></div>
+    <div class="ske_gana-info-items">
+      <div class="skel-bold" style="--skel-width: 290px;"></div>
+      <div class="skel-bold" style="--skel-width: 290px;"></div>
+    </div>
+  </div>
+  <div class="ske_gana-foot"></div>
+</div>
+}
+}@else {
+@if (type() === 'ganamas' || type() === 'all') {
+<section class="ske_card ske_desk">
+  <div>
+    <div style="display: flex; gap: 12px; align-items: center; padding-bottom: 12px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </div>
+    <div style="display: flex; gap: 12px; padding-top: 24px; padding-bottom: 12px;">
+      @for (item of [1,1,1]; track $index) {
+      <div style="border-radius: 24px; overflow: hidden;">
+        <div class="skel-bold-card" style="--skel-width: 224px; --skel-height: 221px;"></div>
+        <div style="background-color: white; height: 177px;"></div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="ske_card ske_mobi">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 13px;">
+      <div class="skel-bold" style="--skel-width: 49px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </div>
+  </div>
+</section>
+}
+}
+
+<!-- CARD DE CUADRANTE -->
+@if (viewCamp()) {
+@if (type() === 'cuadrante' || type() === 'all') {
+<section class="ske_card ske_desk">
+  <section style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px;">
+    <section style="display: flex; align-items: center; gap: 12px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </section>
+    <div class="skel-bold" style="--skel-width: 207px;"></div>
+  </section>
+  <section style="display: flex; gap: 96px; padding: 24px 0px;">
+    <div class="skel-bold" style="--skel-width: 224px;"></div>
+    <div class="skel-bold" style="--skel-width: 224px;"></div>
+  </section>
+</section>
+
+<section class="ske_card ske_mobi">
+  <section style="display: flex; justify-content: space-between; align-items: center;">
+    <section style="display: flex; align-items: center; gap: 12px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 71px;"></div>
+    </section>
+    <section style="display: flex; gap: 13px; align-items: center;">
+      <div class="skel-bold" style="--skel-width: 49px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </section>
+  </section>
+</section>
+}
+}
+
+<!-- CARD DE MOROSIDAD -->
+@if (viewCamp()) {
+@if (type() === 'morosidad' || type() === 'all') {
+<div class="ske_card ske_moro">
+  <div class="ske_moro-headdesk">
+    <div class="ske_moro-headdesk-item1">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </div>
+    <div class="skel-bold" style="--skel-width: 87px;"></div>
+  </div>
+  <div class="ske_moro-headmobi">
+    <div class="ske_moro-headmobi-item1">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </div>
+    <div class="ske_moro-headmobi-item1">
+      <div class="skel-bold" style="--skel-width: 49px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </div>
+  </div>
+  <div class="ske_moro-info">
+    <div class="ske_moro-info-items">
+      @for (item of [1,1]; track $index) {
+      <div class="ske_moro-info-items-value">
+        <div class="skel-bold" style="--skel-width: 92px;"></div>
+        <div class="skel-bold" style="--skel-width: 114px;"></div>
+      </div>
+      }
+    </div>
+    <div class="skel-bold" style="--skel-width: 189px; --skel-height: 32px;"></div>
+  </div>
+  <div class="ske_moro-foot"></div>
+</div>
+}
+}@else {
+@if (type() === 'deuda' || type() === 'all') {
+<section class="ske_card ske_desk">
+  <div>
+    <div style="padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+        <div class="skel-bold" style="--skel-width: 128px;"></div>
+      </div>
+      <div class="skel-bold" style="--skel-width: 207px;"></div>
+    </div>
+    <div style="background-color: white; padding: 14px 32px; margin: 16px 0px; border-radius: 24px;">
+      <div class="skel-bold" style="--skel-width: 84px;"></div>
+    </div>
+    <div>
+      @for (item of [1,1]; track $index) {
+      <div style="padding: 24px 0px; padding-bottom: 12px; display: flex; justify-content: space-between;">
+        <div class="skel-bold" style="--skel-width: 224px;"></div>
+        <div class="skel-bold" style="--skel-width: 104px;"></div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="ske_card ske_mobi">
+  <section style="display: flex; justify-content: space-between; align-items: center;">
+    <section style="display: flex; align-items: center; gap: 12px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </section>
+    <section style="display: flex; gap: 13px; align-items: center;">
+      <div class="skel-bold" style="--skel-width: 49px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </section>
+  </section>
+</section>
+}
+}
+
+<!-- CARD DE CREDITO -->
+@if(viewCamp()) {
+@if (type() === 'credito' || type() === 'all') {
+<div class="ske_card ske_cred">
+  <div class="ske_cred-headdesk">
+    <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+    <div class="skel-bold" style="--skel-width: 128px;"></div>
+  </div>
+  <div class="ske_cred-headmobi">
+    <div class="ske_cred-headmobi-item1">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 69px;"></div>
+    </div>
+    <div class="ske_cred-headmobi-item1">
+      <div class="skel-bold" style="--skel-width: 78px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </div>
+  </div>
+  <div class="ske_cred-info">
+    <div class="skel-bold" style="--skel-width: 86px;"></div>
+    <div class="ske_cred-info-items">
+      @for (item of [1,1]; track $index) {
+      <div class="skel-bold" style="--skel-width: 114px;"></div>
+      }
+    </div>
+  </div>
+  <div class="ske_cred-foot"></div>
+</div>
+}
+}@else {
+@if (type() === 'credito' || type() === 'all') {
+<section class="ske_card ske_desk">
+  <div>
+    <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 12px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 128px;"></div>
+    </div>
+    <div style="padding-top: 24px; padding-bottom: 24px;">
+      <div class="skel-bold" style="--skel-width: 112px;"></div>
+      <div style="display: flex; gap: 96px; align-items: center; padding-top: 24px;">
+        <div class="skel-bold" style="--skel-width: 224px;"></div>
+        <div class="skel-bold" style="--skel-width: 224px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ske_card ske_mobi">
+  <section style="display: flex; justify-content: space-between; align-items: center;">
+    <section style="display: flex; align-items: center; gap: 12px;">
+      <div class="skel-bold-circle" style="--skel-height: 32px;"></div>
+      <div class="skel-bold" style="--skel-width: 69px;"></div>
+    </section>
+    <section style="display: flex; gap: 13px; align-items: center;">
+      <div class="skel-bold" style="--skel-width: 78px;"></div>
+      <div class="skel-bold-circle" style="--skel-height: 17px;"></div>
+    </section>
+  </section>
+</section>
+}
+}
+
+<!-- CARD DE GANANCIA -->
+@if (type() === 'ganancia' || type() === 'all') {
+<div class="ske_card ske_gananc">
+  <div class="ske_gananc-headdesk">
+    <div class="skel-regular" style="--skel-width: 248px;"></div>
+    <div class="ske_gananc-headdesk-item">
+      <div class="skel-regular" style="--skel-width: 114px;"></div>
+      <div class="skel-regular" style="--skel-width: 110px; --skel-height: 32px;"></div>
+    </div>
+  </div>
+  <div class="ske_gananc-headmobi">
+    <div class="ske_gananc-headmobi-item1">
+      <div class="skel-regular" style="--skel-width: 203px;"></div>
+      <div class="skel-regular-circle" style="--skel-height: 17px;"></div>
+    </div>
+    <div class="ske_gananc-headmobi-item2">
+      <div class="skel-regular" style="--skel-width: 103px;"></div>
+      <div class="skel-regular" style="--skel-width: 93px; --skel-height: 32px;"></div>
+    </div>
+  </div>
+  <div class="ske_gananc-main">
+    <div class="skel-bold" style="--skel-width: 256px;"></div>
+    <div class="ske_gananc-main-items">
+      @for (item of [1,1,1]; track $index) {
+      <div class="ske_gananc-main-items-value">
+        <div class="skel-bold" style="--skel-width: 136px;"></div>
+        <div class="skel-bold" style="--skel-width: 101px;"></div>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+}
+
+<!-- CARD DE CONSULTORAS PRODUCTIVAS -->
+@if(viewCamp()) {
+@if (type() === 'productiva' || type() === 'all') {
+<div class="ske_card ske_prod">
+  <div class="ske_prod-desk">
+    <div class="skel-regular" style="--skel-width: 188px;"></div>
+    <div class="skel-regular" style="--skel-width: 116px;"></div>
+    <div class="skel-regular" style="--skel-width: 368px;"></div>
+  </div>
+
+  <div class="ske_prod-mobi">
+    <div class="ske_prod-mobi-item1">
+      <div class="skel-regular" style="--skel-width: 222px;"></div>
+      <div class="skel-regular" style="--skel-width: 60px;"></div>
+    </div>
+    <div class="ske_prod-mobi-item2">
+      <div class="skel-regular" style="--skel-width: 185px;"></div>
+      <div class="skel-regular" style="--skel-width: 185px;"></div>
+    </div>
+  </div>
+</div>
+}
+}

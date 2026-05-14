@@ -1,0 +1,208 @@
+header {
+  min-height: 80px;
+}
+
+header .top-bar {
+  padding: 0;
+  position: fixed;
+  width: 100vw;
+  background-color: #fff;
+  box-shadow: none;
+  z-index: 1086;
+  min-height: 64px;
+  border-bottom: 1px solid #F3F3F3;
+  height: 80px;
+}
+
+
+header .top-bar #btn-menu .menu-title {
+  display: block;
+}
+
+header .top-bar #place-order {
+  display: block;
+}
+
+header .top-bar .user-options {
+  display: block;
+}
+
+header .nav-bar {
+  position: fixed;
+  top: 80px;
+  left: -100%;
+  background-color: #fff;
+  width: 320px;
+  z-index: 1085;
+  transition: all 0.3s;
+  opacity: 0;
+  bottom: 0;
+  scrollbar-width: none; /* 🔹 Oculta scroll en Firefox */
+  -ms-overflow-style: none; /* 🔹 Oculta scroll en IE y Edge antiguo */
+}
+
+
+header .nav-bar::-webkit-scrollbar {
+  display: none; /* 🔹 Oculta scroll en Chrome, Safari y Edge moderno */
+}
+
+header .navbar-header-card {
+  display: none;
+}
+
+header .navbar-content.body {
+  display: block;
+  padding-top: 24px;
+}
+
+header .navbar-content a {
+  text-decoration: none;
+  padding: 16px 24px 16px 64px;
+  display: block;
+  border-bottom: 0;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+header .navbar-footer {
+  display: none !important;
+}
+
+.top-bar .dropdown-menu {
+  width: 200px;
+  border-radius: 0 0 8px 8px !important;
+  transform: translate(0px, 63px) !important;
+}
+
+header .top-bar .container.header-container {
+  padding: 18px 60px;
+  min-height: 80px;
+ }
+
+header .top-bar .new-icon {
+  width: 24px;
+  height: 24px;
+  margin: 0 !important;
+}
+
+header .top-bar .dropdown-menu a .nav-item-content,
+header .top-bar .dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#divNavBar .app-menu-group.nav-dropdown {
+  display: block;
+}
+
+#divNavBar .app-menu-group.nav-accordion {
+  display: none;
+}
+
+.btn-place-order {
+  display: inline-block;
+  padding: 10px 24px;
+  justify-content: center;
+  align-items: center;
+  gap: var(--Inline---Vertical-Nano, 8px);
+  align-self: stretch;
+  border-radius: 24px;
+  height: 44px;
+}
+
+@media only screen and (max-width: 1023px) {
+  header {
+    min-height: 64px;
+
+  }
+
+  header .top-bar {
+    padding: 0;
+    position: fixed;
+    width: 100vw;
+    background-color: #fff;
+    box-shadow:none;
+    z-index: 1085;
+    min-height: 64px;
+    border-bottom: 1px solid #F3F3F3;
+    height: 64px;
+  }
+
+  .btn-place-order {
+    display: block;
+    padding: 12px 24px;
+    justify-content: center;
+    align-items: center;
+    gap: var(--Inline---Vertical-Nano, 8px);
+    align-self: stretch;
+    border-radius: 4px;
+  }
+
+  header .top-bar .container.header-container,
+  header .top-bar .header-container {
+    padding: 16px 24px;
+    width: 100% !important;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    min-height: 64px;
+  }
+
+  header .nav-bar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    background-color: #fff;
+    max-width: 100%;
+    width: 320px;
+    z-index: 1086;
+    transition: all 0.3s;
+    opacity: 0;
+    bottom: 0;
+    overflow-y: auto;
+  }
+
+  header .navbar-content.body {
+    display: block;
+    padding-top: 241px;
+  
+  }
+
+  header .navbar-content a {
+    text-decoration: none;
+    padding: 16px 24px;
+    display: block;
+    border-bottom: 0;
+    background-color: #fff;
+    cursor: pointer;
+  }
+
+  header .navbar-footer {
+    display: block !important;
+  }
+
+  header .top-bar #btn-menu .menu-title {
+    display: none;
+  }
+
+  header .top-bar #place-order {
+    display: none;
+  }
+
+  header .navbar-header-card {
+    display: block;
+  }
+
+  header .top-bar .user-options {
+    display: none;
+  }
+
+  #divNavBar .app-menu-group.nav-dropdown {
+    display: none;
+  }
+
+  #divNavBar .app-menu-group.nav-accordion {
+    display: block;
+  }
+}

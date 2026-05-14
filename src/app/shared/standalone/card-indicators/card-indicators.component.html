@@ -1,0 +1,48 @@
+<article class="accordion card-indicators">
+  <header class="head">
+    <section class="head-info">
+      <img class="head-info-img" src="cards/activas.png" alt="Activas">
+      <section class="head-info-title" [class.notmeta]="!isShowMeta()">
+        <section class="head-info-title-activa">
+          <p class="head-info-title-activa-value">{{'home.bubbles.activePersonalGroup.title' | translate}}: {{ activasTotal() }}</p>
+          <app-icon class="head-info-title-activa-icon" name="icon-ask" color="#FFF" [size]="24" [class.showmeta]="isShowMeta()" [ngbTooltip]="infoTplActiva" tooltipClass="tooltip_activa_ref" triggers="click" placement="bottom"></app-icon>
+        </section>
+        @if (isShowMeta()) {
+          <section class="head-info-title-camp">
+            <p class="head-info-title-camp-value">{{'home.bubbles.activePersonalGroup.titleMeta' | translate}}: {{ inDataMeta()?.actives }}</p>
+            <app-icon class="head-info-title-camp-icon" name="icon-ask" color="#FFF" [size]="24"  [ngbTooltip]="infoTplActiva" tooltipClass="tooltip_activa_ref" triggers="click" placement="bottom"></app-icon>
+          </section>
+        }
+      </section>
+    </section>
+
+    <section class="indi_status indi_status-desktop">
+      <section class="indi_status-label">{{'home.bubbles.activePersonalGroup.titleStatus' | translate}}</section>
+      <section class="indi_status-value">{{'seguimiento.ASP' | translate}} {{inDataDetail().statusASPCnt}} - {{'seguimiento.CES' | translate}} {{inDataDetail().statusCEMSCnt}} - {{'seguimiento.CEM' | translate}} {{inDataDetail().statusCEMCnt}} - {{'seguimiento.CNS' | translate}} {{inDataDetail().statusCNSCnt}}</section>
+    </section>
+
+    <button class="accordion-button accordion-button-white head-btn" type="button" data-bs-toggle="collapse" data-bs-target="#indicadores"
+    aria-expanded="true" aria-controls="indicadores" style="margin-left: auto;"></button>
+  </header>
+  <div id="indicadores" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+    <div class="content accordion-body">
+      @let retained = 'home.bubbles.activePersonalGroup.retained' | translate;
+      @let reactivated = 'home.bubbles.activePersonalGroup.reactivated' | translate;
+      @let firstOrders = 'home.bubbles.activePersonalGroup.firstOrders' | translate;
+      <ynb-indicator [value]="inDataDetail().repeatGrpCnt || 0" [metaValue]="inDataMeta()?.retained || 0" [showMeta]="isShowMeta()" [showRedirect]="isRedirect()" [inUrlRedirect]="'/inicio/retener'" (onRedirect)="btnRedirectUrl($event, retained)" text="{{'home.bubbles.activePersonalGroup.retained' | translate}}" textMeta="{{'home.bubbles.activePersonalGroup.meta' | translate}}" textSuccess="{{'home.bubbles.activePersonalGroup.metaSucces' | translate}}"/>
+      <ynb-indicator [value]="inDataDetail().reactiveGrpCnt || 0" [metaValue]="inDataMeta()?.reactivated || 0" [showMeta]="isShowMeta()" [showRedirect]="isRedirect()" [inUrlRedirect]="'/inicio/reactivar'" (onRedirect)="btnRedirectUrl($event, reactivated)" text="{{'home.bubbles.activePersonalGroup.reactivated' | translate}}" textMeta="{{'home.bubbles.activePersonalGroup.meta' | translate}}" textSuccess="{{'home.bubbles.activePersonalGroup.metaSucces' | translate}}"/>
+      <ynb-indicator [value]="inDataDetail().ppedGrpCnt || 0" [metaValue]="inDataMeta()?.firstOrders || 0" [showMeta]="isShowMeta()" [showRedirect]="isRedirect()" [inUrlRedirect]="'/inicio/sin-primer-pedido'" (onRedirect)="btnRedirectUrl($event, firstOrders)" text="{{'home.bubbles.activePersonalGroup.firstOrders' | translate}}" textMeta="{{'home.bubbles.activePersonalGroup.meta' | translate}}" textSuccess="{{'home.bubbles.activePersonalGroup.metaSucces' | translate}}"/>
+    </div>
+    <section class="indi_status indi_status-mobile">
+      <section class="indi_status-label">{{'home.bubbles.activePersonalGroup.titleStatus' | translate}}</section>
+      <section class="indi_status-value">{{'seguimiento.ASP' | translate}} {{inDataDetail().statusASPCnt}} - {{'seguimiento.CES' | translate}} {{inDataDetail().statusCEMSCnt}} - {{'seguimiento.CEM' | translate}} {{inDataDetail().statusCEMCnt}} - {{'seguimiento.CNS' | translate}} {{inDataDetail().statusCNSCnt}}</section>
+    </section>
+  </div>
+</article>
+
+<ng-template #infoTplActiva>
+  <section class="tooltip-activa">
+    <p class="tooltip-activa-title">{{'home.bubbles.activePersonalGroup.askTitle' | translate}}</p>
+    <p class="tooltip-activa-content">{{'home.bubbles.activePersonalGroup.askContent' | translate}}</p>
+  </section>
+</ng-template>

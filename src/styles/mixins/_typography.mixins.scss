@@ -1,0 +1,27 @@
+@use 'sass:list';
+$font-sizes: xs, sm, md, lg, xl, 2xl;
+$font-weights: book, medium, demi, bold;
+
+@mixin text($size, $weight: null) {
+  @if list.index($font-sizes, $size)==null {
+    @error "Font size `#{$size}` no existe";
+  }
+
+  font-size: var(--font-size-#{$size});
+  line-height: var(--line-height-#{$size});
+  letter-spacing: 0.2px;
+
+  @if $weight {
+    @if list.index($font-weights, $weight)==null {
+      @error "Font weight `#{$weight}` no existe";
+    }
+
+    font-weight: var(--font-weight-#{$weight});
+    // font-family: 'Maison-Neue-Demi';
+  }
+
+  @else {
+    font-weight: var(--font-weight-book);
+    // font-family: 'Maison-Neue-Book';
+  }
+}

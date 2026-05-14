@@ -1,0 +1,38 @@
+@if(loadingData()) {
+<ynb-skeleton-campaing [type]="'productiva'" />
+} @else {
+<section class="card_prod">
+  <section class="card_prod-info">
+    <p class="card_prod-info-title">{{'home.bubbles.productivas.title' | translate}}: {{ dataShow().qtyActiveCurrent }}
+    </p>
+    @if (completeGoal()) {
+    <div class="card_prod-info-goalok">
+      <ynb-badge text="{{'home.bubbles.productivas.goalReached' | translate : {goal: dataShow().qtyActivePrevious} }}"
+        theme="success_border" />
+      <app-icon class="card_prod-info-goal-icon" name="icon-ask" [size]="20" *appTriggerResponsive="let valueTrigger"
+        [triggers]="valueTrigger" [ngbTooltip]="infoTplProd" placement="bottom" tooltipClass="tooltip_prod_ref"/>
+    </div>
+    } @else {
+    <p class="card_prod-info-goal">
+      {{'home.bubbles.productivas.goal' | translate : {goal: dataShow().qtyActivePrevious} }}
+      <app-icon class="card_prod-info-goal-icon" name="icon-ask" [size]="20" *appTriggerResponsive="let valueTrigger"
+        [triggers]="valueTrigger" [ngbTooltip]="infoTplProd" placement="bottom" tooltipClass="tooltip_prod_ref"/>
+    </p>
+    }
+    @if (showMessage()) {
+    <p class="card_prod-info-subtitle">{{'home.bubbles.productivas.description' | translate }}</p>
+    }
+  </section>
+  <section class="card_prod-image">
+    <div class="card_prod-image-img"></div>
+  </section>
+</section>
+
+<ng-template #infoTplProd>
+  <section class="tooltip-prod">
+    <p class="tooltip-prod-title">{{'home.bubbles.productivas.tooltipTitle' | translate }}</p>
+    <p class="tooltip-prod-content">{{'home.bubbles.productivas.tooltipContent' | translate : {percent:
+      dataShow().percentage} }}</p>
+  </section>
+</ng-template>
+}

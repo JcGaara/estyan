@@ -1,0 +1,78 @@
+.modal-premios-ganamas {
+    width: 976px;
+    max-width: 100%;
+}
+
+.modal-premios-ganamas h4 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+}
+
+.modal-premios-ganamas.width-small {
+  width: 348px;
+  max-width: 100%;
+}
+
+.modal-premios-ganamas.width-medium {
+  width: 662px;
+  max-width: 100%;
+}
+
+.modal-premios-ganamas .modal-header {
+    background-color: #F3F3F3;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 24px 24px 0 24px;
+    display: block;
+}
+
+.modal-premios-ganamas .modal-body {
+    padding: 16px 24px 24px 24px;
+    display: block;
+
+    background-color: #F3F3F3;
+}
+
+
+.modal-976 .modal-dialog {
+    width: 976px;
+    width: 100%;
+}
+
+.modal-premios-ganamas .tag.medium{
+    width: 120px;
+}
+
+.modal-premios-ganamas .nav-tabs-two.nav {
+  
+    justify-content: space-between;
+}
+
+
+
+@media only screen and (max-width: 1023px) {
+
+    .modal-premios-ganamas   .modal-body {
+        padding: 16px 0 24px 24px;
+        display: block;
+        background-color: #F3F3F3;
+    }
+
+    .modal-976 .modal-dialog{
+      display: block;
+    }
+
+    .modal-premios-ganamas.width-small {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .modal-premios-ganamas.width-medium {
+      width: 100%;
+      max-width: 100%;
+  }
+
+  }
+  

@@ -1,0 +1,73 @@
+<div class="content-area ggp-v2 inicio-ganador internal" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header mb-32" [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw page-title">
+                <h1 class="s-24 mb-8 bold">{{"home.cards.winningstart.title" | translate}}</h1>                
+            </div>
+            <div class="stick-content">
+
+                <div class=" mb-2">
+                    <div [innerHTML]=" 'home.cards.winningstart.descripcionTitleInicioGanadorInformativo' | translate " class="s-16"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="container">
+
+            <div class="mb-32 carrusel-inicio-ganador">
+                <owl-carousel-o [options]="customOptions">
+                    <ng-container *ngFor="let slide of getDataHome">
+                        <ng-template class="slide" carouselSlide [id]="slide.code!.toString()">
+                            
+                            
+                            <div class="card radius-8 s-16">
+                                
+                                    <div class="s-14 mb-16"> {{slide.campania | translate}}/{{getDataHome.length | translate}}</div>
+                                    <div class="s-16 mb-8" style="font-weight: bold;">{{this.getCampaniaLiteral(slide.campania) | translate}}</div>
+                                    <div class="s-16 mb-16" [innerHTML]="this.descripcionVentaInicioGanadorInformativo | translate: {currencySymbol:this.GetCurrencySymbol, minimalAmount:this.getMinimunAmountSales, orderNumber: getOrderNumberLiteral(slide.campania)} ">
+                                    </div>
+                                
+                                <div class="card s-16 mb-8">
+                                    <div class="winningstartproduct">
+                                        <div>
+                                            <div class="s-16 mb-8">{{slide.name | translate}}</div>
+                                            <div class="card valorizado s-16" style="font-weight: bold;">
+                                                {{this.valorizado | translate}}  <span class="s-16 bold">{{this.GetCurrencySymbol}} {{slide.valued}}</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div >
+                                            <figure>
+                                                 <img loading="lazy" [src]="homeService.currentcampaign ? this.productURL(slide.code): ''" (error)="reemplazarImagen($event)" class="image-produc">
+                                            </figure>
+                                        </div>
+                                    </div>
+      
+                                    
+                                </div>
+
+                                <div class="alert success info iconinfo mb-20 s-16" [innerHTML]=" this.getTextoRegalo(slide.campania) | translate ">
+                                    
+                                </div>
+
+                            </div>
+                            
+                        </ng-template>
+                    </ng-container>
+    
+                </owl-carousel-o>
+            </div>
+
+
+            <div class="card radius-16 s-16" [innerHTML]=" 'home.cards.winningstart.descripcionInicioGanadorInformativo' | translate ">
+            </div>
+        </div>
+    </div>
+</div>
+

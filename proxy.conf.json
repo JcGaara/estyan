@@ -1,0 +1,11 @@
+{
+    "/geoip": {
+      "target": "https://geolite.info",
+      "secure": true,
+      "changeOrigin": true,
+      "logLevel": "debug",
+      "pathRewrite": {
+        "^/geoip": ""
+      }
+    }
+  }

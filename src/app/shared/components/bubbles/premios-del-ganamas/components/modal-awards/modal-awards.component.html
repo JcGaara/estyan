@@ -1,0 +1,23 @@
+<section class="modal_awards">
+  <section class="modal-header modal_awards-head">
+    <section class="modal_awards-head-titles">
+      <p class="modal_awards-head-titles-title">{{'home.bubbles.ganamas.titleModal' | translate}}@if(isShowDosPoints()){:}</p>
+      @if(isShowTotal()) {
+        @let aux = isPlural() ? ('home.bubbles.ganamas.label_pl' | translate) : ('home.bubbles.ganamas.label' | translate);
+        <span class="modal_awards-head-titles-value">@if(isShowTextTotal()){Total:} {{ inAwardsSort.length }} {{ aux }} en {{inNameCampSelect}}</span>
+      }
+    </section>
+    <button type="button" class="btn-close modal_awards-head-close" aria-label="Close"
+      (click)="activeModal.dismiss()"></button>
+  </section>
+  @if(!isShowTotal()) {
+    <section class="modal_awards-extra">
+      <span class="modal_awards-extra-subtitle">@if(isShowTextTotal()){Total:} {{ inAwardsSort.length }} {{'home.bubbles.ganamas.label' | translate}}{{ isPlural() ? 's' : '' }} en {{inNameCampSelect}}</span>
+    </section>
+  }
+
+  <section class="modal_awards-body">
+    <app-awards-campaing [inAwardsSort]="inAwardsSort"/>
+  </section>
+
+</section>

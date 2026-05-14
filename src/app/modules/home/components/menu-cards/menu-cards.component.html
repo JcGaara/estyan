@@ -1,0 +1,171 @@
+
+
+
+<div id="menu-cards" class="menu-cards mb-16" [class.overflowhidden]="this.HomeService.step !=0">    
+<div>
+    <div class="row">
+        <div class="col-6 col-md-6 " >
+            <a routerLink="reactivar">
+            <div id="reactivar" class="card shadows-level-3 mb-8">
+                <span class="badge yellow mb-8">{{"home.cards.inactives.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.inactives.description" | translate:{inactives:inactives} }}</p>
+                
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="debtorsExpireTodayQty==0 && debtorsExpireWeekQty==0 && debtorsExpireCampaignQty > 0">
+            <a routerLink="deudas">
+            <div  id="deudas" class="card shadows-level-3  mb-8">
+                <span class="badge red mb-8">{{"home.cards.debtors.status" | translate}}</span>
+
+                <p class="s-12">{{"home.cards.debtors5.description" |translate:{debtorsExpireCampaignQty:debtorsExpireCampaignQty} }}</p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="debtorsExpireTodayQty==0 && debtorsExpireWeekQty > 0">
+            <a routerLink="deudas">
+            <div id="deudas" class="card shadows-level-3  mb-8">
+                <span class="badge red mb-8">{{"home.cards.debtors.status" | translate}}</span>
+
+                <p class="s-12">{{"home.cards.debtors1.description" |translate:{debtorsExpireWeekQty:debtorsExpireWeekQty} }} </p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="debtorsExpireTodayQty > 1">
+            <a routerLink="deudas">
+            <div  id="deudas" class="card shadows-level-3 mb-8">
+                <span class="badge red mb-8">{{"home.cards.debtors.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.debtors2.description" | translate:{debtorsExpireTodayQty:debtorsExpireTodayQty} }}</p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="debtorsExpireTodayQty == 1">
+            <a routerLink="deudas">
+            <div  id="deudas" class="card  shadows-level-3 mb-8">
+                <span class="badge red mb-8">{{"home.cards.debtors.status" | translate}}</span>
+
+                <p class="s-12">{{"home.cards.debtors3.description" |translate:{debtorsExpireTodayQty:debtorsExpireTodayQty} }}</p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="debtorsExpireWeekQty==0 && debtorsExpireTodayQty == 0 && debtorsExpiredCampaignQty==0  && debtorsExpireCampaignQty ==0">
+            <a routerLink="deudas">
+            <div  id="deudas" class="card  shadows-level-3 mb-8">
+                <span class="badge red mb-8">{{"home.cards.debtors.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.debtors4.description" | translate}} </p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "   *ngIf="debtorsExpireWeekQty==0 && debtorsExpireTodayQty == 0 && debtorsExpiredCampaignQty>0 && debtorsExpireCampaignQty==0">
+            <a routerLink="deudas">
+            <div  id="deudas" class="card  shadows-level-3 mb-8">
+                <span class="badge red mb-8">{{"home.cards.debtors.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.debtors6.description" | translate:{debtorsExpiredCampaignQty:debtorsExpiredCampaignQty} }}</p>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-6 " *ngIf="inactiveRetainQty - winningStartQty > 0">
+            <a routerLink="retener">
+            <div  id="retener" class="card shadows-level-3  mb-8">
+                <span class="badge yellow mb-8">{{"home.cards.firstorder4.status" | translate}}</span>
+                <p class="s-12" *ngIf="(inactiveRetainQty - winningStartQty) == 1" >{{"home.cards.firstorder4.description.singular" | translate:{qty:(inactiveRetainQty - winningStartQty)} }}</p>
+                <p class="s-12" *ngIf="(inactiveRetainQty - winningStartQty) > 1">{{"home.cards.firstorder4.description.plural" | translate:{qty:(inactiveRetainQty - winningStartQty)} }}</p>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-6 " *ngIf="inactiveRetainQty - winningStartQty == 0">
+            <a routerLink="retener">
+            <div  id="retener" class="card  shadows-level-3 mb-8">
+                <span class="badge yellow mb-8">{{"home.cards.firstorder5.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.firstorder5.description" |translate}}</p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="winningStartQty==0">
+            <a routerLink="inicio-ganador">
+            <div id="inicio-ganador" class="card shadows-level-3 mb-8">
+                <span class="badge blue mb-8">{{"home.cards.winningstart1.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.winningstart1.description" | translate }}</p>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-6 " *ngIf="winningStartQty>0">
+            <a routerLink="inicio-ganador">
+            <div  id="inicio-ganador" class="card shadows-level-3 mb-8">
+                <span class="badge blue mb-8">{{"home.cards.winningstart2.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.winningstart2.description" | translate:{winningstartQty:winningStartQty}
+                    }}
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="firstorder==1">
+            <a routerLink="sin-primer-pedido">
+            <div  id="sin-primer-pedido" class="card shadows-level-3  mb-8 hide" [class.false]="this.generalService.toggleCards"  [style]="this.generalService.toggleCards ? 'display:block':''">
+                <span class="badge white mb-8">{{"home.cards.firstorder.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.firstorder.description" |translate}} </p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="firstorder>1">
+            <a routerLink="sin-primer-pedido">
+            <div  id="sin-primer-pedido"  class="card shadows-level-3  mb-8 hide" [class.false]="this.generalService.toggleCards" [style]="this.generalService.toggleCards ? 'display:block':''">
+                <span class="badge white mb-8">{{"home.cards.firstorder2.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.firstorder2.description" | translate:{firstorder:firstorder} }} </p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6 "  *ngIf="firstorder==0">
+            <a routerLink="sin-primer-pedido">
+            <div  id="sin-primer-pedido"  class="card shadows-level-3 mb-8 hide" [class.false]="this.generalService.toggleCards" [style]="this.generalService.toggleCards ? 'display:block':''">
+                <span class="badge white mb-8">{{"home.cards.firstorder3.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.firstorder3.description" |translate}} </p>
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6  " *ngIf="active>=1">
+            <a routerLink="activas">
+            <div  id="activas"  class="card shadows-level-3 mb-8 hide" [class.false]="this.generalService.toggleCards" [style]="this.generalService.toggleCards ? 'display:block':''">
+                <span class="badge green mb-8">{{"home.cards.repeating.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.repeating.description" |translate:{activas: active}  }}</p>
+                
+            </div>
+            </a>
+        </div>
+        <div class="col-6 col-md-6  "  *ngIf="active==0">
+            <a routerLink="activas">
+            <div   id="activas" class="card shadows-level-3  mb-8 hide" [class.false]="this.generalService.toggleCards" [style]="this.generalService.toggleCards ? 'display:block':''">
+                <span class="badge green mb-8">{{"home.cards.repeating.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.repeating1.description" |translate}} </p>
+            </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-6 "  *ngIf="phoenixQty>0 && this.isUserDir ">
+            <a [routerLink]="getPathPhoenix">
+            <div  id="fenix"  class="card shadows-level-3 mb-8 hide" [class.false]="this.generalService.toggleCards"  [style]="this.generalService.toggleCards ? 'display:block':''">
+                <span class="badge cobalt-blue mb-8">{{"home.cards.fenix.status" | translate}}</span>
+                <p class="s-12">{{"home.cards.fenix.description" | translate:{fenixQty:phoenixQty} }}
+            </div>
+            </a>
+        </div>
+        
+    </div>
+
+
+
+    <div id="btn-more-cards" class="card shadows-level-1 show-more-cards text-center"   [hidden]="this.generalService.toggleCards"
+        (click)="toggleCardsAction($event)">
+         {{"home.showMore" | translate}}  <img loading="lazy" src="../../../../assets/v2/icons/chevron-down.svg" alt="">
+    </div>
+    <div id="btn-less-cards"  class="card  shadows-level-1 show-less-cards text-center" [hidden]="!this.generalService.toggleCards"
+        (click)="toggleCardsAction($event)">
+          {{"home.seeLess" | translate}}  <img loading="lazy" src="../../../../assets/v2/icons/chevron-up.svg"  alt="">
+    </div>
+    
+   
+</div>
+
+</div>

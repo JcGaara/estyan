@@ -1,0 +1,41 @@
+<div  class="sectionCarousel" >
+    <div class="bold" *ngIf="!isLoading && data.length == 0">
+        {{ "home.cards.notFound" | translate }}
+    </div>
+    <div class="bold" *ngIf="isLoading">
+         {{ "home.cards.loading" | translate }}
+    </div>
+    <div class="card-consultant {{item.status.color.toLowerCase()}} " *ngFor="let item of data; trackBy: trackByFn">
+        <div>
+            <div class="cardText">
+                <p class="s-18 bold"  ngbTooltip="{{item.name.toLowerCase() | titlecase }}"   triggers="click" [autoClose]="'inside'"   >{{item.name.toLowerCase() | titlecase }}</p>
+                <span class="badge {{item.status.color.toLowerCase()}} mb-8">{{item.status.titleCode}}</span>
+            </div>
+            
+            <p class="s-14  mb-16">{{ this.getValidateCurrentSymbol(item.message.currencySymbol) }} {{item.message.subTotal | number:'1.2-2':this.authService.getLocaleID() }} - {{
+                getDays(item.message.debtEnd) }} </p>
+
+                <div style="text-align: left;" *ngIf="item.aletType == 'INFORMATIVO'">
+                    <div class="alert info iconalert mb-20">
+                        {{ 'home.cards.debtors.alert.informative' | translate }} {{item.status.statusTitleCode}}
+                    </div>
+                </div>
+                
+                <div class="row" *ngIf="item.wasContacted == false" >
+                    <div class="col-6">
+                        <a href="#"class="btn-v2 medium terciary icon whatsapp bold" (click)="sendEventContactarWhatsApp($event, item)">Whatsapp</a>
+                    </div>
+                    <div class="col-6">
+                        <a href="#"class="btn medium terciary icon phone bold" (click)="sendEventContactarCall($event, item)">Llamar</a>
+                    </div>
+                </div>
+                <div *ngIf="item.wasContacted == true" >
+                    <a href="#"class="btn-v2 large terciary icon check" (click)="sendEventVolverContactar($event, item)">   Volver a Contactar</a>
+                </div>
+
+        </div>
+      
+        
+    </div>
+</div>
+

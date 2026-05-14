@@ -1,0 +1,15 @@
+@use '../../../../styles/mixins/typography.mixins' as typo;
+
+.go_report {
+  &-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+    &-label {
+      @include typo.text(sm, demi);
+      color: #C94E22;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<div class="status complete" *ngIf="status.is_completed">
+    <div class="s-16 bold mb-8">{{this.status.order_status_name}}</div>
+    <div  class="s-16" >{{this.status.order_status_description}}</div>
+    <div class="flex g-20">
+         <div class="s-16">
+             {{statuDate}}
+         </div>
+         <div class="flex-v" ><span class="dot"></span></div>
+         <div class="s-16">
+            {{statuTime}} 
+         </div>
+    </div>
+     <img loading="lazy" class="icon-complete" src="../../../../../assets/v2/icons/icon-check-success.svg"/>
+    <div class="vertical-line"></div>
+</div>
+<div class="status"  *ngIf="!status.is_completed">
+ <div class="s-16 bold mb-8">{{this.status.order_status_name}}</div>
+ <div  class="s-16" >Sin datos</div>
+  <img loading="lazy" class="icon-uncomplete" src="../../../../../assets/v2/icons/icon-lock-circle.svg"/>
+ <div class="vertical-line"></div>
+</div>

@@ -1,0 +1,20 @@
+<section class="md_data_meta">
+  <div class="modal-header md_data_meta-head">
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+  </div>
+
+  <section class="md_data_meta-img">
+    <img src="images/person-alerta.png" alt="alert">
+  </section>
+
+  <section class="md_data_meta-info">
+    <p class="md_data_meta-info-text">{{ 'home.bubbles.personalGroupSales.modalDataConfirm.text' | translate }}</p>
+  </section>
+
+  <section class="md_data_meta-btns">
+    <ynb-button-round text="{{ 'home.bubbles.personalGroupSales.modalDataConfirm.cancel' | translate }}" [full]="true"
+      [type]="'orange-border'" (accion)="activeModal.dismiss()"></ynb-button-round>
+    <ynb-button-round text="{{ 'home.bubbles.personalGroupSales.modalDataConfirm.save' | translate }}" [full]="true"
+      [type]="'orange'" (accion)="btnSave()" [loading]="loadingSave()"></ynb-button-round>
+  </section>
+</section>

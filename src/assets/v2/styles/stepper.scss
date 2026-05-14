@@ -1,0 +1,220 @@
+.stepper {
+    margin-top: 32px !important;
+    margin-bottom: 32px !important;
+    position: relative;
+    max-width: 1263px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    height: 28px;
+  }
+
+
+
+
+  .stepper::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: calc(100% - 20%);
+    height: 1px;
+    background-color: #D1D2D4;
+    z-index: 1;
+  }
+
+
+
+  .stepper .bar{
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    width: 0;
+    height: 1px;
+    background-color: #DC582A;
+    z-index: 4;
+
+    transition: "all 0.5s ease-out";
+    
+    
+  }
+
+  .stepper.two:before{
+    width: calc(100% - 820px);
+  }
+
+  .stepper.two .stepper__item {
+    width: 32.666667%;
+  }
+  /*
+  .stepper::after {
+    content: "";
+    clear: both;
+    display: table;
+  }*/
+  .stepper--identity {
+    max-width: 800px;
+  }
+  .stepper--identity::before {
+    content: "";
+    width: calc(100% - 50%);
+  }
+  .stepper--identity .stepper__item {
+    width: 50%;
+  }
+  .stepper__item {
+    width: 20%;
+    float: left;
+    text-align: center;
+    position: relative;
+   
+  }
+  .stepper__item::before {
+    content: "";
+    width: 28px;
+    height: 28px;
+    background-color: #D1D2D4;
+    display: inline-block;
+    border-radius: 50%;
+    cursor: pointer;
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    position:absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    z-index: 5;
+
+    
+  }
+  .stepper__item::after {
+    content: "";
+    position: absolute;
+    top: 19px;
+    left: -50%;
+    width: 0%;
+    height: 4px;
+    background-color: transparent;
+    z-index: 5;
+    
+  }
+  .stepper__item:first-child::after {
+    content: none;
+  }
+  .stepper__item.is-active .stepper__text {
+    color: #1C1F28;
+    font-family: "Maison-Neue-Demi";
+  }
+  .stepper__item.is-active .stepper__circle {
+    width: 30px;
+    height: 30px;
+    background-color: #DC582A;
+  }
+  .stepper__item.is-active::before {
+    border: 1px solid #DC582A;
+    background: #fff;
+  }
+  .stepper__item.is-active::after {
+    width: 100%;
+  }
+  .stepper__item.is-complete .stepper__text {
+    color: #1C1F28;
+    font-family: 'Maison-Neue-Book';
+  }
+  .stepper__item.is-complete::before {
+    background-color: transparent;
+    border-color: #DC582A;
+    border: 0;
+  }
+  .stepper__item.is-complete::after {
+    width: 100%;
+  }
+  .stepper__progress-bar {
+    position: absolute;
+    top: 9px;
+    width: 100%;
+    height: 4px;
+    background-color: #DC582A;
+  }
+  .stepper__text {
+    font-family: "Maison-Neue-Demi";
+    font-size: 12px;
+    //font-weight: 300;
+    letter-spacing: 0.2px;
+    line-height: 16px;
+   
+    color: #A4A5A9;
+    display: block;
+    margin-bottom: 10px;
+    position: relative;
+    top: 0;
+    
+  }
+  @media (max-width: 767px) {
+    .stepper__text {
+      display: none;
+    }
+  }
+  .stepper__circle {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    color: #ffffff;
+    background-color: #D1D2D4;
+    display: inline-block;
+    border-radius: 50%;
+  }
+  .stepper__circle.active {
+    background-color: #DC582A;
+  }
+
+.stepper__item .step__number {
+  width: 28px;
+  height: 28px;
+    font-size: 14px;
+    //font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 20px;
+    border-radius: 50%;
+    font-family: "Maison-Neue-Demi";
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    top: calc(50%);
+    color: #fff;
+    cursor: pointer;
+    z-index:6;
+    padding: 0;
+}
+
+.stepper__item .step__number.nav-link:hover, .stepper__item .step__number.nav-link:focus{
+  color:#fff;
+}
+
+.stepper__item .step__number.nav-link:focus-visible{
+  box-shadow: none;
+}
+
+
+.stepper__item.is-complete  .step__number,
+.stepper__item .step__number.active{
+    height: 28px;
+    width: 28px;
+    background: #DC582A;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    
+}

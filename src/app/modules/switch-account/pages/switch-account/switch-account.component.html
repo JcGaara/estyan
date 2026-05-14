@@ -1,0 +1,61 @@
+
+<header [ngStyle]="{'visibility':isShowBackSession?'hidden':'visible'}">
+    <div class="top-bar">
+        <div class="container">
+            <div class="brand text-center">
+                 <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo.svg" alt="" />
+            </div>
+        </div>
+    </div>
+</header>
+<div class="content">
+    <div class="container yanbal-container">
+        <div class="row" [ngStyle]="{'visibility':isShowBackSession?'hidden':'visible'}">
+            <div class="col-md-4 offset-md-4">
+            <div class="mb-16 m-return" (click)="return()">  <img loading="lazy" src="../../../../../assets/v2/icons/chevron-left.svg"
+                    alt=""> <span class="s-16">{{"loginStaff.back" | translate}}</span> </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 offset-md-4">
+                <div class="login-container">
+
+                    <div *ngIf="authError" class="alert alert-danger d-flex align-items-center" role="alert">
+                        <button type="button" data-bs-dismiss="alert" aria-label="Close"><i
+                                class="icon-cancel"></i></button>
+                        <div [innerHtml]="authErrorMessage">
+                        </div>
+                    </div>
+                    <h1 class="mb-8">
+                        {{ 'loginStaff.title' | translate }}
+                    </h1>
+                    <p class="mb-32">
+                        {{ description }}
+                    </p>
+                    <form #loginform="ngForm" (ngSubmit)="submit(loginform)" autocomplete="off">
+                        <div class="form-field mb-32" *ngIf="authService.isCorporative">
+                            <app-select-images name="countryCode" required [_value]="countryCode"
+                                [(ngModel)]="countryCode" ngModel (onChange)="selectCountry()" [options]="options"
+                                (click)="onClickInput()" />
+                        </div>
+                        <div class="form-field mb-32" [ngClass]="{'error': authError }">
+                            <input type="text" class="form-control" id="codigo" name="userCode" required minlength="1"
+                                [disabled]="loginDisable" maxlength="50" ngModel [(ngModel)]="userCode"
+                                (click)="onClickInput()" />
+                            <label class="placehold" for="codigo" i18n>{{"loginStaff.userCode" | translate}}</label>
+                        </div>
+
+                        <button type="submit" class="btn primary  medium  m-b4 submit" [ngClass]="{'disabled': !loginform.valid || loginDisable }"
+                            [disabled]="!loginform.valid || loginDisable">
+                            <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="false"
+                                *ngIf="submitted"></span> {{ "loginStaff.labelSubmit" | translate }}
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>  

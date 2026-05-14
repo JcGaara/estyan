@@ -1,0 +1,41 @@
+<div class="content-area ggp-v2 deuda-vencida" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header " [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw page-title">
+                <h1 class="s-24 mb-16">Deuda Vencida</h1>                
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        Deuda Vencida
+                    </div>
+                </div>
+                <div class=" mb-2 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                    <div > {{ 'grupoPersonal.updateAt' | translate }} </div>
+                    <div> {{ this.lastUpdateService.lastUpdate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div class="card-info">
+                <p class="s-14" [innerHTML]=" 'home.cards.inactives.descriptionTitle' | translate : {length: this.homeService.dataInactivas.length} " >
+                </p>
+                 <img loading="lazy" class="card-info-picture" src="../../../../../assets/v2/images/info-deuda-vencida.svg"/>
+            </div>
+            <div class="gp-card-list-content">
+
+                
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,114 @@
+.spinner{
+  zoom: 0.6;
+}
+.my-section-banner {
+  height: 300px;
+  display: block;
+  margin-bottom: 40px;
+}
+
+.my-section-awards {
+
+  height: 450px;
+  display: block;
+  margin-bottom: 40px;
+}
+
+.my-section-campaign {
+  height: 205px;
+  display: block;
+  margin-bottom: 40px;
+}
+
+.my-section-reminders {
+  height: 156.6px;
+  margin-bottom: 50px;
+
+}
+
+.loader-content {
+  background: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+
+  .loader {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+  }
+}
+ 
+.fade-in {
+  opacity: 1;
+  transition: opacity 0.5s ease-in;
+  /* Duración y tipo de transición */
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+  /* Efecto de salida */
+}
+
+
+ngb-carousel {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+ngb-carousel img {
+  width: 100%;
+  outline: none;
+}
+
+ngb-carousel {
+  width: inherit;
+  height: inherit;
+}
+
+.carousel-inner {
+  overflow: visible;
+}
+
+.carousel-item {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease-in-out, visibility 1.2s;
+  z-index: -1;
+}
+
+.carousel-item.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 10;
+}
+
+.carousel-control-prev {
+  z-index: 20;
+}
+
+.carousel-control-next {
+  z-index: 20;
+}
+
+.carousel-indicators {
+  z-index: 20;
+}
+
+
+/*skeleton*/
+
+
+
+
+
+
+
+
+

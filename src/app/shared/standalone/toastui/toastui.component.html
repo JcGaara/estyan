@@ -1,0 +1,7 @@
+@if (toast()) {
+<div class="toastui" [class.closing]="state() === 'closing'">
+  <app-icon class="toastui-icon" name="check" color="#43B8BB" [size]="24"/>
+  <p class="toastui-text"> {{ toast()?.message }} </p>
+  <app-icon class="toastui-close" name="close" [size]="24" (click)="close()"/>
+</div>
+}

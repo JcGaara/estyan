@@ -1,0 +1,64 @@
+
+
+
+.ggp-v2 h1{
+    font-family: $yanbal-tokens-global-font-heading;
+    font-size: $yanbal-tokens-global-font-size-xxx-medium;
+    letter-spacing: 0.2px;
+    line-height: 36px;
+}
+
+
+.ggp-v2 h2{
+    font-family: $yanbal-tokens-global-font-heading;
+    font-size: $yanbal-tokens-global-font-size-xxx-medium;
+    letter-spacing: 0.2px;
+    line-height: 36px;
+}
+
+
+.ggp-v2 h6{
+    font-family: $yanbal-tokens-global-font-text-normal;
+    font-size: $yanbal-tokens-global-font-size-x-medium;
+    letter-spacing: 0.2px;
+    line-height: 24px;
+}
+
+
+.ggp-v2 h3{
+    font-family: $yanbal-tokens-global-font-heading;
+    font-size: $yanbal-tokens-global-font-size-xxx-medium;
+    letter-spacing: 0.2px;
+    line-height: 36px;
+}
+.ggp-v2 h4{
+    font-family: $yanbal-tokens-global-font-heading;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.032px;
+    line-height: 32px;
+    margin:0;
+}
+.ggp-v2 h6{
+    font-family: $yanbal-tokens-global-font-text-normal;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+    line-height: 24px;
+}
+
+.ggp-v2 p{
+    font-family: $yanbal-tokens-global-font-text-normal;
+    font-size: $yanbal-tokens-global-font-size-small;
+    letter-spacing: 0.028px;
+    line-height: 24px;
+}
+
+.ggp-v2 strong{
+    color: var(--primary-dark, #1C1F28);
+    font-family: $yanbal-tokens-global-font-text-bold;
+    font-style: normal;
+    //font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.028px;
+}

@@ -1,0 +1,32 @@
+.avatar {
+  position: relative;
+  display: inline-block;
+
+  img {
+    width: var(--size);
+    height: var(--size);
+    border: 2px solid var(--border);
+    border-radius: 50%;
+  }
+
+  &-badge {
+    position: absolute;
+    top: calc(var(--size) - 16px);
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    &-main {
+      width: max-content;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 10px;
+      line-height: 16px;
+      font-weight: 600;
+      text-align: center;
+      padding: 0px 8px;
+      background-color: var(--bg);
+      color: var(--color);
+    }
+  }
+}

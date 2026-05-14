@@ -1,0 +1,276 @@
+<!-- 
+  Componente Grupo Personal
+  Muestra un grid de tarjetas con diferentes categorías de consultoras
+  Cada tarjeta muestra un número, etiqueta y permite navegación
+-->
+<div class="grupo_personal" *ngIf="this.isLoaded">
+    <!-- Header del componente -->
+    <div class="head-grupo-personal mb-16">
+        <div class="s-20 bold ">
+            {{"personalGroup.title" | translate}}
+        </div>
+    </div>
+
+    <!-- Contenido principal con el grid de tarjetas -->
+    <div class="body-grupo-personal">
+        <div class="cards-grid">
+            
+            <!--******************** Reactivar ********************-->
+            <div class="card-item" (click)="getPathReactivar">
+                <div class="number-indicator reactivar">
+                    <span>{{ inactives }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.reactivar" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!-- ****************************************************-->
+
+            <!-- ******************* Deudas *************************-->
+            <div class="card-item" (click)="getPathDeudas"  *ngIf="debtorsExpireTodayQty==0 && debtorsExpireWeekQty==0 && debtorsExpireCampaignQty > 0">
+                <div class="number-indicator deuda">
+                    <span>{{ debtorsExpireCampaignQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.deuda" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+
+            <div class="card-item"  (click)="getPathDeudas" *ngIf="debtorsExpireTodayQty==0 && debtorsExpireWeekQty > 0">
+                <div class="number-indicator deuda">
+                    <span>{{ debtorsExpireWeekQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.deuda" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+
+            <div class="card-item"  (click)="getPathDeudas" *ngIf="debtorsExpireTodayQty > 1">
+                <div class="number-indicator deuda">
+                    <span>{{ debtorsExpireTodayQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.deuda" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+
+            <div class="card-item"  (click)="getPathDeudas" *ngIf="debtorsExpireTodayQty == 1">
+                <div class="number-indicator deuda">
+                    <span>{{ debtorsExpireTodayQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.deuda" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+
+            <div class="card-item"  (click)="getPathDeudas" *ngIf="debtorsExpireWeekQty==0 && debtorsExpireTodayQty == 0 && debtorsExpiredCampaignQty==0  && debtorsExpireCampaignQty ==0">
+                <div class="number-indicator deuda">
+                    <span>{{debtorsExpiredCampaignQty}}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.deuda" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+
+            <div class="card-item"  (click)="getPathDeudas" *ngIf="debtorsExpireWeekQty==0 && debtorsExpireTodayQty == 0 && debtorsExpiredCampaignQty>0 && debtorsExpireCampaignQty==0">
+                <div class="number-indicator deuda">
+                    <span>{{debtorsExpiredCampaignQty}}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.deuda" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!-- ****************************************************-->
+
+            <!--******************** Retener ********************-->
+            <div class="card-item"  (click)="getPathRetener">
+                <div class="number-indicator retener">
+                    <span>{{ inactiveRetainQty - winningStartQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.retener" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!-- ****************************************************-->
+
+            <!-- ******************* Inicio Ganador ****************-->
+            <div class="card-item"  (click)="getPathInicioGanador">
+                <div class="number-indicator inicio-ganador">
+                    <span>{{ winningStartQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.inicioGanador" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!-- *************************************************-->
+
+            <!--******************* Sin 1er Pedido *******************-->
+            <div class="card-item"  (click)="getPathSinPrimerPedido">
+                <div class="number-indicator sin-1er-pedido ">
+                    <span>{{ firstorder }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.sinPrimerPedido" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!--*****************************************************-->
+
+            <!-- ******************** Activas ********************-->
+            <div class="card-item"  (click)="getPathActivas">
+                <div class="number-indicator activas">
+                    <span>{{ active }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.activas" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!-- *************************************************-->
+
+            <!--******************* Incorporables *******************-->
+            <div class="card-item"  (click)="getPathPhoenix">
+                <div class="number-indicator incorporables">
+                    <span>{{ phoenixQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.incorporables" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!--*****************************************************-->
+
+            <!-- ******************* Celebraciones ****************-->
+            <div class="card-item"  (click)="getPathCelebraciones">
+                <div class="number-indicator celebraciones">
+                    <span>{{ celebrationQty }}</span>
+                </div>
+                
+                <div class="card-label">{{"personalGroup.celebraciones" | translate}}</div>
+                
+                <div class="arrow-icon">
+                    <div class="icon-chevron-right-orange"></div>
+                </div>
+            </div>
+            <!-- *************************************************-->
+    </div>
+    </div>
+</div>
+
+<div class="cards-gp skeleton-v2" *ngIf="!this.isLoaded">
+    <div class="">
+        <div class=" horizontal">
+            <div class="cards_head gradien-100"></div>
+        </div>
+        <div class="cards_group">
+            <div class="cards_row">
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            <div class="card-gp">
+                <div class="card_content">
+                <div class="card_tags">
+                    <div class="tag_status gradien-100"></div>
+                    <div class="tag_label gradien-100"></div>
+                </div>
+                </div>
+                <div class="icon_placeholder gradien-100"></div>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+</div>

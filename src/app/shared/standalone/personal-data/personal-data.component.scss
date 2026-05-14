@@ -1,0 +1,86 @@
+.accordion.personales {
+    background: transparent !important;
+    // border-radius: 16px;
+    // overflow: hidden;
+    // -webkit-box-shadow: 0px 0px 1px 0px rgba(66, 68, 90, 0.5);
+    // -moz-box-shadow: 0px 0px 1px 0px rgba(66, 68, 90, 0.5);
+    // box-shadow: 0px 0px 1px 0px rgba(66, 68, 90, 0.5);
+    // @media (max-width: 767.99px) {
+    //     display: none;
+    // }
+    header {
+        background: transparent;
+        min-height: auto;
+        button {
+            background: transparent;
+            // padding: 16px 24px;
+            align-items: center;
+            // h {
+            //     &1 {
+            //         font-size: 18px;
+            //         line-height: 24px;
+            //         margin: 0;
+            //         letter-spacing: 0px;
+            //     }
+            //     &3 {
+            //         font-size: 14px;
+            //         line-height: 20px;
+            //         margin: 0;
+            //     }
+            // }
+            .title {
+                display: flex;
+                flex-direction: column;
+                font-size: 16px;
+                line-height: 24px;
+            }
+        }
+        .notification {
+            padding: 0 24px 16px 24px;
+        }
+    }
+    .accordion-collapse {
+        .accordion-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            div.moreline {
+                display: flex;
+                flex-direction: column;
+            }
+            div {
+                display: flex;
+                align-items: start;
+                gap: 8px;
+                label {
+                    font-size: 14px;
+                    line-height: 20px;
+                }
+                span {
+                    color: #1c1f28;
+                    font-size: 16px;
+                    line-height: 24px;
+                }
+                a {
+                    display: flex;
+                    align-items: center;
+                    color: #DC582A;
+                    font-size: 14px;
+                    line-height: 20px;
+                    gap: 8px;
+                }
+            }
+        }
+    }
+}
+.dos-lineas {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Número de líneas a mostrar */
+  -webkit-box-orient: vertical;
+  overflow: hidden; /* Oculta el texto excedente */
+  text-overflow: ellipsis; /* Añade puntos suspensivos */
+}
+
+.f-z16{
+    font-size: 16px!important;
+}

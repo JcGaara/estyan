@@ -1,0 +1,38 @@
+<div class="remider-icon" *ngIf="(mostrar == 1 || wasContacted == true) && !isStaff">
+    <a href="#" (click)="false" rel="noopener noreferrer">
+     <img loading="lazy" class="contenedorModal-imgSvg"
+        src="../../../../../assets/v2/images/check-circle.svg" alt=""  />
+    </a>
+</div>
+<div class="remider-icon" *ngIf="mostrar == 0 && wasContacted == false && !isStaff" >
+    <a href="#" (click)="openModal(confirm,$event)" rel="noopener noreferrer">
+    <i class="icon-whatsapp"></i>
+    </a>
+</div>
+<div class="remider-icon" *ngIf="wasContacted == true && isStaff">
+  
+    
+     <img loading="lazy" class="contenedorModal-imgSvg"
+        src="../../../../../assets/v2/images/check-circle.svg" alt=""  />
+    
+</div>
+<div class="remider-icon" *ngIf="wasContacted == false && isStaff" >
+   
+    <i class="icon-whatsapp"></i>
+</div>
+
+
+<ng-template #confirm let-modal>
+    <div class="modal-header">
+        <button type="button"  ngbAutofocus class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <p class="mb-8 text-center">{{"iconoWhastApp.confirm.title" | translate:{knownAs:favoriteName |titlecase} }}</p>
+    </div>
+    <div class="modal-footer">
+        <div class="flex-sw">
+            <button type="button"   class="btn link-button medium" (click)="modal.dismiss('cancel click')">{{"iconoWhastApp.confirm.cancelLabel" | translate}}</button>
+             <button type="button"  class="btn primary  medium" (click)="changeIcono($event)">{{"iconoWhastApp.confirm.acceptLabel" | translate}}</button>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,54 @@
+.msg {
+    border-radius: 8px;
+    background: var(--grey-dark-10, #E8E8E9);
+
+    display: flex;
+    padding: 10px 12px;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    align-items: center !important;
+}
+.msg strong{
+    color: var(--primary-dark, #1C1F28);
+    font-family: $yanbal-tokens-global-font-text-bold;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.028px;
+}
+.msg span{
+    color: var(--primary-dark, #1C1F28);
+
+    font-family: $yanbal-tokens-global-font-text-normal;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.028px;
+}
+.msg.msg-gray {
+    background: var(--grey-dark-10, #E8E8E9);
+}
+.msg.msg-success {
+    background: var(--background-mint-10, #E5F8F6);
+}
+.msg.msg-danger {
+    background: var(--background-red-10, #FCEEED);
+}
+.msg.msg-alert {
+    background: var(--background-yellow-10, #FEF6E6);
+}
+.msg.msg-info {
+    background: var(--background-blue-10, #E5F0F9);
+}
+.msg.product {
+    display: grid !important;
+    grid-template-columns: 40px 1fr !important;
+    background: var(--grey-dark-10, #F2F2F2);
+}
+.msg.product span,.msg.product strong{
+    font-size: 12px !important;
+    line-height: 16px !important;
+}

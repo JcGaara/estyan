@@ -1,0 +1,104 @@
+<div class="card mb-16">
+    <div class="card-header">
+        <div *ngIf="flagCurrentCampain">
+            {{'home.bubbles.ganancia.currentCampaignLabel' | translate: {currentCampaign: currentCampaign} }}
+        </div>
+        <div *ngIf="!flagCurrentCampain">
+            {{'home.bubbles.ganancia.previousCampaignLabel' | translate: {currentCampaign: currentCampaign} }}
+        </div>
+
+        <div class="s-20 bold">
+            {{ profitFormatted }}
+        </div>
+
+        <div class="btn-card-header" (click)="showProfit()">
+            <i [ngClass]="{'icon-eye-press':toggleProfit,'icon-eye':!toggleProfit}"></i>
+            <span *ngIf="toggleProfit">{{"seguimiento.ganancia.ocultarGanancia" | translate}}</span>
+            <span *ngIf="!toggleProfit">{{"seguimiento.ganancia.mostrarGanancia" | translate}}</span>
+        </div>
+
+         <img loading="lazy" src="../../../../../assets/v2/images/ganancia.svg" alt="">
+    </div>
+    <div class="card-body">
+
+        <div class="flex-sw mb-8">    
+            <div class="col-7">
+                <div class="flex-v">
+                    <div>{{ 'home.bubbles.ganancia.profitDiscountScaleLabel' | translate: {discountScale: discountScalePercentFormatted}  }}</div>
+                </div>
+            </div> 
+            <div class="col-5">
+                <div class="text-right">{{ profitDiscountScaleFormatted }}</div>
+            </div>
+        </div>
+
+        <div *ngIf="showDetails">
+            <div class="flex-sw base mt-16" *ngIf="isUserDir">
+                <div class="col-6">
+                    <div class="flex-v">
+                        <div>{{ 'home.bubbles.ganancia.profitPersonalGroupLabel' | translate }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="text-right">{{ profitPersonalGroupFormatted }}</div>
+                </div>
+            </div>
+
+            <div class="flex-sw base mt-16" *ngIf="!isUserDir && (isCEM || isCEMS || isASP)">
+                <div class="col-6">
+                    <div class="flex-v">
+                        <div>{{ 'home.bubbles.ganancia.profitJoinEarnLabel' | translate }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="text-right">{{ profitJoinEarnFormatted }}</div>
+                </div>
+            </div>
+
+            <div class="flex-sw base mt-16" *ngIf="!isUserDir && (isCEMS || (isASP && showGrowByGrowing()))">
+                <div class="col-6">
+                    <div class="flex-v">
+                        <div>{{ 'home.bubbles.ganancia.profitGrowByGrowingLabel' | translate }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="text-right">{{ profitGrowByGrowingFormatted }}</div>
+                </div>
+            </div>
+
+            <div class="flex-sw base mt-16" *ngIf="!isUserDir && (isASP && !showGrowByGrowing())">
+                <div class="col-6">
+                    <div class="flex-v">
+                        <div>{{ 'home.bubbles.ganancia.profitTrainAsDirLabel' | translate }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="text-right">{{ profitTrainAsDirFormatted }}</div>
+                </div>
+            </div>
+
+            <div class="mt-16" *ngIf="showProfitAlert()">
+                <div class="alert info iconalert"  [innerHTML]="'home?.bubbles.ganancia.alerts.currentCampaignMinorLastCampaign' | translate: { lastCampaign: lastCampaign, profitLastCampaign: profitLastCampaignFormatted }">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-gray" *ngIf="!showProjectedInfo()">
+        <div class="card-body">
+            <div class="s-12" *ngIf="isStatusCEMS">
+                {{ 'home.bubbles.ganancia.profitProyectedGrowByGrownLabel' | translate: {projectedCampaign : projectedCampaign} }}
+            </div>
+            <div class="s-12"  *ngIf="isStatusASP">
+                {{ 'home.bubbles.ganancia.profitProyectedTrainAsDirLabel' | translate: {projectedCampaign : projectedCampaign} }}
+            </div>
+            <div class="s-20 bold">
+                {{ profitProjectedCampaignFormatted }}
+            </div>
+            <hr>
+            <div class="s-12" [innerHTML]="'home.bubbles.ganancia.profitLastAlert' | translate">
+            </div>
+
+        </div>
+    </div>
+</div>

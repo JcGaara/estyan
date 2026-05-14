@@ -1,0 +1,83 @@
+:host {
+  
+  .btn-now-not{
+    background: white;
+    color: #DC582A;
+  }
+  @media (hover: hover) {
+    .btn-primary:hover{
+      color:#fff;
+      background-color: #75777C !important;
+      border: 1px solid #75777C;
+    }
+  }
+  .modal-dialog-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .custom-modal-height {
+    overflow-y: auto;
+    overflow-y: hidden;
+  }
+
+
+  .modal-header {
+    background: #AECFFF;
+    color: #fff;
+    height: 90px;
+
+    .modal-images{
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      position: absolute;
+      top: 50px;
+      left: 0px;
+    }
+    img{
+      height: 90px;
+    }
+  }
+
+  .modal-body .content {
+    display: flex;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .modal-footer {
+
+    display: flex;
+    justify-content: center;
+
+  }
+
+  .modal-action{
+    gap:10px;
+  }
+
+  .custom-modal-size {
+    max-width: 100%;
+  }
+
+  /* Ancho del modal para pantallas medianas (tablets) */
+  @media (min-width: 768px) {
+    .custom-modal-size {
+      max-width: 50%;
+      /* En tablets, será del 50% del ancho de la pantalla */
+    }
+  }
+
+  @media (min-width: 992px) {
+    .custom-modal-size {
+      max-width: 25%;
+    }
+  }
+}

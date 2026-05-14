@@ -1,0 +1,33 @@
+.bread {
+  display: flex;
+  align-items: center;
+
+  &-home {
+    cursor: pointer;
+  }
+
+  &-item {
+    display: flex !important;
+    align-items: center;
+
+    &-img {
+      height: 9px;
+      width: 11px;
+      margin: 0px 14px;
+    }
+
+    &-value {
+      cursor: pointer;
+      margin: 0px !important;
+      font-size: 14px;
+      line-height: 20px;
+      text-transform: capitalize;
+    }
+
+    &:last-child * {
+      font-weight: 600 !important;
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+}

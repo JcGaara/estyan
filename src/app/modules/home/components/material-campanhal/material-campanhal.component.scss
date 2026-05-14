@@ -1,0 +1,168 @@
+// Styles for material-campanhal component 
+
+::ng-deep {
+
+
+
+.materiales-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+
+  
+  .ver-todo-btn {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: #DC582A;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .ver-todo-btn span{
+    color: #DC582A;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  /*
+  .icon-chevron {
+    width: 9px;
+    height: 17px;
+    border-right: 2px solid #DC582A;
+    border-bottom: 2px solid #DC582A;
+    transform: rotate(-45deg);
+    margin-top: 2px;
+  }*/
+
+
+.material-card {
+    width: 150px;
+    background: white;
+    overflow: hidden;
+    border-radius: 8px;
+    outline: 1px solid #d2d2d4;
+    outline-offset: -1px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+
+    .tag-new{
+      position: absolute;
+      padding: 2px 4px 2px 4px;
+      background: #DC582A;
+      right: 0;
+      margin: 10px;
+      border-radius: 4px;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1.2px;
+
+    }
+  }
+  
+  .material-content {
+    align-self: stretch;
+    background: white;
+    overflow: hidden;
+    border-radius: 8px;
+    outline: 1px solid #d2d2d4;
+    outline-offset: -1px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .material-image-section {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .material-image {
+    align-self: stretch;
+    height: 188px;
+    object-fit: cover;
+  }
+  
+  .material-info {
+    align-self: stretch;
+    display: inline-flex;
+    padding: 8px;
+    border-top: 1px solid #d2d2d4;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .material-title {
+    flex: 1 1 0;
+    color: #1c1f28;
+    font-size: 14px;
+    font-family: "Maison Neue", sans-serif;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    word-wrap: break-word;
+    white-space:nowrap;
+  }
+  
+  .material-tag {
+    padding: 4px;
+    background: #1c1f28;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .tag-text {
+    color: white;
+    font-size: 12px;
+    font-family: "Maison Neue", sans-serif;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    word-wrap: break-word;
+  }
+
+
+
+
+  @media only screen and (max-width: 1023px) {
+
+    .ggp-v3  #materiales-campanha .owl-theme .owl-dots .owl-dot span{
+      background-color: #D2D2D4;
+      border: 1px solid #D2D2D4;
+    }
+
+    .ggp-v3 #materiales-campanha .owl-theme .owl-dots .owl-dot.active span
+
+ {
+    width: 40px;
+    height: 4px;
+    background: var(--Brand-Yanbal, #DC582A);
+    border-radius: 24px;
+    border: 1px solid var(--Brand-Yanbal, #DC582A);
+}
+
+    #materiales-campanha{
+     padding: 24px 0;
+      
+          }
+
+
+  }
+
+
+}

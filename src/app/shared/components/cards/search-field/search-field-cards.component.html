@@ -1,0 +1,8 @@
+<div class="mb-24 mt-12 sticky-active-hide">
+    <div class="form-field search-cards">
+        <input type="text" class="form-control" name="searchTerm" required minlength="3" 
+               maxlength="50" placeholder="{{ 'home.cards.searchPlaceHolder' | translate }}" 
+               (input)="search()" [(ngModel)]="this.homeService.searchTerm"/>
+        <i class="icon-search icon-search-cards"></i>
+    </div>
+</div>

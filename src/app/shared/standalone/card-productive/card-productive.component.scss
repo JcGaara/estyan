@@ -1,0 +1,123 @@
+.card_prod {
+  display: flex;
+  background-color: #FBEEE9;
+  border-radius: 16px;
+  border: 1px solid #F5CDBF;
+  overflow: hidden;
+  margin-bottom: 24px;
+
+  &-info {
+    padding: 16px 0px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+
+    &-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+    }
+
+    &-goal {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      &-icon {
+        cursor: pointer;
+      }
+    }
+
+    &-goalok {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &-subtitle {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+    }
+  }
+
+  &-image {
+    &-img {
+      margin-top: 9px;
+      width: 169px;
+      min-height: 100%;
+      background-image: url("/cards/productivas.png");
+      background-size: 137px;
+      background-position: top left;
+      background-repeat: no-repeat;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .card_prod {
+    &-info {
+      padding: 24px;
+      padding-right: 0px;
+
+      &-title {
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+
+    &-image {
+      &-img {
+        margin-top: 21px;
+        width: 120px;
+        background-size: 128px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .card_prod {
+    &-info {
+      padding: 24px;
+      padding-right: 0px;
+
+      &-title {
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+
+    &-image {
+      &-img {
+        margin-top: 21px;
+        width: 104px;
+        background-size: 130px;
+      }
+    }
+  }
+}
+
+.tooltip-prod {
+  text-align: left;
+  padding: 8px 0px;
+
+  &-title {
+    color: #FFFFFF;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  &-content {
+    color: #FFFFFF;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+

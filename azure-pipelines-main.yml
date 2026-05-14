@@ -1,0 +1,19 @@
+# Node.js with Angular
+# Build a Node.js project that uses Angular.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+  branches:
+    include: 
+      - main
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: Checkmarx AST@2
+  inputs:
+    CheckmarxService: 'srv_cnn_checkmarxone_ggp'
+    projectName: '$(Build.Repository.Name)'
+    branchName: '$(Build.SourceBranchName)'
+    tenantName: 'yanbal'

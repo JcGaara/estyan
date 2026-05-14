@@ -1,0 +1,267 @@
+@use '../../../../styles/mixins/typography.mixins' as mix;
+
+.card-indicators {
+  border-radius: 16px;
+  margin-bottom: 24px;
+  padding: 16px 32px 24px 32px;
+  position: relative;
+  background: var(--color-brand-primary) url("/cards/orange-palms-h.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position-y: center;
+
+  .indi_status {
+    border-radius: 8px;
+    padding: 0px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+
+    &-label {
+      display: flex;
+      align-items: center;
+      color: #FFFFFF;
+      background-color: var(--color-surface-strong);
+      padding: 8px 12px;
+      @include mix.text(xs, demi);
+    }
+
+    &-value {
+      background-color: var(--color-surface-soft);
+      padding: 8px;
+      padding-left: 12px;
+      @include mix.text(xs);
+    }
+
+    &-desktop {
+      display: flex;
+    }
+
+    &-mobile {
+      display: none;
+      margin-top: 16px;
+      width: 100%;
+
+      .indi_status-value {
+        flex: 1;
+      }
+    }
+  }
+
+  .head {
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+    min-height: auto;
+
+    &-info {
+      display: flex;
+      gap: 8px;
+
+      &-img {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+      }
+
+      &-title {
+        display: flex;
+
+        &-activa {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+
+          &-value {
+            color: #FFFFFF;
+            @include mix.text(lg, demi);
+          }
+
+          &-icon {
+            cursor: pointer;
+            display: flex;
+
+            &.showmeta {
+              display: none;
+            }
+          }
+        }
+
+        &-camp {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+
+          &::before {
+            content: "|";
+            margin-left: 10px;
+            color: #FFFFFF;
+          }
+
+          &-value {
+            color: #FFFFFF;
+            @include mix.text(md, demi);
+          }
+
+          &-icon {
+            cursor: pointer;
+            display: inline-flex;
+          }
+        }
+      }
+    }
+
+    &-btn {
+      display: none;
+    }
+
+    button {
+      width: max-content;
+
+      &.accordion-button {
+        background-color: transparent !important;
+      }
+    }
+  }
+
+  .content {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0px;
+    margin-top: 16px;
+  }
+}
+
+.collapsing {
+  -webkit-transition: height 0.5s ease-in-out;
+  -o-transition: height 0.5s ease-in-out;
+  transition: height 0.5s ease-in-out;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .indi_status {
+    &-desktop {
+      display: none !important;
+    }
+
+    &-mobile {
+      display: flex !important;
+    }
+  }
+
+  .card-indicators {
+    padding: 24px;
+
+    .head {
+      &-info {
+        &-title {
+          &-activa {
+            &-value {
+              @include mix.text(md);
+            }
+          }
+
+          &-camp {
+            &-value {
+              @include mix.text(sm);
+            }
+          }
+        }
+      }
+
+      &-btn {
+        display: flex;
+      }
+    }
+
+    .content {
+      margin-top: 10px;
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .indi_status {
+    &-desktop {
+      display: none !important;
+    }
+
+    &-mobile {
+      display: flex !important;
+    }
+  }
+
+  .card-indicators {
+    padding: 16px;
+
+    .head {
+      &-info {
+        &-title {
+          flex-direction: column;
+
+          &.notmeta {
+            flex-direction: row;
+          }
+
+          &-activa {
+            &-value {
+              @include mix.text(md);
+            }
+
+            &-icon {
+              &.showmeta {
+                display: inline-flex;
+              }
+            }
+          }
+
+          &-camp {
+            &::before {
+              content: "";
+              display: none;
+            }
+
+            &-value {
+              @include mix.text(sm);
+            }
+
+            &-icon {
+              display: none;
+            }
+          }
+        }
+      }
+
+      &-btn {
+        display: flex;
+      }
+    }
+
+    .content {
+      margin-top: 16px;
+      grid-template-columns: 1fr;
+    }
+
+  }
+}
+
+.tooltip-activa {
+  text-align: left;
+  padding: 8px 0px;
+
+  &-title {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  &-content {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

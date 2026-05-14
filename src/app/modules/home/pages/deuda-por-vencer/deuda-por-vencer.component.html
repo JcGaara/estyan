@@ -1,0 +1,55 @@
+<div class="content-area ggp-v2 deuda-por-vencer" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header " [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw page-title">
+                <h1 class="s-24 mb-16">{{"home.cards.debtors.title" | translate}}</h1>                
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        {{"home.cards.debtors.title" | translate}}
+                    </div>
+                </div>
+                <div class=" mb-2 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                    <div > {{ 'grupoPersonal.updateAt' | translate }} </div>
+                    <div> {{ this.lastUpdateService.lastUpdate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div class="card-info">
+                <p class="s-14" [innerHTML]=" 'home.cards.debtors.descriptionTitle' | translate : {length: this.homeService.debtorsAll.length} " >
+                </p>
+                 <img loading="lazy" class="card-info-picture" src="../../../../../assets/v2/images/info-deuda.svg"/>
+            </div>
+            <div class="gp-card-list-content">
+
+                <ul ngbNav #navActivas="ngbNav" class="nav-tabs">
+                    <li ngbNavItem>
+                      <button ngbNavLink>{{ 'home.cards.debtors.tab1.title'  | translate}}</button>
+                      <ng-template ngbNavContent>
+                        <app-deuda-campana cardType="14" [allDebtors]="homeService.debtors" [isLoading]="homeService.dataDeudaCampanaLoading$ | async"></app-deuda-campana>
+                      </ng-template>
+                    </li>
+                    <li ngbNavItem>
+                      <button ngbNavLink>{{ 'home.cards.debtors.tab2.title'  | translate}}</button>
+                      <ng-template ngbNavContent>
+                        <app-deuda-campana cardType="13" [allDebtors]="homeService.debtors" [isLoading]="homeService.dataDeudaCampanaLoading$ | async"></app-deuda-campana>
+                      </ng-template>
+                    </li>
+                  </ul>
+                  <app-search-field-cards [cardType]="CardTypes.DEBTORS"></app-search-field-cards>
+                  <div [ngbNavOutlet]="navActivas"></div>
+                
+            </div>
+
+        </div>
+    </div>
+</div>

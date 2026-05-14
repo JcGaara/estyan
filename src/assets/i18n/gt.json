@@ -1,0 +1,1580 @@
+{
+  "maintenance": {
+    "error-page": {
+      "012": {
+        "title": "MAYA está en mantenimiento",
+        "description": "Regresa a las 18:00 horas para disfrutar de las mejoras.<br>Regresa pronto para disfrutar de nuestras mejoras.<br>¡Gracias por tu paciencia!",
+        "description2": "",
+        "imageUrl": "assets/v2/images/error-page/mantenimiento.png"
+      },
+      "005": {
+        "title": "Acceso denegado",
+        "description": "Lo sentimos, no tienes permisos para acceder a esta página",
+        "description2": "<p class='error-link'>puedes volver a la <a class='error-link' href='#'>página anterior</a></p>",
+        "imageUrl": "assets/v2/images/error-page/acceso-denegado.png"
+      },
+      "998": {
+        "title": "Página no encontrada",
+        "description": "Lo sentimos no pudimos encontrar la página que buscas. Puede que haya sido eliminada o movida.",
+        "description2": "<p>puedes volver a la <a href='#'>página anterior</a></p>",
+        "imageUrl": "assets/v2/images/error-page/pagina-no-encontrada.png"
+      },
+      "016": {
+        "title": "MAYA está en mantenimiento",
+        "description": "Estamos mejorando nuestra web para ofrecerte un mejor servicio. <span class='bold'>Si deseas puedes realizar tu pedido.</span>",
+        "description2": "",
+        "urlGoToOrder": "https://pedidos.yanbal.com/yanbal-gt-b2b/es_GT/",
+        "urlIcorporacion": "https://incorporate.yanbal.com/index.html?hc_reset#/gt/intro",
+        "imageUrl": "assets/v2/images/error-page/mantenimiento.png"
+      }
+    }
+  },
+  "login": {
+    "title": "Iniciar Sesión",
+    "description": "Inicia sesión para empezar a gestionar tu negocio de la forma más eficiente.",
+    "countryCode": "Seleccione su pais",
+    "userCode": "Código",
+    "password": "Contraseña",
+    "linkForgotPassword": "¿Olvidaste tu contraseña?",
+    "labelSubmit": "Iniciar sesión",
+    "errors": {
+      "000": "Usuario y contraseña no coinciden, por favor, vuelve a intentarlo",
+      "001": "No se pudo validar el dispositivo cliente",
+      "003": "Muchas gracias por tu interés en la herramienta. Muy pronto estará disponible.",
+      "004": "",
+      "005": "Número de intentos excedido. Comunícate con el Call Center.",
+      "006": "La aplicación no está disponible para ti. Comunícate con el Call Center.",
+      "007": "La aplicación no está disponible para ti. Comunícate con el Call Center.",
+      "008": "",
+      "009": "Directora no ha aceptado los términos y condiciones.",
+      "010": "Se necesita cambiar de contraseña. Ingresa <a class='link' href='{{changePasswordUrl}}' target='_blank'>aquí</a> para cambiarla.",
+      "011": "Cuenta bloqueada por sanción.",
+      "998": "",
+      "999": "Ocurrió un error al procesar la petición.",
+      "0000": "",
+      "012": "En estos momentos nos encontramos en mantenimiento. Por favor regresa más tarde.",
+      "013": "Tu perfil se encuentra restringido.",
+      "014": "No cuenta con paises asignados.",
+      "016": "<strong>En estos momentos nos encontramos en mantenimiento.</strong> <ul style='margin-top: 8px;'><li>Para pasar pedidos ingresa <a href='https://pedidos.yanbal.com/yanbal-gt-b2b/es_GT/' style='color: #d63384;'>aquí</a></li><li>Para incorporar ingresa <a href='https://incorporate.yanbal.com/index.html?hc_reset#/gt/intro' style='color: #d63384;'>aquí</a></li></ul>"
+    }
+  },
+  "loginStaff": {
+    "title": "Sesión de Staff",
+    "description": "Hola {{username}}, indícanos a que FFVV deseas visualizar",
+    "countryCode": "Seleccione su pais",
+    "userCode": "Código",
+    "labelSubmit": "Escoger perfil",
+    "back": "Volver al inicio de sesión"
+  },
+  "logOut": "Salir",
+  "switchAccount": "Cambiar cuenta",
+  "header": {
+    "placeOrder": "Realizar Pedido",
+    "toolbarRestricted": "Tu perfil se encuentra restringido.",
+    "titleCampaign": "Campaña {{campaign}}"
+  },
+  "tyc": {
+    "title": "Términos y condiciones",
+    "labelAccept": "Leí y acepto",
+    "labelReject": "No acepto"
+  },
+  "nav": {
+    "HOME": {
+      "name": "Inicio",
+      "icon": "icon-home"
+    },
+    "SEGU": {
+      "name": "Mi Campaña",
+      "icon": "icon-star"
+    },
+    "NEGO_N1": {
+      "name": "Mi Negocio",
+      "icon": "icon-star"
+    },
+    "GPER": {
+      "name": "Mi Grupo Personal",
+      "icon": "icon-group"
+    },
+    "CATD": {
+      "name": "Mi Catálogo Digital",
+      "icon": "icon-message"
+    },
+    "PEDI_N1": {
+      "name": "Mis Pedidos",
+      "icon": "icon-cart"
+    },
+    "PEDI": {
+      "name": "Ir a Pedidos",
+      "icon": "icon-message"
+    },
+    "MPED": {
+      "name": "Mis Pedidos",
+      "icon": "icon-message"
+    },
+    "MPED_TRF": {
+      "name": "Mis Pedidos",
+      "icon": "icon-message"
+    },
+    "CREDY": {
+      "name": "CrediYanbal",
+      "icon": "icon-card"
+    },
+    "HERR": {
+      "name": "Mis Herramientas",
+      "icon": "icon-favourite"
+    },
+    "DDIR": {
+      "name": "Reportes",
+      "icon": "icon-message"
+    },
+    "DDIR_TRF": {
+      "name": "Reportes",
+      "icon": "icon-message"
+    },
+    "CURS": {
+      "name": "Mis Cursos",
+      "icon": "icon-graduate"
+    },
+    "ACRD": {
+      "name": "Cuadrante A",
+      "icon": "icon-message"
+    },
+    "APPL": {
+      "name": "PAR+",
+      "icon": "icon-message"
+    },
+    "CONT": {
+      "name": "Contáctanos",
+      "icon": "icon-message"
+    },
+    "AACT": {
+      "name": "Actualizar Datos",
+      "icon": "icon-message"
+    },
+    "INCY": {
+      "name": "Incorporación",
+      "icon": "icon-like"
+    },
+    "INCY_TRF": {
+      "name": "Incorporación",
+      "icon": "icon-like"
+    },
+    "INYG": {
+      "name": "Incorpora y Gana",
+      "icon": "icon-message"
+    },
+    "PNEG": {
+      "name": "Portal de Negocio",
+      "icon": "icon-message"
+    },
+    "APYA_N1": {
+      "name": "Aprendizaje",
+      "icon": "icon-graduate"
+    },
+    "APWS": {
+      "name": "Mi Tienda Virtual",
+      "icon": "icon-store"
+    }
+  },
+  "updateAt": "Actualizado al {{lastUpdate}} a las {{lastUpdateHours}}",
+  "home": {
+    "greeting": "¡Hola, ",
+    "toDayMessage": "¿Qué tenemos para ti hoy",
+    "showMore": "Ver más",
+    "seeLess": "Ver menos",
+    "kpi": {
+      "im": "Ýndice de morosidad",
+      "profit": "Ganancia",
+      "sales": "Venta personal",
+      "salesgp": "Venta GP",
+      "actives": "Activas GP",
+      "first_order": "Primeros pedidos",
+      "yanbal_credit": "Crédito Yanbal",
+      "total_debt": "Deuda actual",
+      "quadrant": "Cuadrante",
+      "flag_alert_status": "Alerta estatus calificado"
+    },
+    "cards": {
+      "back": "Volver al inicio",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "searchPlaceHolder": "Buscar por nombre o código",
+      "notFound": "No se encontró ningún resultado para estos filtros.",
+      "inactives": {
+        "firstDescription": "Contacta a tus Consultores que tienen todo listo para pasar pedido y ayúdales a activarse",
+        "status": "Reactivar",
+        "description": "¡Puedes activar a {{inactives}} CNS que podrían pasar pedido!",
+        "whatsAppText": "Hola *{{knownAs}}* 🧡 ¡Estás a tiempo de ganar más fácil! 💰 \r\n\r\nEsta Campaña tenemos:\r\n✨ Extraordinarias ofertas y promociones para tus clientes en el Catálogo Yanbal 👉 {{linkCatalogo}}\r\n✨ Cursos y capacitaciones en Maya\r\n\r\nAprovecha al máximo esta campaña y si necesitas ayuda, sólo escríbeme para ayudarte a lograr una Campaña exitosa🙋”♀︝",
+        "inactiveCampaignLabel": "Campañas de Inactividad",
+        "creditStatus": "Estado de Crédito",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        },
+        "title": "Reactivar",
+        "descriptionTitle": "Motiva a <strong> {{length}} Consultoras </strong> a que pasen pedido y reactiven."
+      },
+      "debtors": {
+        "firstDescription": "Contacta a tus Consultores que tienen deudas en esta Campaña",
+        "status": "Deudas",
+        "description": {
+          "pre": "¡Esta semana tienes",
+          "pos": "CNS con deuda por vencer!"
+        },
+        "whatsAppText": {
+          "hello": "Hola *{{knownAs}}* 👋 \r\n\r\n🚨Importante, no olvides que tienes deuda vigente:\r\n\r\n",
+          "reward": {
+            "whatsAppText": {
+              "0": "¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nHiciste un buen trabajo la Campaña pasada! \r\nRecuerda que esta Campaña puedes ganar increíbles incentivos si alcanzas algún nivel del Ganamás 🎝 \r\n\r\n",
+              "1": "¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste al siguiente incentivo del Ganamás:\r\n {{premios}} \r\n\r\n",
+              "2": "¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste a los siguientes incentivos del Ganamás: \r\n {{premios}} \r\n\r\n"
+            },
+            "whatsAppTextAward": {
+              "0": "🔶!{{premio}} del Nivel {{level}} ya casi es tuyo! Pasa pedido esta Campaña para recibir tu premio.",
+              "1": "🔶!{{premio}} del Nivel {{level}} te espera! Pasa pedido desde {{symbol}} {{threshold}} a más, para seguir calificando esta Campaña."
+            }
+          },
+          "firstOrder": "🚨Importante, no olvides que tienes deuda vigente:\r\n\r\n",
+          "currentDebt": "🚨Importante, no olvides que tienes deuda vigente:\r\n\r\n",
+          "debt": "*Código Consultora:* {{code}}\r\n*Monto de deuda:* {{currencySymbol}} {{subTotal}}\r\n*Fecha de vencimiento:* {{debtEnd}}\r\n*Días de vencida:* {{diffDays}}\r\n*Capital:* {{currencySymbol}} {{capital}}\r\n*Gastos:* {{currencySymbol}} {{bills}}\r\n*Interés:* {{currencySymbol}} {{interests}}\r\n\r\n",
+          "total": "*Deuda Total: {{debtTotal}}*\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝."
+        },
+        "whatsAppTextPre": "Hola *{{knownAs}}* 🙌 \r\n\r\nVeo que tienes una deuda vigente, recuerda que es muy importante tener tus pagos al día para pasar pedido en las siguientes campañas! \r\n\r\n",
+        "whatsAppText2": "*Código Consultora:* {{code}}\r\n*Monto de deuda:* {{currencySymbol}} {{subTotal}}\r\n*Fecha de vencimiento:* {{debtEnd}}\r\n*Días de vencida:* {{diffDays}}\r\n*Capital:* {{currencySymbol}} {{capital}}\r\n*Gastos:* {{currencySymbol}} {{bills}}\r\n*Interés:* {{currencySymbol}} {{interests}}\r\n\r\n",
+        "whatsAppTextPost": "Deuda Total: {{debtTotal}}\r\n\r\nActualizado al *{{lastUpdate}}*\r\n\r\nSi tienes alguna consulta no dudes en contactarme 🧡",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        },
+        "title": "Deudas",
+        "descriptionTitle": "Contacta a tus <b>Consultoras</b> para que cancelen su deuda lo antes posible",
+        "tab1": {
+          "title": "Vencidas"
+        },
+        "tab2": {
+          "title": "Por Vencer"
+        }
+      },
+      "debtors1": {
+        "status": "Deudas",
+        "description": "¡Esta semana tienes {{debtorsExpireWeekQty}} CNS con deuda por vencer!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors2": {
+        "status": "Deudas",
+        "description": "¡Hoy vencen las deudas de {{debtorsExpireTodayQty}} CNS!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors3": {
+        "status": "Deudas",
+        "description": "¡Hoy vence la deuda de {{debtorsExpireTodayQty}} CNS!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors4": {
+        "status": "Deudas",
+        "description": "Revisa aquí todas tus CNS que tienen deuda",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors5": {
+        "status": "Deudas",
+        "description": "¡Esta Campaña tienes {{debtorsExpireCampaignQty}} CNS con deuda por vencer!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors6": {
+        "status": "Deudas",
+        "description": "¡Esta Campaña tienes {{debtorsExpiredCampaignQty}} CNS con deuda vencida!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "retener": {
+        "status": "Retener",
+        "detalle": {
+          "tieneRegistros": {
+            "description": {
+              "text": "Motiva a <strong>{{lblContadorConsultoras}}</strong> para que {{lblVuelvan}} a pasar pedido y {{lblDisfruten}} de más beneficios.",
+              "var1": {
+                "singular": "{{contador}} Consultora",
+                "plural": "{{contador}} Consultoras"
+              },
+              "var2": {
+                "singular": "vuelva",
+                "plural": "vuelvan"
+              },
+              "var3": {
+                "singular": "disfrute",
+                "plural": "disfruten"
+              }
+            }
+          }
+        }
+      },
+      "firstorder4": {
+        "status": "Retener",
+        "description": {
+          "singular": "¡Motiva a {{qty}} CNS a que vuelva a pasar pedido y no pierdan su premio!",
+          "plural": "¡Motiva a {{qty}} CNS a que vuelvan a pasar pedido y no pierdan su premio!"
+        },
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "firstorder5": {
+        "status": "Retener",
+        "description": "¡Felicidades por retener al 100% de tus CNS!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "firstorder": {
+        "firstDescription": "Contacta a tus Consultores que tienen todo listo para pasar su Primer Pedido",
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar una incorporada en Primer Pedido!",
+        "whatsAppText": {
+          "0": "*{{knownAs}}* 🧡, todo está listo para que empieces tu historia de éxito.\r\n\r\n⚠︝Pasa tu pedido por un monto mayor a *{{currencySymbol}} {{earningPlusLevel1}}* y llévate un *TOTAL BLOCK DERMAFUSION* totalmente *GRATIS*.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y te ayudaré a ganar más fácil con Yanbal 🙋”♀︝.",
+          "1": "*{{knownAs}}* 🧡, todo está listo para que empieces tu historia de éxito.\r\n\r\nTu crédito Yanbal está aprobado para que empieces a ganar.\r\n\r\n⚠︝Pasa tu pedido por un monto mayor a *{{currencySymbol}} {{earningPlusLevel1}}* y llévate un *TOTAL BLOCK DERMAFUSION* totalmente *GRATIS*.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y te ayudaré a ganar más fácil con Yanbal 🙋”♀︝."
+        },
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        },
+        "title": "Sin primer pedido",
+        "descriptionTitle": "Motiva a <strong> {{length}} Consultoras </strong> para que hagan su Primer Pedido con Yanbal.",
+        "message": {
+          "joinDate": "Fecha de incorporación: {{incorporateCampaign}}",
+          "1": "Crédito aprobado: {{currencySymbol}} {{creditAmount}}",
+          "2": "Sin crédito aprobado"
+        }
+      },
+      "firstorder2": {
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar {{firstorder}} incorporados en Primeros Pedidos!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "firstorder3": {
+        "status": "Sin Primer Pedido",
+        "description": "¡Incopora nuevos prospectos a tu Grupo Personal!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "repeating": {
+        "firstDescription": "Estos son tus Consultores que han pasado pedido en esta Campaña",
+        "status": "Activas",
+        "description": "¡Felicita y motiva a estas {{activas}} CNS al siguiente nivel del Ganamás!",
+        "publicSalesLabel": "Venta Pública",
+        "whatsAppText": {
+          "0": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Nivel {{level}} del Ganamás! 🎉\r\n\r\nAún puedes ganar más si colocas un pedido de *{{currencySymbol}}{{aditional}}* más, podrás ganar también los premios del Nivel {{nextLevel}} 🎝 \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝.",
+          "1": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Nivel {{level}} del Ganamás! 🎉\r\n\r\nAún puedes ganar más si colocas un pedido de *{{currencySymbol}}{{aditional}}* más, llegarás al Nivel {{nextLevel}} y podrás elegir llevarte:\r\n {{premios}}.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝.",
+          "2": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Nivel {{level}} del Ganamás! 🎉\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝.",
+          "3": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Pedido Mínimo! 🎉\r\n\r\nAún puedes ganar más si colocas un pedido de *{{currencySymbol}}{{aditional}}* más, podrás ganar también los premios del Nivel Especial 🎝 \r\n {{premios}}.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝."
+        },
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        },
+        "title": "Activas",
+        "descriptionTitle": "Motiva a <strong>{{length}} Consultoras </strong> para que califiquen al siguiente nivel del Ganamás."
+      },
+      "repeating1": {
+        "status": "Activas",
+        "description": "¡Motiva a tus CNS a que pasen pedido y no pierdan sus premios!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "retain": {
+        "firstDescription": "Contacta a tus Consultores que han pasado pedido la Campaña anterior y podrían estar enganchados a un premio del Ganamás",
+        "status": "Retener",
+        "message": "Premio Enganchado N{{earningLevelPlusQualifying}}",
+        "messageSpecial": "Premio Enganchado Nivel Especial",
+        "whatsAppText": {
+          "0": "¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nHiciste un buen trabajo la Campaña pasada! \r\nRecuerda que esta Campaña puedes ganar increíbles premios si alcanzas algún nivel del Ganamás 🎝 \r\n\r\nCon las ofertas y promociones que tenemos para tus clientes podrás lograrlo! Te dejo por aquí el catálogo virtual para que lo compartas con ellos {{linkCatalogo}}\r\n\r\nSi tienes alguna consulta no dudes en contactarme 🧡",
+          "1": "¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste al siguiente premio del Ganamás:\r\n {{premios}} \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝.",
+          "2": "¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste a los siguientes premios del Ganamás: \r\n {{premios}} \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝."
+        },
+        "whatsAppTextAward": {
+          "0": "🔶!{{premio}} del Nivel {{level}} ya casi es tuyo! Pasa pedido esta Campaña para recibir tu premio.",
+          "1": "🔶!{{premio}} del Nivel {{level}} te espera! Pasa pedido desde {{symbol}} {{threshold}} a más, para seguir calificando esta Campaña."
+        },
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "nofirstorder1": {
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar una incorporada en Primer Pedido!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "winningstart": {
+        "status": "Inicio Ganador",
+        "firstDescription": "Contacta a tus Consultores que están participando del Inicio Ganador",
+        "message": {
+          "1": "Motívala a alcanzar el premio del segundo pedido ganador",
+          "2": "Motívala a alcanzar el premio del tercer pedido ganador"
+        },
+        "whatsAppText": {
+          "0": "¡Lo lograste, *{{knownAs}}* 🧡!\r\n\r\n¡Completaste la {{nroPedidoAnterior}} Campaña de tu Inicio Ganador 🎉 ! Te llevas: *{{premiosAnterior}}*\r\n\r\nAdemás:\r\n{{products}}\r\n¡Tienes oportunidad para ganar más!\r\nSi pasas tu {{nroPedido}} pedido ganador esta Campaña, recibirás un *{{premios}}*.\r\n\r\n🚨Importante: para ganar, tu pedido de esta Campaña debe ser de un monto mayor a {{currencySymbol}} {{earningAmount}}.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝.",
+          "ganamasLevel_1": "🔶!{{producto}} del Nivel {{level}} ya casi es tuyo! Pasa pedido esta Campaña para recibir tu premio\r\n",
+          "ganamasLevel_2": "🔶!{{producto}} del Nivel {{level}} te espera! Pasa pedido desde {{currencySymbol}} {{threshold}} para recibir tu premio\r\n"
+        },
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        },
+        "title": "Inicio Ganador",
+        "descripcionTitleInicioGanadorInformativo": "Obtén <strong class='s-16'> Productos de Catálogo Gratis </strong> en tus primeras 3 campañas.",
+        "descripcionInicioGanadorInformativo": "<strong class='s-16'>¡Recuerda!</strong> Además de las ganancias de este programa, sumarás las de tu <strong>Venta Personal y Ganamás.<strong class='s-16'> <br /><br /><strong>¡Con Yanbal ganas de muchas maneras!</strong>",
+        "descripcionVentaInicioGanadorInformativo": "Realiza una venta desde <strong class='s-16'>{{currencySymbol}} {{minimalAmount}} y recibe gratis en tu {{orderNumber}} pedido:</strong>",
+        "descripcionInicioGanadorInformativoRegalo1": "<strong class='s-16'>Elige entre 4 kits</strong> de Bienvenida con tu <strong class='s-16'>primer pedido.</strong>",
+        "descripcionInicioGanadorInformativoRegalo2": "Los productos de regalo se pueden cambiar si no hay stock disponible.",
+        "descripcionInicioGanadorInformativoRegalo3": "Los productos de regalo se pueden cambiar si no hay stock disponible.",
+        "valorizadoInicioGanadorInformativo": "Valorizado en {{currencySymbol}}",
+        "descriptionTitle": "Motiva a <strong>{{length}} Consultoras </strong> a realizar su pedido y ganar con Yanbal."
+      },
+      "winningstart1": {
+        "status": "Inicio Ganador",
+        "description": "No tienes Consultores en Inicio Ganador",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "winningstart2": {
+        "status": "Inicio Ganador",
+        "description": "¡Felicita y motiva a estas {{winningstartQty}} CNS a seguir ganando premios!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "nofirstorder2": {
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar {{nofirstorderQty}} incorporadas en Primeros Pedidos!",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "fenix": {
+        "status": "Incorporable",
+        "description": "¡Puedes volver a incorporar a {{fenixQty}} CNS que se dieron de baja!",
+        "firstDescription": "Contacta a estos Consultores para volver a incorporarlos en tu red",
+        "whatsAppText": "¡*{{knownAs}}* 🧡, tenemos buenas noticias para ti!\r\n\r\nSi regresas y pasas pedido esta Campaña:\r\n✨Calificas para el Programa *Inicio Ganador*, en el que recibes hasta 3 productos GRATIS.\r\n✨No necesitas comprar un nuevo Kit de Inicio Ganador.\r\n✨Además, mantienes tu código de Consultora.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋”♀︝.",
+        "address": "Domicilio",
+        "lastOrder": "Último pedido C{{campaign}}S{{week}} - {{year}}",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        },
+        "title": "Incorporable",
+        "descriptionTitle": "Vuelve a incorporar a <strong> {{length}} Consultoras </strong> con 13 o más campañas sin que hayan realizado pedido."
+      },
+      "improve_im": {
+        "firstDescription": "Contacta a estos Consultores para mejorar tu Ýndice de Morosidad",
+        "status": "Mejora tu IM",
+        "description": {
+          "pre": "¡Esta semana tienes",
+          "pos": "CNS con deuda por vencer!"
+        },
+        "whatsAppTextPre": "Hola *{{knownAs}}* 👋 \r\n\r\nVeo que tienes una deuda vigente, recuerda que es muy importante tener tus pagos al día para pasar pedido en las siguientes campañas! \r\n\r\n",
+        "whatsAppText": "*Código Consultora:* {{code}}\r\n*Monto de deuda:* {{currencySymbol}}{{subTotal}}\r\n*Fecha de vencimiento:* {{debtEnd}}\r\n*Días de vencida:* {{diffDays}}\r\n*Capital:* {{currencySymbol}}{{capital}}\r\n*Gastos:* {{currencySymbol}}{{bills}}\r\n*Interés:* {{currencySymbol}}{{interests}}\r\n\r\n",
+        "whatsAppTextPost": "Deuda Total: {{debtTotal}}\r\n\r\nActualizado al *{{lastUpdate}}*\r\n\r\nSi tienes alguna consulta no dudes en contactarme 🧡",
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "reminders": {
+        "whatsAppText": {
+          "1": "Feliz Cumpleaños *{{knownAs}}*! 🥳🎂",
+          "2": "Felicidades *{{knownAs}}* por tu ascenso a {{titleCode}}! 🎉"
+        },
+        "alert": {
+          "informative": "Ganará como ",
+          "preventive": "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm": "Se encuentra en cobranza coactiva"
+        }
+      },
+      "celebrations": {
+        "title": "Celebraciones",
+        "descriptionTitle": "¡Tienes {{length}} consultoras con eventos a celebrar esta campaña!",
+        "birthdayLabel": "Cumpleaños",
+        "statisticsLabel": "Ascendió a {{titleCode}}",
+        "whatsAppText": {
+          "1": "Feliz Cumpleaños *{{knownAs}}*! 🥳🎂",
+          "2": "Felicidades *{{knownAs}}* por tu ascenso a {{titleCode}}! 🎉"
+        }
+      }
+    },
+    "reminders": {
+      "title": "Recordatorio",
+      "birthdayLabel": "Felicita a {{knownAs}} por su cumpleaños",
+      "promotionsLabel": "Felicita a {{knownAs}} por su ascenso a {{titleCode}}",
+      "showMore": "ver más",
+      "seeLess": "ver menos",
+      "statisticsLabel": "De {{previousTitleCode}} a {{titleCode}}"
+    },
+    "bubbles": {
+      "inactives": {
+        "titleCamp": "Campañas inactivas",
+        "titlePedido": "Último pedido",
+        "title": "Campaña inactivas",
+        "title2": "Campañas inactivas",
+        "description": "Desde {{periodoInactivo}} no paso pedidos"
+      },
+      "ventaPersonal": {
+        "title": "Venta Personal",
+        "description": {
+          "sup": "Superior {{simboloMoneda}} {{monto}} a {{campania}}",
+          "inf": "Inferior {{simboloMoneda}} {{monto}} a {{campania}}",
+          "equ": "Igual a {{campania}}"
+        }
+      },
+      "seguimientoGeneral": {
+        "title": "Seguimiento General"
+      },
+      "indiceMorosidad":{
+        "title":"Morosidad y deuda",
+        "link":"¿Qué es el IM?",
+        "labelDeuda":"Deuda GP",
+        "riesgoso": "IM Riesgoso",
+        "saludable": "IM Saludable",
+        "noCobro": "IM No Cobro",
+        "mensajeImSaludable":"¡Lo máximo! Sigue manteniendo un IM Sano en tu negocio.",
+        "mensajeImRiesgoso": "Paga {{simboloMoneda}} {{monto}} de tu deuda para que pases a un IM máximo de Cobro de honorarios.",
+        "mensajeImNoCobro": "Paga {{simboloMoneda}} {{monto}} de tu deuda para tener un IM Saludable.",
+        "mensajeImDeRiesgosoASaludable": "Paga {{simboloMoneda}} {{monto}} de tu deuda para que pases a un IM Saludable.",
+        "textoBotonCalculoIM": "¿Cómo calculo el IM?",
+        "mejoraTuIm": "<b>Mejora tu IM</b> y protege tu ganancia.",
+        "revisaEstadoDeuda": "Revisa el estado de las deudas",
+        "reportCalculadora": "Ver calculadora",
+        "reportEstadoDeuda": "Estado de Deuda",
+        "reportEstadoCuenta": "Estado de Cuenta"
+      },
+      "activePersonalGroup": {
+        "title": "Activas GP",
+        "titleMeta": "Meta campañal",
+        "titleStatus": "Estatus",
+        "meta": "Meta",
+        "metaSucces": "¡Lo lograste!",
+        "retained":"Retenidas",
+        "reactivated":"Reactivadas",
+        "firstOrders":"Primeros pedidos",
+        "askTitle":"¡Ten en cuenta!",
+        "askContent":"Cuando realices tu pedido personal, te añadiremos a este listado ya que tu también eres parte de tu GP.",
+        "totalActivated" : "Total de Activas" ,
+        "totalActivatedAsk" : "<div class='bold mb-8'>¡Ten en cuenta!</div> Una vez que realices tu pedido personal, te añadiremos al Total de Activas, ya que eres parte del GP."
+      },
+      "quadrant": {
+        "title": "Cuadrante",
+        "title2": "Cuadrante {{quadrant}}",
+        "A": "Crecimiento",
+        "B": "Potencial",
+        "C": "Recuperación",
+        "D": "Riesgo",
+        "textoBotonCuadrante": "¿Cómo alcanzo el Cuadrante A?"
+      },
+      "currentDebt": {
+        "title": "Deuda"
+      },
+      "personalGroupSales": {
+        "title": {
+          "0": "Venta Total",
+          "1": "Venta de Grupo Personal (GP)",
+          "2": "Venta de Grupo Familiar (GF)",
+          "3": "Venta Pública Personal"
+        },
+        "personalSaleLabel": "Venta Personal",
+        "publicSaleLabel": "Venta Pública",
+        "groupSaleLabel": "Venta de red",
+        "groupSaleLabelGP": "Venta GP",
+        "personalPublicSaleLabel": "Venta Pública Personal",
+        "totalCreditLabel": "Meta {{campaign}}",
+        "growGoalGanaMasLabel": "Meta",
+        "growthGoalPercentage": "{{growthGoalPercentage}}% del MRM",
+        "growGoalDiffMajorZeroLabel": "Te falta {{growGoalDiff}} para llegar a la meta.",
+        "growGoalDiffEqualsZeroLabel": "Alcanzaste tu meta de la campaña.",
+        "growGoalDiffMinorZeroLabel": "<b>¡Felicitaciones!</b> Superaste tu meta en la campaña por {{growGoalDiff}}.",
+        "textButtonLabel": {
+          "DIR": "¿Cómo se define meta?",
+          "NODIR": "¿Qué es el MRM?"
+        },
+        "modalDataConfirm": {
+          "cancel": "Ignorar cambios",
+          "save": "Guardar",
+          "text": "Realizaste algunas modificaciones. ¿Deseas guardarlos antes de salir?"
+        },
+        "modalSuccessGoal": {
+          "donwload": "Descargar",
+          "shared": "Compartir",
+          "suptitle": "Obtenido en {{camp}} del {{year}}",
+          "title": "¡Felicidades, {{name}}!",
+          "subtitle1": "Lograste tu meta de Venta de Grupo Personal",
+          "subtitle2": "Tu dedicación te ha llevado a cumplir tus objetivos."
+        }
+      },
+      "yanbalCredit": {
+        "title": "Crédito",
+        "titleGP": "Crédito GP",
+        "titleMy": "Mi crédito",
+        "creditPending": "Pendientes",
+        "creditReject": "Rechazados",
+        "creditUseLabel": "Utilizado",
+        "creditAvaliable": "Disponible",
+        "total": "Crédito total",
+        "creditStatus": "Estado de crédito",
+        "applyForCredit": "Solicitar Crédito Yanbal",
+        "alerts": {
+          "retenido": "Paga tu deuda para habilitar tu crédito.",
+          "cerrado": "Paga tu deuda y haz un pedido en efectivo para habilitar crédito.",
+          "cancelado": "Debes solicitar nuevamente tu crédito.",
+          "rechazado": "Tu crédito no fue aprobado por que se encuentra en la Central de Riesgos."
+        },
+        "ask": {
+          "title": "Composición",
+          "balanceInFavorLabel": "Saldo a favor",
+          "creditYanbalLabel": "Crédito Yanbal"
+        }
+      },
+      "ganamas":{
+        "title": "Premios Ganamás",
+        "titleGP": "Premios GP",
+        "titleMy": "Mis Premios",
+        "titleRetener": "Premios calificados (Retener)",
+        "titleActivas": "Cerca del Premio (Activas)",
+        "label": "premio",
+        "labelMay": "Premio",
+        "label_pl": "premios",
+        "noData": "0",
+        "noDataCamp": "No tienes premios",
+        "unicampañal": "Unicampañal",
+        "bicampañal": "Bicampañal",
+        "ganado": "Ganado",
+        "calificado": "Calificado",
+        "salesPersonal": "Venta Personal",
+        "titleModal": "Mis Ganamás",
+        "cardGenericTitle": "¡A más pedidos, más premios!",
+        "cardGenericSubTitle": "Realiza más pedidos y alcanza nuevos niveles",
+        "alertsCard": {
+          "salesPersonalQualified": "Realiza una venta personal y califica a un premio",
+          "salesPersonalLost": "Realiza una venta personal para no perder tu premio",
+          "salesPersonalLostPl": "Realiza una venta personal para no perder tus premios",
+          "salesPersonalWon": "<b>Tienes 1 premio de la {{camp}}</b></br>¡Haz una venta personal y consíguelo!",
+          "salesPersonalWonPl": "<b>Tienes {{num}} premios de la {{camp}}</b></br>¡Haz una venta personal y consíguelos!",
+          "salesPersonalQualifiedAmount": "Realiza una venta personal de <b>{{amount}}</b> para seguir calificando",
+          "salesPersonalQualifiedAmountPl": "Realiza una venta personal de <b>{{amount}}</b> para conseguir tus premios"
+        },
+        "cnsWonAlert": "<b>¡Felicitaciones!</b> Todas tus CNS lograron retener sus premios",
+        "cnsLostAlert": "<b>{{numCns}} CNS</b> perdieron sus premios",
+        "cnsQualifiedAlert": "calificaron a un nuevo premio",
+        "alertsAwards": {
+          "pending": "Haz un pedido en la <b>{{camp}}</b> y llévate tu premio",
+          "pendingAmount": "Haz un pedido de <b>{{amount}} en la {{camp}}</b> para seguir calificando",
+          "qualified": "¡Sigues calificando para tu premio!",
+          "won": "¡En la <b>{{camp}}</b> recibirás tu premio!"
+        },
+        
+        "awardcumulative":"Premio Acumulable",
+        "awardNoCumulative":"Premio No Acumulable",
+        "awardLevel":"Nivel {{nivel}}",
+        "awardSpecialLevel":"Nivel Especial",
+        "awardStatus":{
+          "qualified":"Calificado",
+          "notQualified":"No calificado"
+        }
+      },
+      "ganancia": {
+        "title": "Ganancia estimada actual",
+        "titleNotCamp": "Ganancia",
+        "btnView": "Mostrar ganancia",
+        "btnNotView": "Ocultar",
+        "subtitle": "Composición de la ganancia",
+        "labelEscalaDscto": "Escala de {{descuento}}% dscto.",
+        "labelGp": "Grupo Personal",
+        "labelBonoQuadrant": "Bono Cuadrante A",
+        "profitJoinEarnLabel": "Incorpora y Gana",
+        "profitGrowByGrowingLabel": "Crece Haciendo Crecer",
+        "profitTrainAsDirLabel": "Fórmate como Directora",
+        "reportHonorario": "Reporte de honorarios",
+        "alerts": {
+          "currentCampaignMinorLastCampaign" : "En la {{lastCampaign}} lograste ganar {{profitLastCampaign}} <b>¡Sigue avanzando y supérate!</b>"        
+        },
+
+        "currentCampaignLabel": "Ganancia estimada en {{currentCampaign}}:",
+        "previousCampaignLabel": "Ganancia en {{currentCampaign}}:",
+        "profitDiscountScaleLabel": "Ganancia por escala de descuento {{discountScale}}",
+        "profitPersonalGroupLabel": "Ganancia Grupo Personal",
+
+        "profitProyectedGrowByGrownLabel": "Ganancia proyectada en {{projectedCampaign}} de Crece Haciendo Crecer:",
+        "profitProyectedTrainAsDirLabel": "Ganancia proyectada en {{projectedCampaign}} de Fórmate como Directora:",
+        "profitLastAlert": "Recuerda que para asegurar la ganancia proyectada, tus hijas y nietas <b>tienen que pagar completo su deuda antes del vencimiento. Además, tu debes realizar un pedido mínimo.</b>"
+      },
+      "datosPersonales": {
+        "title": "Datos Personales",
+        "birthday": "Cumpleaños",
+        "code": "Código",
+        "cod": "Cod.",
+        "sponsor": "Recomendante",
+        "address": "Dirección",
+        "whatsAppText": "Hola {{name}}",
+        "dateBirthday": "{{day}} de {{month}}"
+      },
+      "meta": {
+        "title":"Proyecta tu campaña",
+        "titleDetail":"Proyección de campaña ",
+        "retenidas":"Retenidas",
+        "reactivadas":"Reactivadas",
+        "pedidos":"Primeros Pedidos",
+        "ventaPublica":"Venta Pública",
+        "montoValidate":"Monto no válido",
+        "promedio":"promedio por Activa",
+        "ventaProyectada":"Venta proyectada",
+        "ventaLograda":"Venta lograda",
+        "ganancia":"Ganancia estimada",
+        "activas":"Activas",
+        "span":"{{ percentage }}% de activas {{camp}}",
+        "btnLogro":"Ver logro",
+        "btnReiniciar":"Reiniciar",
+        "btnGuardar":"Guardar meta",
+        "btnEntendido":"Entendido",
+        "tooltip":"Promedio de las últimas 3 campañas",
+        "tooltipGanancia":"La ganancia se calcula en base al {{percentage}}% de tu Venta Neta"
+      },      
+      "productivas": {
+        "title": "Consultoras Productivas",
+        "goal": "Meta: {{goal}}",
+        "goalReached": "Meta: {{goal}} ¡Lo lograste!",
+        "description": "Motiva a tus CNS a hacer pedidos del Nivel 2 a más.",
+        "tooltipTitle": "¡Tu puedes!",
+        "tooltipContent": "La meta es que {{percent}}% de tu Grupo personal sean productivas, llegando al N2 Ganamás o más."
+      },
+      "sections":{
+        "premiosGanamas": "Premios Ganamás",
+        "premiosGanamasPrev": "Premios Ganamás",
+        "morosidadDeuda": "Morosidad y deuda",
+        "morosidadDeudasPrev": "Morosidad y deuda",
+        "cudrante": "Cuadrante",
+        "cudrantesPrev": "Cuadrante",
+        "credito": "Crédito",
+        "creditosPrev": "Crédito",
+        "gananciaEstimada": "Ganancia estimada actual",
+        "gananciaEstimadasPrev": "Ganancia",
+        "consultorasProductivas": "Consultoras productivas",
+        "consultorasProductivassPrev": "Consultoras productivas"
+      }     
+    },
+    "ganamas": {
+      "title": "Ganamás",
+      "btnVerTodo": "Ver mis Premios",
+      "Nivel0": "Nivel Especial",
+      "threshold": "<span class='bold'>¡No pierdas tu premio! </span><span>Solo te faltan </span><span class='bold'>{{currency}}{{amount}}</span><span> para llegar al </span><span class='bold'>Nivel {{level}}.</span>",
+      "campaign": "Unicampañal",
+      "bi-campaign": "Bicampañal"
+    },
+    "materialsCampaign": {
+      "title": "Materiales de Campaña",
+      "catalogue": "Catálogo C{{campaign}}",
+      "betweenus": "Entrenos C{{campaign}}",
+      "materials": "Materiales C{{campaign}}"
+    },
+    "banner": {
+      "INCORPORA_Y_GANA": {
+        "text": "Revisa tu avance del Programa <strong>Incorpora y Gana</strong>",
+        "url": "/mi-campanha-actual/incorpora-y-gana",
+        "icon": "../../../../../assets/v2/images/dream.svg"
+      },
+      "INICIO_GANANDOR": {
+        "text": "Entérate como ganar con el Inicio Ganador",
+        "url": "/inicio/inicio-ganador-informativo"
+      },
+      "CRECE_CON_YANBAL": {
+        "text": "Enterate como <strong>Crecer con Yanbal</strong>",
+        "url": "{urlReplace}",
+        "icon": "../../../../../assets/v2/images/crece-yanbal.svg"
+      },
+      "ELIGE_CRECER": {
+        "text": "Revisa tu avance del Programa <strong>Elige Crecer</strong>",
+        "icon": "../../../../../assets/v2/images/deuda-por-vencer-image.png",
+        "quickLink": "Elige Crecer"
+      },
+      "enterHere": "Ingresa aquí",
+      "knowhere": "Ingresa aquí",
+      "title": "Banners"
+    },
+    "quickLinks": {
+      "titleIncorporar": "Incorporar",
+      "titleConstancia": "Constancia"
+    },
+    "orderTracker": {
+      "typePersonal": "Pedido Personal",
+      "typeDelivery": "Yanbal Delivery",
+      "resumenOrderTitle": "Tienes <strong>{{numeroPedidos}}</strong> pedidos activos",
+      "resumenOrderMessage": "Revisa el estado de tus pedidos aquí"
+    },
+    "inicioGanador": {
+      "title": "Mi Inicio Ganador",
+      "linkmessage": "Llévalos gratis",
+      "winningMessage": "¡Lo ganaste!",
+      "winningNextMessage": "Campaña {{campana}}"
+    }
+  },
+  "profile": {
+    "gender": {
+      "Female": "Femenino",
+      "Male": "Masculino"
+    },
+    "title": "Mi Perfil",
+    "security": {
+      "title": "Seguridad",
+      "password": {
+        "title": "Contraseña",
+        "changePassword": "Cambiar contraseña"
+      },
+      "orderPass": {
+        "title": "Pase de Pedido",
+        "Label": "Deseo que<span class=\"s-16 bold cap\">&nbsp;{{directorOnBehalfName}}&nbsp;</span>pueda pasar pedido por mí.",
+        "PassText": "<span class=\"bold cap\">{{directorOnBehalfName}}</span> tendrá la facultad de usar tu Crédito Yanbal y modificar la dirección de envío durante el pase de pedido.",
+        "modal": {
+          "active": "Activar",
+          "deactivate": "Desactivar",
+          "activateTitle": "Activar permiso <br> para Directora",
+          "activateDescription": "Al activar el permiso, tu directora <br> podrá ayudarte gestionando tu<br> pedido por ti.",
+          "deActivateTitle": "Desactivar permiso <br> para Directora",
+          "deActivateDescription": " Al desactivar el permiso, podrás <br> gestionar tu pedido tú misma, sin depender de tu directora."
+        }
+      }
+    },
+    "address": {
+      "editLink": "En esta sección sólo puedes editar la Dirección de Domicilio. Si deseas editar tu dirección fiscal, llama al <a href=\"tel:{{phoneNumber}}\" class=\"bold link-underline-black\">{{phoneNumber}}</a>",
+      "title": "Domicilio",
+      "title_edit": "Editar Direcciones",
+      "country": "País",
+      "mx": "Guatemala",
+      "postalCode": "Código postal:",
+      "level1": "Departamento:",
+      "level2": "Municipio:",
+      "level3": "Zona/Colonia:",
+      "line1": "Dirección de Domicilio:",
+      "reference": "Referencia:",
+      "errorMessages": {
+        "postalcode_required": "El campo código postal es obligatorio.",
+        "postalcode_numbers_only": "El código postal debe ser sólo dígitos.",
+        "postalcode_valid": "El código postal no es válido.",
+        "address_required": "El campo dirección de domicilio es obligatorio.",
+        "address_min_and_max": "La dirección debe tener de 10 a 150 caracteres.",
+        "reference_required": "El campo referencia de domicilio es obligatorio.",
+        "reference_min_and_max": "La referencia debe tener de 10 a 150 caracteres."
+      }
+    },
+    "shippingAddress": {
+      "title": "Envío",
+      "country": "País",
+      "mx": "Guatemala",
+      "postalCode": "Código postal:",
+      "level1": "Departamento:",
+      "level2": "Municipio:",
+      "level3": "Zona/Colonia:",
+      "line1": "Dirección de Envío:",
+      "reference": "Referencia:",
+      "editLink": " Si deseas editar tu dirección de envío, <a href='{{editShippingAddressURL}}' target='_blank' class='bold link-underline-black'>haz clic aquí</a>",
+      "editMessage": " Si deseas editar tu dirección de envío, <a href=\"javascriptvoid:(0);\"  class=\"bold link-underline-black\">haz clic aquí</a>"
+    },
+    "taxAddress": {
+      "title": "Dirección Fiscal",
+      "country": "País:",
+      "countryValue": "Guatemala",
+      "ruc": "RUC:",
+      "department": "Departamento-Provincia:",
+      "district": "Distrito:",
+      "urbanization": "Urbanización:",
+      "address": "Dirección:",
+      "reference": "Referencia:",
+      "editLink": "Si deseas editar tu domicilio, comunícate a través de nuestro <a href='{{editTaxAddressURL}}' target='_blank' class='bold link-underline-black'>Whatsapp</a> o llama al <a href='tel:{{phoneNumber}}' target='_blank' class='bold link-underline-black'>{{phoneNumber}}</a>",
+      "editMessage": "Si deseas editar tu domicilio, comunícate a través de nuestro <a href='{{editTaxAddressURL}}' target='_blank' class='bold link-underline-black'>Whatsapp</a> o llama al <a href='tel:{{phoneNumber}}' target='_blank' class='bold link-underline-black'>{{phoneNumber}}</a>"
+    },
+    "bankingInformation": {
+      "title": "Información bancaria",
+      "bank": "Banco:",
+      "accountNumber": "Número de cuenta:",
+      "accountType": "Tipo de cuenta:",
+      "holder": "Titular:",
+      "withdrawalMethod": "Método de desembolso:",
+      "withdrawalType": "Tipo de desembolso",
+      "bankNameLabel": "Nombre del banco:",
+      "accountNumberLabel": "Número de cuenta:",
+      "accountTypeLabel": "Tipo de cuenta:",
+      "bankDeposit": "Depósito bancario",
+      "editMessage": "Si deseas editar tu información bancaria <a href='{{whastappLink}}' target='_blank' class='bold link-underline-black'>haz clic aquí</a>"
+    },
+    "cellphone": {
+      "movil": "Móvil*",
+      "errorMessages": {
+        "movil": "Es necesario ingresar el móvil.",
+        "digit": "El número de móvil debe tener 10 dígitos.",
+        "lessAndGran10": "El número de móvil debe tener al menos {{length}} dígitos.",
+        "duplicate": "El número de móvil ya existe."
+      }
+    },
+    "personalinformation": {
+      "email": {
+        "titulo": "Correo",
+        "errorMessages": {
+          "email": "Es necesario ingresar un correo",
+          "invalid": "El correo ingresado no es válido",
+          "digit": "El correo debe tener como máximo 60 dígitos",
+          "duplicate": "Este correo ya está en uso. Intenta con otro"
+        }
+      },
+      "editLink": "Si deseas actualizar otros campos, puedes consultar llamando al <a href=\"tel:{{phoneNumber}}\" class=\"bold link-underline-black\">{{phoneNumber}}</a>"
+    },
+    "sponsor": {
+      "validate": {
+        "title": {
+          "1": "No es posible cambiar de Recomendante",
+          "2": "No puedes cambiar de Recomendante por ahora",
+          "3": "Pronto podrás hacer un nuevo cambio"
+        },
+        "text": {
+          "1": "Para hacer el cambio, es importante que se cumplan los siguientes requisitos:",
+          "2": "Actualmente no estás cumpliendo con el siguiente requisito:",
+          "3": "Tu última modificación fue en la <strong>C{{campaign}}.</strong> Deberás esperar <strong>{{numCampaign}} campañas</strong> para volver a hacer un cambio."
+        },
+        "requirements": {
+          "Consultant have ethics sanction": "No tener sanciones <strong>éticas activas.</strong>",
+          "Consultant fail due to Inactive campaigns": "Contar con más de <strong>6 campañas inactivas.</strong>",
+          "Consultant fail due to Personal debt": "No tener <strong>Deudas Personales.</strong>",
+          "Consultant fail due to Title": "No tener título de <strong>Directora.</strong>",
+          "Sponsor have ethics sanction": "La nueva recomendante tampoco debe tener <strong>sanciones éticas.</strong>",
+          "Sponsor fail due to Personal debt": "La nueva recomendante no debe tener <strong>Deudas Personales.</strong>"
+        },
+        "textButton": "Entendido"
+      },
+      "change": {
+        "title": "Cambiar Recomendante",
+        "actual": "Actual",
+        "new": "Nuevo",
+        "code": "Código",
+        "name": "Nombre",
+        "messageCodeInvalid": "El código no es válido",
+        "messageSaveCorrect": "Se guardo correctamente",
+        "messageSaveIncorrect": "Algo salió mal al intentar el cambio, vuelve a intentarlo.",
+        "textButtonValidate": "Validar código",
+        "textButtonSave": "Guardar cambios",
+        "messageSponsorInvalid": "Recomendante no cumple con los requisitos"
+      }
+    }
+  },
+  "grupoPersonal": {
+    "title": "Grupo Personal",
+    "updateAt": "Actualizado",
+    "howToReadStructure": "Leyenda",
+    "notFound": "No se encontró ningún resultado para estos filtros.",
+    "viewStructure": "Mi estructura",
+    "viewStructureFrom": "Descargar estructura de",
+    "searchPlaceHolder": "Buscar",
+    "vp": "Venta Personal",
+    "vg": "Venta Grupal",
+    "labelOrderBy": "Ordenar por",
+    "labelFilterBy": "Filtrar por",
+    "filters": {
+      "title": "Filtrar por:",
+      "byTitle": "Por nivel",
+      "byActivity": "Por actividad",
+      "byDebts": "Por deuda",
+      "bySale": "Por monto de venta",
+      "clearFilters": "Limpiar filtros",
+      "applyFilters": "Aplicar filtros",
+      "ganaMas": "Por Nivel de Ganamás",
+      "winningStart": "Por inicio ganador",
+      "byInactiveCampaigns": "Por campañas inactivas",
+      "byScaleDiscount": "Por escala de descuento"
+    },
+    "sorting": {
+      "title": "¿Cómo deseas ordenar?",
+      "sortLabel": "Ordenar",
+      "cancelLabel": "Cancelar",
+      "criteria": {
+        "1": "Niveles",
+        "2": "Nombre",
+        "3": "Apellido",
+        "4": "Venta Personal mayor a menor",
+        "5": "Venta Personal menor a mayor"
+      }
+    },
+    "modalReadStructure": {
+      "title": "¿Cómo leer mi estructura?",
+      "description": "Cada una de ellas estará con un color dependiendo de si es:",
+      "active": "Activa",
+      "inactive": "Inactiva",
+      "newConsultant": "Nueva Consultora",
+      "debtor": "Deudora",
+      "withoutFirstOrder": "Incorporada sin Primer Pedido",
+      "more": "Además",
+      "moreDescription": "Status Calificado es diferente al Status Permanente."
+    },
+    "modalViewStructure": {
+      "title": "Conoce tu estructura",
+      "labelDownload": "Descargar",
+      "content": "Descarga el PDF e imprime tu estructura. Te recomendamos usarla en tus reuniones de <strong>Gestión de Emprendedoras</strong>."
+    },
+    "modalViewStructure2": {
+      "title": "Descarga su estructura",
+      "labelDownload": "Descargar PDF",
+      "content": "Descarga el PDF e imprime su estructura para que puedas trabajar con ella durante esta Campaña."
+    },
+    "modalViewStructure3":{
+      "title":"Descargar la estructura de:",
+      "labelDownload": "Descargar",
+      "content": "Úsa este PDF en tus reuniones de <b>Gestión de Emprendedoras</b>"
+    },
+    "detail": {
+      "back": "Volver a Grupo Personal",
+      "statusQualified": "Status Calificado",
+      "userCode": "Código",
+      "birthday": "Cumpleaños",
+      "noPhone": "Sin celular",
+      "personalSalesButton": "Venta Personal",
+      "groupSalesButton": "Venta Grupal",
+      "publicSalesLabel": "Venta Pública",
+      "totalDebtLabel": "Deuda Total",
+      "inactiveCampaignLabel": "Campañas Inactivas",
+      "publicSalesGPLabel": "Venta Pública GP",
+      "activeConsultantLabel": "Consultores activos",
+      "delinquencyRateLabel": "Ýndice de morosidad",
+      "totalDebtGPLabel": "Deuda GP Total",
+      "deliquencyLabel": "Morosidad",
+      "reactiveLabel": "Reactivadas",
+      "retainedLabel": "Retenidas",
+      "firstOrderLabel": "Primer Pedido",
+      "IMControllatedMessage": "Recauda al menos {{imControlledFormatted}} para reducir tu IM y tener ganancias",
+      "DiffLastPvMessage": {
+        "currentPvMajorLastPv": "Superó en {{value}} a la {{abreviateLastCampaign}}",
+        "currentPvEqualsLastPv": "Igual a la {{abreviateLastCampaign}}",
+        "currentPvMinorLastPv": "Menor en {{value}} a la {{abreviateLastCampaign}}",
+        "NoSales": "Sin Venta"
+      },
+      "sponsorLabel": "Recomendante",
+      "imModal": {
+        "title": "¿Cómo calcular el índice de morosidad?",
+        "subTitle": "Se calcula dividiendo la deuda total del grupo personal de las últimas 52 semanas entre la venta neta del mismo periodo.",
+        "formula": {
+          "dividend": "Deuda total de las últimas 52 semanas",
+          "divider": "Venta neta de las últimas 52 semanas",
+          "multiplying": "x 100"
+        },
+        "subTitle2": "En Ecuador, {{maxImAlto}}% es el mínimo necesario para tener ganancias.",
+        "light": {
+          "range1": "IM Saludable: Menor a {{maxImSano}}%",
+          "range2": "IM Controlado: De {{minImContralado}}% a {{maxImControlado}}%",
+          "range3": "IM Riesgoso: De {{minImAlto}}% a {{maxImAlto}}%",
+          "range4": "IM de No Cobro: Mayor a {{minImNoCobro}}%"
+        }
+      }
+    },
+    "recomendante": {
+      "title": "Recomendante",
+      "whatsAppText": "Hola {{name}}"
+    },
+    "leyenda": {
+      "title": "Leyenda",
+      "subTitle": "<strong>Aprovecha al máximo</strong> el documento de estructura y crece con Yanbal",
+      "colores": {
+        "title": "¿Qué significa los colores?",
+        "activa": "Activa",
+        "nuevaConsultora": "Nueva Consultora",
+        "inactiva": "Inactiva",
+        "deudora": "Deudora",
+        "sinPrimerPedido": "Sin Primer Pedido"
+      },
+      "abreviaturas": {
+        "title": "¿Qué significan las abreviaturas?",
+        "cns": "Consultora",
+        "cem": "Consultora Emprendedora",
+        "cems": "Consultora Emprendedora Senior",
+        "asp": "Aspirante"
+      },
+      "grupoPersonal": {
+        "title": "¿Qué es Grupo Personal (GP)?",
+        "subTitle": "Se conforma por tus Consultoras hijas, nietas, bisnietas, etc. Es decir, son todas las activas o inactivas  que se encuentran en Yanbal gracias a tí.",
+        "alertTitle": "Recuerda que tener más personas en tu Grupo Personal siempre te beneficiará para alcanzar nuevas metas y obtener mayores ganancias."
+      }
+    }
+  },
+  "seguimiento": {
+    "title": "Mi Campaña",
+    "back": "Volver a Mi Campaña",
+    "dreamTravel": "Viaje {{dream}}",
+    "dreamReward": "Bono",
+    "draeamTitle":"Sueño PAR+ Estrella {{star}}",
+    "publicSale": "Venta Pública Grupal",
+    "personalGroupSale": "Venta de Grupo Personal (GP)",
+    "familyGroupSale": "Venta de Grupo Familiar (GF)",
+    "activeConsultants":"Consultoras Activas",
+    "imTitle":"Ýndice de morosidad",
+    "debtorsLink":"ver deudas",
+    "activityTotal":"Por actividad: {{activityTotal}}",
+    "qualificationStatus":"Por status de calificación: {{ statusTotal }} ",
+    "CNS":"CNS",
+    "CEM":"CEM",
+    "CES":"CES",
+    "CEMSenior":"CEM Senior",
+    "ASP":"ASP",
+    "morosas":"Morosas",
+    "imMessage":"Recauda al menos {{ currencySymbol}}{{ minimumToPayForControlledIM }} para reducir tu IM y tener ganancias.",
+    "imMessageDir":"Recauda al menos {{ currencySymbol}}{{ minimumToPayForControlledIM }} para reducir tu IM y cobrar tus honorarios.",
+    "gananciaGP": "Ganancia GP",
+    "cuadrante": "Cuadrante",
+    "profitHigher": "Superó en {{lastGV}} a la {{lastCampaign}}",
+    "profitMinor": "Menor en  {{lastGV}}   a la {{lastCampaign}}",
+    "profitEqual": "Igual a la {{lastCampaign}}",
+    "termsModal": {
+      "title": "¿Como se define mi meta de venta cada campaña?",
+      "subTitle": "La meta de venta es definida por tu Sueño PAR+, cada campaña se calcula el monto necesario para cumplir tu sueño.",
+      "formula": {
+        "dividend": "Monto faltante para cumplir el sueño",
+        "divider": "# de campañas que restan en el año",
+        "result": "= Meta Venta"
+      },
+      "footerTitle": "No olvides revisar en MAYA tu Reporte PAR+"
+    },
+    "mrmModal": {
+      "title": "¿Que es MRM?",
+      "subTitle": "El MRM (Monto Requerido Mínimo) es <span class='bold'>{{mrmAmount}}</span>, te ayuda a establecer metas en tú Carrera de Liderazgo.",
+      "subTitle2": "Si deseas crecer a {{nextStatus}}, uno de los requisitos es que puedas alcanzar <span class='bold'>{{mrmAmount}} en esta campaña ({{mrm}}% del MRM)</span>."
+    },
+    "indiceMorosidadModal": {
+      "title": "¿Qué significan los colores en el IM?",
+      "subTitle": "¡Toma atención! Nuestro consejo es que siempre lo mantengas en Saludable.",
+      "titleCard": "Ýndice de Morosidad (IM) {{campaign}}",
+      "period": "Período: {{periodo}}",
+      "overdueDebts": "Deudas vencidas",
+      "netSale": "Venta Neta",
+      "personalGroup": "Grupo Personal",
+      "imPercentage": "La división de ambos es tu porcentaje de IM",
+      "alert": "¡Plazo de Extensión! Tienes la oportunidad de pagar <strong>las deudas vencidas de tu Grupo Personal</strong> hasta el término de la {{campaign}} y así reducir tu IM."
+    },
+    "quadrantModal": {
+      "title": "¿Cómo alcanzo el Cuadrante A?",
+      "A": {
+        "title": "A. Crecimiento",
+        "description": "<ul><li>Cumple primeros pedidos</li><li>Cumple Venta</li></ul>"
+      },
+      "B": {
+        "title": "B. Potencial",
+        "description": "<ul><li>No cumple primeros pedidos</li><li>Si cumple la venta</li></ul>"
+      },
+      "C": {
+        "title": "C. Recuperación",
+        "description": "<ul><li>Cumple primeros pedidos</li><li>No Cumple Venta</li></ul>"
+      },
+      "D": {
+        "title": "D. Riesgo",
+        "description": "<ul><li>No cumple primeros pedidos</li><li>No cumple la venta</li></ul>"
+      }
+    },
+    "ganancia": {
+      "titulo": "Ganancia",
+      "gananciaActual": "Ganancia en {{ campana }}",
+      "ocultarGanancia": "Ocultar ganancia",
+      "mostrarGanancia": "Mostrar ganancia"
+    },
+    "ventaGrupoPersonal": {
+      "titulo": "Venta de Grupo Personal (GP)",
+      "textoBotonMeta": "¿Cómo se define mi meta?"
+    },
+    "activasGrupoPersonal": {
+      "titulo": "Activas Grupo Personal",
+      "textoTab01": "Por actividad",
+      "textoTab02": "Por niveles"
+    },
+    "indiceDeMorosidad": {
+      "titulo": "Ýndice de morosidad",
+      "imRiesgoso": "IM Riesgoso",
+      "textoBotonCalculoIM": "¿Cómo calculo el IM?"
+    },
+    "DeudaGPTotal": {
+      "titulo": "Deuda GP Total",
+      "deudaPersonalCampanha": "Deuda Personal en {{campanha}}",
+      "deudaGrupalCampanha": "Deuda Grupal en {{campanha}}",
+      "textoTab01": "Personal",
+      "textoTab02": "Grupal",
+      "textoBotonInteres": "¿Qué sanciones existen?",
+      "textoEstadoCuenta": "¿Quieres ver más detalle de tu <strong>Estado de cuenta</strong>? <a href='#' class='bold text-decoration-underline'>Ver Reporte</a>",
+      "textoEstadoDeuda": "Consulta el <strong>Estado de deudas</strong>? de campañas anteriores. <a href='#' class='bold text-decoration-underline'>Ver Reporte</a>",
+      "textoEfectuarPago": "Efectuar Pago",
+      "deudas": "Deudas",
+      "mensajeDeudas": "Motiva a que tus Consultoras paguen su deuda en la campaña.",
+      "mensajeDeudasConContador": "Motiva a que {{cantidadConsultoras}} Consultoras paguen su deuda en la campaña.",
+      "verConsultoras": "Ver Consultoras",
+      "capital": "Capital",
+      "interesesYGastos": "Intereses y gastos",
+      "paymentLabel": "Pago a cuenta",
+      "personalDebtCampaing": "Deuda personal en {{campaign}}",
+      "DebtPaid": "Deuda pagada",
+      "DueDateDebt": "Vencimiento {{dueDateDebt}}",
+      "MontoOriginal": "Monto Original: {{originalAmount}}"
+    },
+    "creditoYanbal": {
+      "titulo": "Crédito Yanbal",
+      "textoSolicitarCredito": "Solicitar Crédito Yanbal"
+    },
+    "quadrant": {
+      "titulo": "Cuadrante",
+      "subTitulo": "Cuadrante {{quadrant}}",
+      "A": "Crecimiento",
+      "B": "Potencial",
+      "C": "Recuperación",
+      "D": "Riesgo",
+      "textoBotonCuadrante": "¿Cómo alcanzo el Cuadrante A?"
+    },
+    "dreamModal": {
+      "title": "Elige el sueño que te motiva y ¡Hagámoslo realidad!",
+      "btnClose": "Cancelar",
+      "btnSubmit": "Cambiar sueño"
+    },
+    "solicitCreditStatus": {
+      "title": "!Aún no has <br/> Solicitado tu crédito!",
+      "text-info": "Solicita tu crédito y lleva tu negocio al <br> siguiente nivel. ¡Más pedidos, más <br>clientes, más ventas!",
+      "link-credit": "Solicitar Crédito de Yanbal"
+    }
+  },
+  "incorporaYGana": {
+    "title": "Seguimiento del Incorpora y Gana",
+    "subTitle": "Entérate cómo ganar con el <strong>Incorpora y Gana</strong>",
+    "btnLabel": "Conoce aquí",
+    "realizaPrimeraIncorporacion": {
+      "title": "¡Realiza tu primera incorporación!",
+      "p": "Nosotros te ayudamos a darle seguimiento de una manera fácil y accionable."
+    },
+    "ganancia": {
+      "title": "Ganancia",
+      "title2": "Ganancia por <span class='cap bold s-16'>{{name}}</span>&nbsp;",
+      "titleCode": "Código: {{code}}",
+      "participantes": "Participantes",
+      "tabla": {
+        "columnas": {
+          "nroCampania": "Nro Campaña",
+          "montoPedido": "Monto pedido ({{moneda}} {{monto}} min)",
+          "diasAPagar": "Días para pagar",
+          "recibes": "Recibes"
+        }
+      },
+      "proximaFechaPago": "Próxima fecha de pago",
+      "noOlvidesPagar": "No olvides de pasar tu <strong>Pedido Personal</strong> por un monto mayor a <strong>{{moneda}}{{monto}}</strong> y pagarlo.",
+      "messages": {
+        "success": "<strong>¡Continúa adelante!</strong> Aún tienes una siguiente Campaña para ganar.",
+        "success2": "<strong>¡Qué nada te detenga!</strong> ¡Pronto recibiras tu pago!",
+        "info": "<strong>¡Empieza a ganar!</strong> Motiva a que pase su Primer Pedido, lo pague y gana por incorporar.",
+        "info2": "¡Estas a punto de que tu Nueva Consultora logre pasar el monto minimo para participar en el programa!",
+        "alert": "<strong>¡No dejes para el final!</strong> Recuérdale que pague su pedido lo antes posible, así aseguras tu ganancia.",
+        "alert2": "Tu Nueva Consultora ha realizado una devolución de productos.",
+        "danger": "<strong>¡No te rindas!</strong> !Sigue incorporando a Nuevas Consultoras y logra un 3 de 3.",
+        "gray": "¡<span class='name cap'>{{nombre}}</span> ganó con su <strong>{{nroPedido}} pedido</strong> del <strong>Inicio Ganador</strong> un <strong>{{producto}}</strong> valorizado en <strong>{{moneda}} {{monto}}</strong>!",
+        "gray2": "¡<span class='name cap'>{{nombre}}</span> ganó con su <strong>{{nroPedido}} pedido</strong> del <strong>Inicio Ganador</strong> un <strong>{{producto}}</strong>!"
+      },
+      "nroPedido": {
+        "0": "",
+        "1": "primer",
+        "2": "segundo",
+        "3": "tercer"
+      }
+    },
+    "incorporacion": {
+      "title": "Incorporación",
+      "fechaIncorporacion": "Fecha de incorporación",
+      "fechaPrimerPedidor": "Fecha de su primer pedido"
+    }
+  },
+  "incorporaYGanaBoletin": {
+    "title": "¿Cómo gano con el Incorpora y Gana?",
+    "subTitle": "<strong>¡Gana hasta {{moneda}} {{monto}} por cada persona que incorpores y retengas!</strong>",
+    "subTitle2": "¡Presta atención a estos 5 pasos y gana!",
+    "wizard": {
+      "1": {
+        "title": "1. Incorporas",
+        "body": "Invita a Lucía a formar parte de tu Grupo Personal.",
+        "message": "Para tener una campaña exitosa, enseña siempre a usar todas las herramientas de venta Yanbal."
+      },
+      "2": {
+        "title": "2. Ambas pasan pedido",
+        "body": "Asegúrate que Lucía y tú pasen su pedido personal por un <strong>monto igual o mayor a {{moneda}} {{monto}}</strong>.",
+        "body2": "<strong>¡Felicitaciones!</strong> Ahora ya eres una Consultora Emprendedora.",
+        "message": "Ambas pueden hacer varios pedidos durante la campaña y alcanzar los <strong>{{moneda}} {{monto}}</strong> de Venta Pública."
+      },
+      "3": {
+        "title": "3. Ambas pagan su pedido",
+        "body": "Asegúrate que Lucía y tú <strong>paguen a tiempo sus respectivos pedidos</strong> a través de los diferentes medios de pago que ofrece Yanbal.",
+        "message": "Ambas tienen máximo al cierre de la siguiente campaña de realizado su pedido para pagar.",
+        "btnLabel": "Medios de pagos"
+      },
+      "4": {
+        "title": "4. ¡Ganaste {{moneda}} {{monto}}!",
+        "body": "<strong>Recibirás el pago de tus {{moneda}} {{monto}}</strong> en tu tarjeta Yanbal después de que Lucía y tú hayan pagado su pedido.",
+        "message": "Si Lucía ha sido tu primera incorporación, pronto recibirás la <strong>Tarjeta Yanbal</strong>, donde recibirás tu pago ¡Disfrútala!",
+        "btnLabel": "Conoce cuándo te pagarán"
+      },
+      "5": {
+        "title": "5. ¡Retenla y gana {{moneda}} {{monto}}!",
+        "body": "Continúa motivando a Lucía para que <strong>pase y pague sus pedidos en las dos próximas campañas</strong>, ¡así podrás ganar {{moneda}} {{monto}} adicionales!",
+        "body2": "Terminada estas tres campañas, <strong>habrás ganado {{moneda}} {{monto}}</strong>. ",
+        "body3": "Imagínate si traes 3, 4, 5 o las que te propongas. <strong>¡Con Yanbal, no tienes límites para ganar!</strong>",
+        "message": "Al seguir incorporando podrás disfrutar de este beneficio y ascender como <strong>CES ¡Así podrás tener aún más ganancias!</strong>"
+      }
+    },
+    "alert": "Además de la ganancia del Incorpora y Gana, también ganas tu Venta Personal y el Ganamás. ¡Con Yanbal ganas de muchas maneras!",
+    "modalWhenPaid": {
+      "title": "Conoce cuándo te pagarán",
+      "labelOK": "Entendido",
+      "content": "<strong>Si tienes una tarjeta Yanbal</strong>, recibirás tu pago en la semana 1 de la siguiente campaña.",
+      "content2": "<strong>Si es tu primera incorporación y no tienes una tarjeta Yanbal:</strong>",
+      "content3": "Te será entregada tu tarjeta la semana 2 de la siguiente campaña.",
+      "content4": "Después, en la siguiente semana, recibirás tu pago."
+    },
+    "modalPaymentMethods": {
+      "title": "Medios de pagos Yanbal",
+      "labelOK": "Entendido",
+      "content": "Paga por página web, APP, corresponsal no bancario o ventanilla bancaria."
+    }
+  },
+  "incorporaYGanaBoletinMediosPago": {
+    "title": "Conoce los diferentes medios de pago",
+    "subTitle": "Medios de pago",
+    "cards": {
+      "1": {
+        "title1": "Ventanilla Banco y Canales no Bancarios",
+        "title2": "Costos"
+      },
+      "2": {
+        "title1": "Pagos Electrónicos",
+        "title2": "Costos"
+      },
+      "3": {
+        "title1": "Solo ventanilla banco",
+        "title2": "Costos"
+      }
+    },
+    "alert": "Recuerda que si tienes inquietud puedes comunicarte con tu Directora a nuestro <strong>Call Center al 1700 566-566</strong>"
+  },
+  "reporteDePedidos": {
+    "title": "Mis Pedidos",
+    "seeOrderList": "Ver lista de pedidos",
+    "seeOrderDetail": "Ver detalle de pedido",
+    "seeDeliveryTest": "Ver Prueba del pedido",
+    "deliveryDate": "Fecha de aprox. entrega",
+    "orders": "pedidos",
+    "message": "Cada pedido realizado es un paso más en el crecimiento de tu negocio <br><br>¡Gracias por confiar emprender con Yanbal",
+    "currentCampaing": "Camp. Actual",
+    "lastCampaing": "Camp. Anterior",
+    "seeProofDeflivery": "Ver Prueba de Entrega"
+  },
+  "sanciones": {
+    "sancionesModal": {
+      "title": "¿Qué sanciones existen?",
+      "description": "Tendrás entre <strong>21 y 28 días</strong> según tu semana para pagar tu deuda, así evitarás las siguientes sanciones",
+      "titleSancion": "Sanciones",
+      "titleDiasVencidos": "Días vencidos",
+      "buttonEntendido": "Entendido",
+      "cargos": [
+        {
+          "sancion": "Cargo 1er Gasto de Cobranza Q10",
+          "diasVencidos": "Día 7"
+        },
+        {
+          "sancion": "Cargo 2do Gasto de Cobranza Q10",
+          "diasVencidos": "Día 14"
+        },
+        {
+          "sancion": "Cargo 3er Gasto de Cobranza Q10",
+          "diasVencidos": "Día 21"
+        },
+        {
+          "sancion": "Cargo 4to Gasto de Cobranza Q10",
+          "diasVencidos": "Día 28"
+        },
+        {
+          "sancion": "Reporte a Central de Riesgo",
+          "diasVencidos": "Día 30"
+        },
+        {
+          "sancion": "Cargo de 12% de Gastos de Cobranza judicial al valor de la deuda + cierre de crédito",
+          "diasVencidos": "Día 35"
+        }
+      ]
+    }
+  },
+  "iconoWhastApp": {
+    "male": {
+      "contacted": "Contactado",
+      "contact": "Contáctalo"
+    },
+    "female": {
+      "contacted": "Contactada",
+      "contact": "Contáctala"
+    },
+    "confirm": {
+      "title": "¿Contactar a {{knownAs}}?",
+      "acceptLabel": "Aceptar",
+      "cancelLabel": "Cancelar"
+    }
+  },
+  "weekday": {
+    "1": "Domingo",
+    "2": "Lunes",
+    "3": "Martes",
+    "4": "Miércoles",
+    "5": "Jueves",
+    "6": "Viernes",
+    "7": "Sábado"
+  },
+  "month": {
+    "1": "Enero",
+    "2": "Febrero",
+    "3": "Marzo",
+    "4": "Abril",
+    "5": "Mayo",
+    "6": "Junio",
+    "7": "Julio",
+    "8": "Agosto",
+    "9": "Septiembre",
+    "10": "Octubre",
+    "11": "Noviembre",
+    "12": "Diciembre"
+  },
+  "copyClipBoardEmail": "Correo copiado",
+  "errors": {
+    "999": "Ocurrió un error, por favor comuníquese con mesa de ayuda."
+  },
+  "contentSlice": {
+    "label1": "Accede a información clave para manejar tu Grupo Personal",
+    "label2": "Ten visibilidad de tu negocio",
+    "label3": "Conoce a todas las personas que conforman tu Grupo Personal",
+    "label4": "Haz seguimiento del programa \"Incorpora & Gana\""
+  },
+  "modalWelcome": {
+    "title": "¡Bienvenido!",
+    "description": "A continuación te mostraremos todo lo que tenemos para ofrecerte. ¡Dale seguir y sorpréndete!",
+    "btnClose": "Omitir",
+    "btnNext": "Seguir"
+  },
+  "modalReporteBplanNodisponible": {
+    "title": "Estamos construyendo tu reporte de campaña",
+    "description": "Por favor regresa más tarde.",
+    "btnClose": "Entendido"
+  },
+  "modalReporteBplanDisponible": {
+    "title": "Tu reporte de campaña está listo",
+    "description": "Ya puedes consultar tu reporte de campaña.",
+    "btnDownload": "Descargar reporte",
+    "btnClose": "Cerrar"
+  },
+  "backLink": {
+    "title": "Regresar"
+  },
+  "modalInactivity": {
+    "title": "Tu sesión terminó\npor inactividad",
+    "description": "Inicia sesión nuevamente para\nseguir usando Maya",
+    "btnNext": "Iniciar sesión"
+  },
+  "modalLogout": {
+    "title": "¿Estás seguro que deseas salir?",
+    "description": "Confirmar para cerrar la sesión",
+    "btnClose": "Cancelar",
+    "btnNext": "Confirmar"
+  },
+  "debts": {
+    "status": {
+      "debtdue": "Vencido {{days}} días",
+      "debtdueyesterday": "Venció ayer",
+      "expirestoday": "Vence hoy",
+      "expiresin": "Vence en {{days}} días",
+      "dueTomorrow": "Vence Mañana"
+    }
+  },
+  "legals": {
+    "title": "Documentos Legales y Comerciales",
+    "links": {
+      "privacyPolicies": {
+        "label": "Políticas de privacidad",
+        "url": "https://info01.yanbal.com/yanbal/GT/terminos_condiciones_gt.pdf"
+      },
+      "codeOfEthics": {
+        "label": "Código de ética",
+        "url": "#"
+      },
+      "accreditationForm": {
+        "label": "Ficha de Acreditación",
+        "url": "#"
+      },
+      "CAPEVEDI": {
+        "label": "Información CAPEVEDI",
+        "url": "#"
+      },
+      "prosperityBrochure": {
+        "label": "Folleto Prosperity",
+        "url": "#"
+      }
+    }
+  },
+  "personalGroup": {
+    "title": "Gestión de tu Grupo Personal",
+    "reactivar": "Reactivar",
+    "deuda": "Deuda",
+    "retener": "Retener",
+    "inicioGanador": "Inicio Ganador",
+    "sinPrimerPedido": "Sin 1er Pedido",
+    "activas": "Activas",
+    "incorporables": "Incorporables",
+    "celebraciones": "Celebraciones"
+  }
+}

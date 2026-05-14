@@ -1,0 +1,75 @@
+<ng-container *ngIf="this.SSO">
+     <a [id]="idItem" [attr.href]="this.getUrl()" [target]="this.target" routerLinkActive="active" ariaCurrentWhenActive="page"
+     *ngIf="!blockStaff(this.idItem)" (click)="clickHandler($event)">
+          <div class="nav-item-content">
+                <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+               
+               <span>{{ name | translate}}</span>
+          </div>
+     </a>
+
+     <a [id]="idItem" [target]="this.target" *ngIf="blockStaff(this.idItem)" (click)="clickHandler($event)">
+          <div class="nav-item-content">
+                <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+               <span>{{ name | translate}}</span>
+          </div>
+     </a>
+</ng-container>
+
+<ng-container *ngIf="!this.SSO">
+     <ng-container *ngIf="!this.isSatelite">
+          <!-- solo aplica para opciones que no son satelite -->
+          <a [id]="idItem" [routerLink]="this.url" [target]="this.target" routerLinkActive="active" ariaCurrentWhenActive="page"
+               *ngIf="!blockStaff(this.idItem)" (click)="clickHandler($event)">
+               <div class="nav-item-content">
+                     <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+                    <span>{{ name | translate}}</span>
+               </div>
+          </a>
+
+          <a [id]="idItem" [target]="this.target" routerLinkActive="active" ariaCurrentWhenActive="page"
+               *ngIf="blockStaff(this.idItem)" (click)="clickHandler($event)">
+               <div class="nav-item-content">
+                     <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+                    <span>{{ name | translate}}</span>
+               </div>
+          </a>
+
+     </ng-container>
+     
+
+
+
+     <a [id]="this.idItem" [routerLink]="['/external', this.idItem]" *ngIf="this.isSatelite && this.target =='_blank' && !blockStaff(this.idItem) "
+          [target]="this.target" (click)="clickHandler($event)"   >
+          <div class="nav-item-content">
+                <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+               <span>{{ name | translate }}</span>
+          </div>
+     </a>
+
+     <a [id]="this.idItem"  *ngIf="this.isSatelite && blockStaff(this.idItem) "
+          [target]="this.target" (click)="clickHandler($event)"   >
+          <div class="nav-item-content">
+                <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+               <span>{{ name | translate }}</span>
+          </div>
+     </a>
+
+     <a [id]="this.idItem" *ngIf="this.isSatelite && this.target !='_blank'" (click)="clickHandler($event)">
+          <div class="nav-item-content">
+                <img loading="lazy" class="new-icon" *ngIf="icon" [src]="this.itemIcon()" alt="" />
+               <span>{{ name | translate }}</span>
+          </div>
+     </a>
+
+</ng-container>
+
+
+
+
+<div class="for-you-section" *ngIf="showForYou">
+     <div>
+          Para ti
+     </div>
+</div>

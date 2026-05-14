@@ -1,0 +1,200 @@
+<div class="ggp-v2 modal-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+</div>
+<div class="modal-body ggp-v2">
+    <ng-container *ngIf="!showSlider">
+        <div *ngIf="!isMobile && !isFirstWeek">
+            <h1 class="mb-32 s-20 bold text-center">¡Tu <span class="brand-text">Reporte Business Plan</span> esta listo
+                para descargar desde tu computadora!</h1>
+
+            <div class="modal-reporte-bplan-img mb-24">
+                <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-report-mob.png"
+                    alt="Reporte disponible" />
+                <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-report.png"
+                    alt="Reporte disponible" />
+            </div>
+            <div class="row modal-bplan-buttons">
+                <div class="col-6">
+                    <button class="btn-v2 secondary medium m-b4" (click)="openSlider()">
+                        Ver tutorial
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="btn-v2 primary medium m-b4" (click)="downloadFile()">
+                        Descargar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <div *ngIf="isMobile">
+            <h1 class="m-b-4 s-20 bold text-center">¡Tu Reporte Business Plan esta listo para descargar desde tu
+                computadora!</h1>
+            <div class="mb-24 s-16 text-center">
+                <span class="brand-text">Abre Maya desde tu computadora</span> y descarga el archivo desde ahí.
+            </div>
+
+            <div class="modal-reporte-bplan-img mb-24">
+                <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-report-mob.png"
+                    alt="Reporte disponible" />
+                <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-report.png"
+                    alt="Reporte disponible" />
+            </div>
+            <div class="row modal-bplan-buttons">
+                <div class="col-6">
+                    <button class="btn-v2 secondary medium m-b4" (click)="openSlider()">
+                        Ver tutorial
+                    </button>
+                </div>
+                <div class="col-6">
+                    <button class="btn-v2 primary medium m-b4" (click)="finish()">
+                        Finalizar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Slider / Carrusel -->
+    <ng-container *ngIf="showSlider">
+        <div class="mb-24">
+            <owl-carousel-o *ngIf="showCarousel" #carouselRef class="bplan-carousel" [options]="customOptions"
+                (changed)="getData($event)">
+
+                <ng-template *ngIf="!isMobile && isFirstWeek" carouselSlide id="0">
+                    <div class="bplan-slide">
+                        <h1 class="mb-20 s-20 bold text-center">¡Tu Reporte Business Plan esta listo para descargar!
+                        </h1>
+                        <p class="bplan-description text-center">
+                            Sigue este tutorial para que se pueda abrir
+                            correctamente desde tu computadora
+                        </p>
+                        <div class="modal-reporte-bplan-img mb-24">
+                            <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-report-mob.png"
+                                alt="Reporte disponible" />
+                            <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-report.png"
+                                alt="Reporte disponible" />
+                        </div>
+
+
+                    </div>
+                </ng-template>
+
+
+                <!-- Paso 1 -->
+                <ng-template carouselSlide [id]="(!isMobile && isFirstWeek) ? '1' : '0'">
+                    <div class="bplan-slide">
+                        <div class="bplan-content">
+                            <h4 class="bplan-step">Paso 1</h4>
+                            <p class="bplan-description">
+                                Abre la aplicación <span class="brand-text">Descargas</span> en tu computadora.
+                            </p>
+                        </div>
+                        <div class="bplan-image">
+                            <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-tutorial-01-mob.png"
+                                alt="Paso 1" />
+                            <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-tutorial-01.png"
+                                alt="Paso 1" />
+                        </div>
+                    </div>
+                </ng-template>
+
+                <!-- Paso 2 -->
+                <ng-template carouselSlide [id]="(!isMobile && isFirstWeek) ? '2' : '1'">
+                    <div class="bplan-slide">
+                        <div class="bplan-content">
+                            <h4 class="bplan-step">Paso 2</h4>
+                            <p class="bplan-description">
+                                En <span class="brand-text">Descargas</span>, haz <span class="brand-text">click
+                                    derecho</span> sobre el archivo y presiona <span
+                                    class="brand-text">"Propiedades"</span>
+                            </p>
+                        </div>
+                        <div class="bplan-image">
+                            <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-tutorial-02-mob.png"
+                                alt="Paso 2" />
+                            <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-tutorial-02.png"
+                                alt="Paso 2" />
+                        </div>
+                    </div>
+                </ng-template>
+
+                <!-- Paso 3 -->
+                <ng-template carouselSlide [id]="(!isMobile && isFirstWeek) ? '3' : '2'">
+                    <div class="bplan-slide">
+                        <div class="bplan-content">
+                            <h4 class="bplan-step">Paso 3</h4>
+                            <p class="bplan-description">
+                                En la parte inferior de la pestaña, marca <span class="brand-text">"Desbloquear"</span>
+                                en la sección <span class="brand-text">"Seguridad."</span>
+                            </p>
+                        </div>
+                        <div class="bplan-image">
+                            <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-tutorial-03-mob.png"
+                                alt="Paso 3" />
+                            <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-tutorial-03.png"
+                                alt="Paso 3" />
+                        </div>
+                    </div>
+                </ng-template>
+
+                <!-- Paso 4 -->
+                <ng-template carouselSlide [id]="(!isMobile && isFirstWeek) ? '4' : '3'">
+                    <div class="bplan-slide">
+                        <div class="bplan-content">
+                            <h4 class="bplan-step">Paso 4</h4>
+                            <p class="bplan-description">
+                                Presiona el botón <span class="brand-text">"Aceptar"</span> y abre el archivo desde la
+                                aplicación Excel.
+                            </p>
+                        </div>
+                        <div class="bplan-image">
+                            <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-tutorial-04-mob.png"
+                                alt="Paso 4" />
+                            <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-tutorial-04.png"
+                                alt="Paso 4" />
+                        </div>
+                    </div>
+                </ng-template>
+
+                <!-- ¡Listo! -->
+                <ng-template carouselSlide [id]="(!isMobile && isFirstWeek) ? '5' : '4'">
+                    <div class="bplan-slide">
+                        <div class="bplan-content">
+                            <h4 class="bplan-step">¡Listo!</h4>
+                            <p class="bplan-description">
+                                Presiona el botón <span class="brand-text">"Habilitar contenido"</span> y aprovecha tu
+                                Reporte BPlan al máximo.
+                            </p>
+                        </div>
+                        <div class="bplan-image">
+                            <img *ngIf="isMobile" src="../../../../../assets/v3/images/bplan-tutorial-05-mob.png"
+                                alt="¡Listo!" />
+                            <img *ngIf="!isMobile" src="../../../../../assets/v3/images/bplan-tutorial-05.png"
+                                alt="¡Listo!" />
+                        </div>
+                    </div>
+                </ng-template>
+
+            </owl-carousel-o>
+        </div>
+
+        <div class="row modal-bplan-buttons">
+            <div class="col-6">
+                <button class="btn-v2 secondary medium m-b4" [class.disabled]="isFirstSlide" [disabled]="isFirstSlide"
+                    (click)="goToPrevious()">
+                    Anterior
+                </button>
+            </div>
+            <div class="col-6">
+                <button *ngIf="!isMobile" class="btn-v2 primary medium m-b4" (click)="goToNext()">
+                    {{ isLastSlide ? 'Finalizar y descargar' : 'Siguiente' }}
+                </button>
+                <button *ngIf="isMobile" class="btn-v2 primary medium m-b4" (click)="goToNext()">
+                    {{ isLastSlide ? 'Finalizar' : 'Siguiente' }}
+                </button>
+            </div>
+        </div>
+    </ng-container>
+
+</div>

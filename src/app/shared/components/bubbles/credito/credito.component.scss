@@ -1,0 +1,261 @@
+@use '../../../../../styles/mixins/typography.mixins' as typo;
+
+.credit {
+  &-divider {
+    border-top: 1px solid #D2D2D4;
+    margin: 0px var(--space-bubble-x);
+  }
+
+  &-gp {
+    padding: 24px var(--space-bubble-x);
+
+    &-title {
+      @include typo.text(md, demi);
+      margin-bottom: 8px;
+    }
+
+    &-list {
+      display: flex;
+      gap: 56px;
+      align-items: center;
+
+      &-item {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+
+        &-label {
+          @include typo.text(md);
+        }
+
+        &-value {
+          @include typo.text(md, demi);
+        }
+      }
+    }
+  }
+
+  &-my {
+    padding: 16px var(--space-bubble-x);
+    background-color: #F8F7F4;
+
+    &.isNoDir {
+      background-color: #FFFFFF;
+      padding-bottom: 24px;
+      padding-top: 24px;
+    }
+
+    &.isNoDir &-detail {
+      &-main {
+        flex-direction: column;
+        align-items: normal;
+        gap: 12px;
+      }
+    }
+
+    &-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      // gap: 32px;
+
+      &-main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+
+        &-head {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+
+          &-title {
+            @include typo.text(md, demi);
+          }
+        }
+
+        &-info {
+          display: flex;
+          align-items: center;
+          gap: 40px;
+
+          &-label {
+            @include typo.text(md);
+          }
+
+          &-value {
+            @include typo.text(md, demi);
+          }
+        }
+      }
+
+      &-btn {
+        display: block;
+      }
+
+    }
+
+    &-total {
+      border-top: 1px solid #D2D2D4;
+      padding-top: 16px;
+      margin-top: 16px;
+
+      &-label {
+        @include typo.text(md);
+      }
+
+      &-value {
+        @include typo.text(md, demi);
+      }
+
+      &-icon {
+        cursor: pointer;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+    }
+
+    &-alert {
+      padding-top: 16px;
+    }
+
+    &-btn {
+      display: none;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .credit {
+    &-divider {
+      display: none;
+    }
+
+    &-gp {
+      padding-top: 0px;
+    }
+
+    &-my {
+      &.isNoDir {
+        padding-top: 0px;
+      }
+
+      &-detail {
+
+        &-main {
+          flex-direction: column;
+          align-items: normal;
+          gap: 8px;
+        }
+      }
+
+      &-btn {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .credit {
+    &-divider {
+      display: none;
+    }
+
+    &-gp {
+      padding-top: 0px;
+      padding-bottom: 16px;
+
+      &-title {
+        @include typo.text(sm, demi);
+      }
+
+      &-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        &-item {
+          flex-direction: column;
+          align-items: normal;
+
+          &-label {
+            @include typo.text(sm);
+          }
+        }
+      }
+    }
+
+    &-my {
+      &.isNoDir {
+        padding-top: 0px;
+      }
+
+      &-detail {
+
+        &-main {
+          flex-direction: column;
+          align-items: normal;
+          gap: 8px;
+
+          &-head {
+            &-title {
+              @include typo.text(sm, demi);
+            }
+          }
+
+          &-info {
+            flex-direction: column;
+            align-items: normal;
+            gap: 8px;
+
+            &-label {
+              @include typo.text(sm);
+            }
+
+            &-value {
+              @include typo.text(sm, demi);
+            }
+          }
+        }
+
+        &-btn {
+          display: none;
+        }
+      }
+
+      &-total {
+        &-label {
+          @include typo.text(sm);
+        }
+
+        &-value {
+          @include typo.text(sm, demi);
+        }
+      }
+
+      &-btn {
+        padding-top: 16px;
+        display: block;
+      }
+    }
+  }
+}
+
+.tooltip_credit {
+  &-title {
+    @include typo.text(md, demi);
+    margin-bottom: 4px;
+    color: #FFFFFF;
+    text-align: left;
+  }
+  
+  &-list {
+    &-item {
+      @include typo.text(sm);
+      color: #FFFFFF;
+      text-align: left;
+    }
+  }
+}

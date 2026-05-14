@@ -1,0 +1,164 @@
+<div class="footer">
+  <div class="maya-container maya-desk">
+    <div class="footer-content">
+      <div class="footer-centered"
+        [ngClass]="{'center-logo': !companyText && !identificador && !privacyPolicyUrl && !cookiesPolicyUrl && !termsOfServiceUrl}">
+        <div class="logo-and-company">
+          <div class="logo">
+            <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo-footer.svg?v=1.1"
+              alt="Logotipo de Yanbal" class="footer-logo">
+          </div>
+          <div class="desk">&copy; {{ getCurrentYear() }} Yanbal</div>
+          <div>|</div>
+          <div class="company-and-id" *ngIf="companyText || privacyPolicyUrl || cookiesPolicyUrl || termsOfServiceUrl">
+            
+            <div class="footer-company-info" *ngIf="companyText && identificador">
+              <span class="company-text">{{ companyText }}</span>  <span class="identificador">{{ identificador
+                }}</span>
+            </div>
+            <div class="footer-company-info" *ngIf="companyText && !identificador">
+              {{ companyText }}
+            </div>
+            <div class="footer-company-info" *ngIf="!companyText && identificador">
+              {{ identificador }}
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-links" *ngIf="privacyPolicyUrl || cookiesPolicyUrl || termsOfServiceUrl">
+          <div class="first-two-policies">
+            <a *ngIf="privacyPolicyUrl" [href]="privacyPolicyUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Política de Privacidad' }}</a>
+            <a *ngIf="cookiesPolicyUrl" [href]="cookiesPolicyUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Política de Cookies' }}</a>
+          </div>
+          <div>
+            <a *ngIf="termsOfServiceUrl" [href]="termsOfServiceUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Términos de Servicio' }}</a>
+          </div>
+          <div >
+            <a  [routerLink]="['/legales']" 
+              class="footer-link link-underline-black">{{ 'Documentos Legales' }}</a>
+          </div>
+          <div class="footer-version">
+             Versión v1.0
+          </div>
+        </div>
+
+        
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="maya-container maya-tab">
+    <div class="footer-content">
+      <div class="footer-centered"
+        [ngClass]="{'center-logo': !companyText && !identificador && !privacyPolicyUrl && !cookiesPolicyUrl && !termsOfServiceUrl}">
+        <div class="logo-and-company mb-24">
+          <div class="logo">
+            <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo-footer.svg?v=1.1"
+              alt="Logotipo de Yanbal" class="footer-logo">
+          </div>
+         </div>
+         <div> 
+          
+          
+          <div class="company-and-id mb-32" *ngIf="companyText || privacyPolicyUrl || cookiesPolicyUrl || termsOfServiceUrl">
+            
+            <div class="footer-company-info" *ngIf="companyText && identificador">
+              <span class="company-text">{{ companyText }}</span> <span> | </span> <span class="identificador">{{ identificador
+                }}</span>
+            </div>
+            <div class="footer-company-info" *ngIf="companyText && !identificador">
+              {{ companyText }}
+            </div>
+            <div class="footer-company-info" *ngIf="!companyText && identificador">
+              {{ identificador }}
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-links mb-32" *ngIf="privacyPolicyUrl || cookiesPolicyUrl || termsOfServiceUrl">
+          <div class="first-two-policies">
+            <a *ngIf="privacyPolicyUrl" [href]="privacyPolicyUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Política de Privacidad' }}</a>
+            <a *ngIf="cookiesPolicyUrl" [href]="cookiesPolicyUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Política de Cookies' }}</a>
+          </div>
+          <div>
+            <a *ngIf="termsOfServiceUrl" [href]="termsOfServiceUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Términos de Servicio' }}</a>
+          </div>
+          <div>
+            <a  [routerLink]="['/legales']" 
+              class="footer-link link-underline-black">{{ 'Documentos Legales' }}</a>
+          </div>
+         
+        </div>
+        <div class="footer-copyright">
+          <div class="">&copy; {{ getCurrentYear() }} Yanbal</div><div>|</div> <div> Versión v1.0</div>
+        </div>
+
+        
+      </div>
+
+    </div>
+  </div>
+
+  <div class="maya-container maya-mob">
+    <div class="footer-content">
+      <div class="footer-centered"
+        [ngClass]="{'center-logo': !companyText && !identificador && !privacyPolicyUrl && !cookiesPolicyUrl && !termsOfServiceUrl}">
+        <div class="logo-and-company mb-24">
+          <div class="logo">
+            <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo-footer.svg?v=1.1"
+              alt="Logotipo de Yanbal" class="footer-logo">
+          </div>
+         </div>
+         <div> 
+          
+          
+          <div class="company-and-id mb-32" *ngIf="companyText || privacyPolicyUrl || cookiesPolicyUrl || termsOfServiceUrl">
+            
+            <div class="footer-company-info" *ngIf="companyText && identificador">
+              <span class="company-text">{{ companyText }}</span> <span> | </span> <span class="identificador">{{ identificador
+                }}</span>
+            </div>
+            <div class="footer-company-info" *ngIf="companyText && !identificador">
+              {{ companyText }}
+            </div>
+            <div class="footer-company-info" *ngIf="!companyText && identificador">
+              {{ identificador }}
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-links mb-32" *ngIf="privacyPolicyUrl || cookiesPolicyUrl || termsOfServiceUrl">
+          <div class="first-two-policies">
+            <a *ngIf="privacyPolicyUrl" [href]="privacyPolicyUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Política de Privacidad' }}</a>
+            <a *ngIf="cookiesPolicyUrl" [href]="cookiesPolicyUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Política de Cookies' }}</a>
+          </div>
+          <div>
+            <a *ngIf="termsOfServiceUrl" [href]="termsOfServiceUrl" target="_blank"
+              class="footer-link link-underline-black">{{ 'Términos de Servicio' }}</a>
+          </div>
+          <div>
+            <a  [routerLink]="['/legales']" 
+              class="footer-link link-underline-black">{{ 'Documentos Legales' }}</a>
+          </div>
+         
+        </div>
+        <div class="footer-copyright">
+          <div class="">&copy; {{ getCurrentYear() }} Yanbal</div><div>|</div> <div> Versión v1.0</div>
+        </div>
+
+        
+      </div>
+
+    </div>
+  </div>
+</div>

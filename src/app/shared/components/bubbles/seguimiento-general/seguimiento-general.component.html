@@ -1,0 +1,39 @@
+<div class="mb-24">
+    <app-bubble-group-template [Titulo]="'home.bubbles.seguimientoGeneral.title' | translate" SubTitulo="" (onOpen)="open()">
+        <ng-container value>
+
+        </ng-container>
+        <ng-container body>
+                <!--Venta Personal-->
+                <app-card-single-value class="mb-12" [title]="'home.bubbles.ventaPersonal.title' |translate"  [value]="this.detalleService.getPvFormatted" [description] =" this.descripcionPV  | translate: {simboloMoneda: this.getValidateCurrentSymbol(this.detalleService.detail.currencySymbol),monto:this.deltaPV ,campania:this.detalleService.getLastCampaignFormatted()} " ></app-card-single-value>
+                <!--Campaña inactivas-->
+                <app-card-single-value  *ngIf="this.detalleService.detail.inactiveCampCnt"  class="mb-12" [title]="'home.bubbles.inactives.title2' | translate"  [value]="this.detalleService.detail.inactiveCampCnt" [description] ="'home.bubbles.inactives.description' | translate: { periodoInactivo: this.detalleService.detail.lastOrderCampaign }" ></app-card-single-value>
+                <!--Deuda Personal-->
+                <!-- <app-card-header-image  class="mb-12" class="mb-12"  *ngFor="let debt of this.detalleService.debts.debts index as i"  [title]="'seguimiento.DeudaGPTotal.deudaPersonalCampanha' | translate:{campanha: this.detalleService.getDebtStartPeriodFormatted(debt.debtStartPeriod)}"  [value]="detalleService.detail?.currencySymbol + ' ' + (debt?.personalDebt | number:'1.2-2':this.authService.getLocaleID())" [description]="this.detalleService.getDays(debt.debtEnd)" [image]="'../../../../../assets/v2/images/student.svg'"   [list]="[{ label:'seguimiento.DeudaGPTotal.capital' | translate,value:detalleService.detail?.currencySymbol + ' ' + (debt?.personalCapital | number:'1.2-2':this.authService.getLocaleID())},{ label:'seguimiento.DeudaGPTotal.interesesYGastos' | translate,value:detalleService.detail?.currencySymbol + ' ' + (debt?.personalInterestExpenses | number:'1.2-2':this.authService.getLocaleID())}]" [payments]="debt?.payments"></app-card-header-image> -->
+                <!--Sin Deuda-->
+                <!-- <app-card-single-value  class="mb-12"  *ngIf="!hasDebts" [title]="'Deuda Personal'"  [value]="'Sin deuda'" [description] ="''" ></app-card-single-value> -->
+                
+                <!--Deuda Personal-->
+                <app-deuda-actual-pagos *ngFor="let debt of this.detalleService.debts.debts index as i"
+                [debt]="debt"
+                [image]="'../../../../../assets/v2/images/student.svg'"></app-deuda-actual-pagos>
+
+                <!--Sin Deuda-->
+                <app-card-single-value *ngIf="!hasDebts" [title]="'Deuda Personal'" [value]="'Sin deuda'"
+                [description]="''"></app-card-single-value>
+
+
+                <!-- Ganancia -->               
+                <!-- <app-ganancia-resumen *ngIf="showFollowUpProfit" [rank]="rank" [statusRank]="statusRank" [campaign]="campaign" [showDetails]="false"></app-ganancia-resumen> -->
+            
+                <div *ngIf="this.urlredirect!=''" style="padding:7px;">
+                    <div class="row">
+                        <a class="btn-v2 secondary medium mb-8" href="{{this.urlredirect}}">
+                        Ver Reporte
+                        </a>
+                    </div>
+                </div>
+                
+        </ng-container>
+    </app-bubble-group-template>
+</div>

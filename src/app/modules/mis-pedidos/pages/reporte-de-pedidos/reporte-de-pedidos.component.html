@@ -1,0 +1,40 @@
+<div class="theme-03 content-area">
+
+
+    <div class="header mb-32">
+        <div class="container">
+
+            <div class="flex-sw page-title mb-16">
+                <h1 class="title s-24">{{"reporteDePedidos.title" | translate}}</h1>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div >
+               
+                <ul ngbNav [(activeId)]="activeTab"  #navActivas="ngbNav" class="nav-tabs mb-32">
+                    <li ngbNavItem="current" >
+                        <button ngbNavLink>{{ 'reporteDePedidos.currentCampaing' | translate}}</button>
+                        <ng-template ngbNavContent>
+                            <app-pedidos [orders]="this.currentOrders()"></app-pedidos>
+                        </ng-template>
+                    </li>
+                    <li ngbNavItem="previous">
+                        <button ngbNavLink>{{ 'reporteDePedidos.lastCampaing' | translate}}</button>
+                        <ng-template ngbNavContent>
+                            <app-pedidos [orders]="this.previousOrders()"></app-pedidos>
+                        </ng-template>
+                    </li>
+                </ul>
+                <div [ngbNavOutlet]="navActivas"></div>
+                <div class="mb-24">
+                    <a [routerLink]="['/external', 'PEDIUSER']" target="_blank"  class="btn primary medium separ"  (click)="openPedidos($event)" > {{"reporteDePedidos.seeOrderList" | translate}}</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

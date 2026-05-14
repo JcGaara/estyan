@@ -1,0 +1,193 @@
+.footer{
+  padding: 16px 0;
+}
+
+.footer .footer-link{
+  margin:0;
+}
+
+.footer *{
+  padding: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.footer .logo {
+  width: 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+  margin:0;
+  margin-right: 10px;
+}
+
+.footer .logo-and-company {
+  display: flex;
+  align-items: flex-end;
+  gap:16px;
+}
+
+.footer .maya-container {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+.footer .footer-content {
+  margin-bottom: 0 !important;
+  max-width: initial;
+}
+
+.footer .footer-company-info{
+  display: flex;
+  gap: 16PX;
+  margin:0;
+}
+
+.footer-version {
+  margin-left: 48px;
+}
+
+.footer  .footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.maya-desk{
+  display:block;
+
+}
+
+.maya-tab{
+  display: none;
+}
+
+.maya-mob{
+  display: none;
+}
+
+@media only screen and (max-width: 1360px) {
+
+  .footer .maya-container {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+  .footer .logo {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 0;
+    font-size: 14px;
+    margin:0;
+  }
+
+  .maya-desk{
+    display:none;
+
+  }
+
+  .maya-tab{
+    display: block;
+  }
+
+  .maya-mob{
+    display: none;
+  }
+
+  .footer-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+
+
+.footer-copyright {
+  display: flex;
+  gap: 16px;
+}
+
+
+}
+
+
+@media only screen and (max-width: 1024px) {
+
+
+  .maya-desk{
+    display:none;
+
+  }
+
+  .maya-tab{
+    display: none;
+  }
+
+  .maya-mob{
+    display: block;
+  }
+
+
+  .footer-centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+
+
+  .footer .logo {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 0;
+    font-size: 14px;
+    margin:0;
+  }
+
+  .footer .logo-and-company {
+    order: initial;
+    display: initial;
+    flex-direction: initial;
+    align-items: initial;
+    margin-bottom: initial;
+    margin: auto;
+}
+
+  .footer .maya-container {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+
+  .footer-copyright
+
+ {
+    display: flex;
+    gap: 16px;
+}
+
+}
+
+
+@media only screen and (max-width: 500px) {
+
+
+  .footer .maya-container {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+  .footer .logo-and-company {
+      order: initial;
+      display: initial;
+      flex-direction: initial;
+      align-items: initial;
+      margin-bottom: initial;
+      margin: auto;
+  }
+}

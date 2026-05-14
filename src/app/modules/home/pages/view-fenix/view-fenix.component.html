@@ -1,0 +1,41 @@
+<div class="content-area ggp-v2 fenix" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header " [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw page-title">
+                <h1 class="s-24 mb-16">{{'home.cards.fenix.title' | translate}}</h1>                
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        {{'home.cards.fenix.title' | translate}}
+                    </div>
+                </div>
+                <div class=" mb-2 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                    <div > {{ 'grupoPersonal.updateAt' | translate }} </div>
+                    <div> {{ this.lastUpdateService.lastUpdate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div class="card-info">
+                <p class="s-14" [innerHTML]=" 'home.cards.fenix.descriptionTitle' | translate : {length: this.homeService.dataFenixAll.length} " >
+                </p>
+                 <img loading="lazy" width="100"  class="card-info-picture" src="../../../../../assets/v2/images/student.svg"/>
+            </div>
+            <app-search-field-cards [cardType]="CardTypes.PHOENIX"></app-search-field-cards>
+            <div class="gp-card-list-content">
+                <app-fenix [data]="homeService.dataFenix" [isLoading]="homeService.dataFenixLoading$ | async"></app-fenix>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

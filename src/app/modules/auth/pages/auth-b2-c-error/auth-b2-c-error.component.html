@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-center align-items-center vh-100 p-3">
+  <div class="container text-center col-md-4">
+
+    <img *ngIf="codeError == '012'" src="assets/v2/images/error-page/mantenimiento.png" alt="Error" class="mb-4 mt-1">
+    <img *ngIf="codeError == '005'" src="assets/v2/images/error-page/acceso-denegado.png" alt="Error" class="mb-4 mt-1">
+    <img *ngIf="codeError == '998'" src="assets/v2/images/error-page/pagina-no-encontrada.png" alt="Error"
+      class="mb-4 mt-1">
+    <img *ngIf="codeError == '016'" src="assets/v2/images/error-page/mantenimiento.png" alt="Error" class="mb-4 mt-1">
+
+    <h1 *ngIf="codeError == '012'" class="error-title">MAYA está en mantenimiento</h1>
+    <h1 *ngIf="codeError == '005'" class="error-title">Acceso denegado</h1>
+    <h1 *ngIf="codeError == '998'" class="error-title">Página no encontrada</h1>
+    <h1 *ngIf="codeError == '016'" class="error-title">MAYA está en mantenimiento</h1>
+
+    <p *ngIf="codeError == '012' && info != ''" class="error-info">{{ info }}</p>
+    <p *ngIf="codeError == '012'" class="error-detail">Estamos realizando actualizaciones para brindarte una mejor experiencia.<br>¡Gracias por tu paciencia!
+    </p>
+    <p *ngIf="codeError == '005'">Lo sentimos, no tienes permisos para acceder a esta página</p>
+    <p *ngIf="codeError == '998'">Lo sentimos no pudimos encontrar la página que buscas. Puede que haya sido eliminada o
+      movida.</p>
+    <p *ngIf="codeError == '016'">Estamos mejorando nuestra web para ofrecerte un mejor servicio. <span class='bold'>Si
+        deseas puedes realizar tu pedido.</span></p>
+
+    <div *ngIf="codeError == '005' || codeError == '998'" class="error-html-content">
+      <p *ngIf="codeError == '005'" class='error-link'>puedes volver a la <a class='error-link' href='#'>página
+          anterior</a></p>
+      <p *ngIf="codeError == '998'">puedes volver a la <a href='#' class='error-link'>página anterior</a></p>
+    </div>
+
+    <ng-container *ngIf="codeError == '016'">
+      <a class="btn primary medium m-b4 submit" [href]="'maintenance.error-page.'+_codeError+'.urlGoToOrder'|translate"
+        target="_blank">
+        Ir a pedidos
+      </a>
+      <div class="mt-4">
+        <a [href]="'maintenance.error-page.'+_codeError+'.urlIcorporacion'| translate" target="_blank">¿Deseas
+          incorporarte?</a>
+      </div>
+    </ng-container>
+  </div>
+</div>

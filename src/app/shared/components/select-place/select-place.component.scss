@@ -1,0 +1,84 @@
+:host {
+  .select-control {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    background: white;
+
+  }
+  .select-selected.disabled {
+    background-color: #E8E8E9;
+    border-color: #E8E8E9;
+    color: #A4A5A9;
+
+  }
+
+  .select-control option[selected="true"] {
+    background-color: #1867D2;
+    color: white;
+  }
+
+  .invalid {
+    border: 1px solid #FF0000;
+  }
+
+  .focus-select {
+    box-shadow: 0 0 4px 0 #4FA8E5;
+    border-top: 0;
+    border: 1px solid #4FA8E5 !important;
+  }
+
+  .select-selected {
+    display: block;
+    border: 1px solid #A4A5A9;
+    border-radius: 2px;
+    background-color: #FFFFFF;
+    padding: 20px 16px 4px 16px;
+    width: 100%;
+    color: #1C1F28;
+    font-size: 16px;
+    line-height: 24px;
+    outline: none;
+    height: initial;
+    font-weight: 300;
+  }
+
+  .select-selected:focus {
+    border-bottom-color: #3f51b5;
+    /* Color de foco */
+  }
+
+  .select-control select {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .placeholder {
+    font-size: 16px;
+    line-height: 24px;
+    position: absolute;
+    cursor: text;
+    top: 13px;
+    left: 16px;
+    color: #121111;
+    font-weight: 500;
+    transform: translate3d(0, 0, 0);
+    transition: all 0.2s ease-in-out;
+    text-transform: none;
+    font-family: Maison-Neue-Book;
+
+  }
+
+  //:placeholder-shown cuando el place holder esta siendo mostrado
+  .select-selected:focus+.placeholder,
+  .select-selected:not(:placeholder-shown)+.placeholder {
+    top: 4px;
+    font-size: 12px;
+  }
+
+}

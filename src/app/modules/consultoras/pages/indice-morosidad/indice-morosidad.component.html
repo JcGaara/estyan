@@ -1,0 +1,32 @@
+<div class="content-area ggp-v2 seguimiento" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header"  [ngClass]="{'sticky-active': isStickyActive }">
+
+        <div class="container">
+            
+            <div class="flex g-14 mb-16 sticky-active-hide">
+                <div>
+                    <h1 class="s-24 mb-0">¿Cómo cálculo el IM?</h1>
+                </div>
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        ¿Cómo cálculo el IM?
+                    </div>
+                </div>
+                <div class="mb-16 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                    <div> {{ 'grupoPersonal.updateAt' | translate }} </div>
+                    <div> {{ this.lastUpdateService.lastUpdate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+       
+             
+        </div>
+    </div>
+</div>

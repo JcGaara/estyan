@@ -1,0 +1,299 @@
+// =============================================================================
+// VARIABLES Y CONFIGURACIÓN
+// =============================================================================
+
+// Colores principales
+$primary-bg-color: #f8f9fa;
+$card-bg-color: white;
+$text-primary-color: #333;
+$arrow-color: #ff9f43;
+
+// Espaciado
+$padding-desktop: 20px;
+$padding-mobile: 12px;
+$padding-mobile-small: 8px;
+$gap-desktop: 8px;
+$gap-mobile: 8px;
+$gap-mobile-small: 6px;
+
+// Tamaños de fuente
+$font-size-desktop-label: 12px;
+$font-size-desktop-number: 16px;
+$font-size-mobile-label: 11px;
+$font-size-mobile-number: 12px;
+$font-size-mobile-small: 12px;
+
+// Tamaños de indicadores
+$indicator-size-with-circle: 34px;
+$indicator-size-desktop: 24px;
+$indicator-size-mobile: 32px;
+$indicator-size-mobile-small: 28px;
+
+// Breakpoints
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1360px;
+$breakpoint-mobile-small: 480px;
+
+// =============================================================================
+// ESTILOS PRINCIPALES DEL COMPONENTE
+// =============================================================================
+
+
+
+
+.grupo_personal {
+
+
+  // Header del componente
+  .head-grupo-personal {
+    margin-bottom: 24px;
+
+    h5 {
+      font-size: 24px;
+      font-weight: 600;
+      color: $text-primary-color;
+      margin: 0;
+    }
+  }
+
+  // Contenido principal
+  .body-grupo-personal {
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: $gap-desktop;
+
+      margin: 0 auto;
+
+      // Configuración para tablets
+      @media (min-width: $breakpoint-tablet) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      // Configuración para desktop
+      @media (min-width: $breakpoint-desktop) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+
+    @media (hover: hover) {
+        .card-item:hover .number-indicator {
+            transform: scale(1.1); /* group-hover:scale-110 */
+        }
+
+        .card-item:hover .icon-chevron-right-orange{
+            transform: translateX(0.25rem); 
+        }
+    }
+
+
+
+    // Estilos de las tarjetas individuales
+    .card-item {
+      background: $card-bg-color;
+      border-radius: 12px;
+      padding: 12px 8px;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(210, 210, 212, 1);
+
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      transform-origin: center;
+
+
+      // Efecto hover para desktop
+      @media (hover: hover) {
+        &:hover {
+          transform: scale(1.03) translateY(-0.25rem);
+          /* scale-105 y -translate-y-1 */
+          border-color: rgba(220, 88, 42, 0.3);
+          /* #DC582A/30 */
+        }
+      }
+
+      // Indicador numérico con color
+      .number-indicator {
+        width: $indicator-size-with-circle;
+        height: $indicator-size-desktop;
+        border-radius: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 4px;
+        flex-shrink: 0;
+
+        span {
+          font-size: 12px;
+          color: #1C1F28;
+          line-height: 16px;
+          font-family: Maison-Neue-Demi;
+        }
+
+        // =============================================================================
+        // COLORES DE LOS INDICADORES POR CATEGORÍA
+        // =============================================================================
+
+        &.reactivar {
+          background-color: #FFCF88; // Naranja claro
+        }
+
+        &.retener {
+          background-color: #FFCF88; // Naranja claro
+        }
+
+        &.sin-1er-pedido {
+          background-color: #D2D2D4; // Gris claro
+        }
+
+        &.incorporables {
+          background-color: #E5E7F8; // Púrpura/lavanda claro
+        }
+
+        &.deuda {
+          background-color: #F7ADAA; // Rojo/rosa claro
+        }
+
+        &.inicio-ganador {
+          background-color: #B9DDFE; // Azul claro
+        }
+
+        &.activas {
+          background-color: #D2F5F2; // Verde/teal claro
+        }
+
+        &.celebraciones {
+          background-color: #E8D4DF; // Rosa/mauve claro
+        }
+      }
+
+      // Etiqueta de la tarjeta
+      .card-label {
+        flex: 3;
+        font-size: $font-size-desktop-label;
+        font-weight: 400;
+        color: $text-primary-color;
+        text-align: left;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        max-width: 96px;
+        width: auto;
+      }
+
+      // Icono de flecha
+      .arrow-icon {
+        color: $arrow-color;
+        font-size: $font-size-desktop-number;
+        //margin-left: 12px;
+        //flex-shrink: 0;
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// RESPONSIVE DESIGN - TABLETS Y MÓVILES
+// =============================================================================
+
+@media (max-width: #{$breakpoint-tablet - 1}) {
+  .grupo_personal {
+
+    .head-grupo-personal {
+      margin-bottom: 16px;
+
+      h5 {
+        font-size: 20px;
+        text-align: left;
+      }
+    }
+
+    .body-grupo-personal {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: $gap-mobile;
+        max-width: 100%;
+      }
+
+      .card-item {
+        padding:12px 8px;
+       
+        border-radius: 8px;
+
+
+
+
+
+  
+      }
+    }
+  }
+}
+
+// =============================================================================
+// RESPONSIVE DESIGN - MÓVILES PEQUEÑOS
+// =============================================================================
+
+@media (max-width: $breakpoint-mobile-small) {
+  .grupo_personal {
+    padding: 24px 0;
+
+    .head-grupo-personal {
+      margin-bottom: 12px;
+
+      h5 {
+        font-size: 18px;
+      }
+    }
+
+    .body-grupo-personal {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: $gap-mobile-small;
+      }
+
+      .card-item {
+        padding:12px 8px;
+       
+
+        .number-indicator {
+          width: 34px;
+          height:24px;
+          margin-right: 6px;
+
+          span {
+            font-size: $font-size-mobile-small;
+          }
+        }
+
+        .card-label {
+          font-size: $font-size-mobile-small;
+        }
+
+        .arrow-icon {
+          font-size: $font-size-mobile-small;
+          margin-left: 4px;
+        }
+      }
+    }
+  }
+}
+
+
+
+@media only screen and (max-width: 1023px) {
+
+
+
+  .grupo_personal {
+    padding: 24px 0;
+  }
+
+
+}
+
+//Skeleton Fin

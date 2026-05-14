@@ -1,0 +1,115 @@
+@if (data()) {
+  <!-- {{data() | json}} -->
+  <div class="modal-header">
+    <div class="button">
+      <button
+        type="button"
+        class="btn-close"
+        aria-label="Close"
+        (click)="closeModal()"
+      ></button>
+    </div>
+    <div
+      class="sueno_img"
+        [style]="
+          seguimientoService.seguimientoData.isBono
+            ? `background: #f1f1f1 url(/imagen-bono.jpg)`
+            : `background: #f1f1f1 url(${data()?.datosPar?.milestoneImg})`
+        "
+    ></div>
+    <!-- <div class="notification">
+        <ynb-notification
+          [align]="'flex-start'"
+          icon="triangle"
+          theme="warning"
+          text="No estás cumpliendo con el monto de venta para lograr tu sueño PAR+."
+        />
+      </div> -->
+  </div>
+  <!-- BODY -->
+  <div class="modal-body">
+    <div class="title">
+      <h3 class="book">
+        {{
+          "seguimiento.draeamTitle"
+            | translate: { star: data()?.datosPar?.milestoneDream }
+        }}
+      </h3>
+      <h1 class="demi">
+        @if (seguimientoService.seguimientoData.getDreamDescriptionModal()) {
+          ¡{{
+            seguimientoService.seguimientoData.getDreamTranslateKey()
+              | translate
+                : {
+                    dream: seguimientoService.seguimientoData.isBono
+                      ? ''
+                      : seguimientoService.seguimientoData.getDreamDescriptionModal(),
+                  }
+          }}!
+        }
+      </h1>
+    </div>
+    <!-- CDR -->
+    <div class="cdr">
+      <div class="cdr-head">
+        <div class="book">Estrella actual:</div>
+        <div class="demi star">
+          {{ data()?.datosPar?.milestoneCurrent }} <img src="/icons/star.svg" />
+        </div>
+      </div>
+      <div class="cdr-body">
+        <div>
+          <label for="" class="book">Venta {{ data().camp }}:</label>
+            @if(data()?.ventagp?.mainStart == 70){
+              <span class="demi">{{ utils.formatPublicSale(data()?.ventagp?.gv) }}</span>
+            }
+            @if(data()?.ventagp?.mainStart >= 80){
+              <span class="demi">{{ utils.formatPublicSale(data()?.ventagp?.familySaleCamp) }}</span>
+            }
+        </div>
+        <div>
+          <label for="" class="book">Meta {{ seguimientoService.seguimientoData.isBono ? 'Bono' : 'Sueño'}} PAR+:</label>
+          <span class="book">{{
+            utils.formatPublicSale(data()?.ventagp?.growthGoal)
+          }}</span>
+        </div>
+      </div>
+    </div>
+    <!-- CDR END -->
+    @if (!calcSale() && data()?.week ) {
+    <!-- @if (!calcSale()) { -->
+      <div class="notification">
+        <ynb-notification
+          [align]="'flex-start'"
+          icon="triangle"
+          theme="warning"
+          text="No estás cumpliendo con el monto de venta para lograr tu sueño PAR+."
+        />
+      </div>
+    }
+    <div class="list">
+      <span>Recuerda que también necesitas estos requisitos:</span>
+      <ul>
+        <li>
+          Promedio IM anual:
+          {{ data()?.datosPar?.milestoneDelinquencyRateGoal }}%
+        </li>
+        <li>
+          {{
+            seguimientoService.seguimientoData.isBono
+              ? "Cuadrante"
+              : "Formación"
+          }}: {{ data()?.datosPar?.milestoneGoalTrainerDirector }}
+        </li>
+      </ul>
+    </div>
+    <div class="content_button">
+      <ynb-button-round
+        text="Ir a Reporte PAR+"
+        type="orange-border"
+        [full]="true"
+        (accion)="btnAction()"
+      />
+    </div>
+  </div>
+}

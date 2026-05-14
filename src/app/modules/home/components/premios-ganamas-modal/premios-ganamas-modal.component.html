@@ -1,0 +1,12 @@
+<div class="modal-premios-ganamas ggp-v3" *ngIf="_initialized">
+    <div class="modal-header ggp-v2">
+        <div class="flex-sw">
+        <h4>{{"home.ganamas.title" | translate}} {{this.campaign.replace('C0','C')}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('closed')"></button>
+        </div>       
+        
+    </div>
+    <div class="modal-body ggp-v2">
+      <app-premios-ganamas [campaign]="campaign" [isModal]="true"></app-premios-ganamas>        
+    </div>
+</div>

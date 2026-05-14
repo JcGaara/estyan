@@ -1,0 +1,43 @@
+:host {
+  display: inline-flex;
+}
+
+$size_load: 20px;
+
+.icon_svg {
+  display: inline-block;
+
+  width: var(--icon-size);
+  height: var(--icon-size);
+
+  background-color: currentColor;
+
+  mask-image: var(--icon-url);
+  -webkit-mask-image: var(--icon-url);
+
+  mask-size: contain;
+  -webkit-mask-size: contain;
+
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+
+  mask-position: center;
+  -webkit-mask-position: center;
+
+  &.loading {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    background-image: url('/icons/spinner-md.svg');
+    background-repeat: no-repeat;
+    background-size: var(--icon-size) var(--icon-size);
+    display: inline-block;
+    vertical-align: middle;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,123 @@
+<div class="mb-24">
+  <app-bubble-group-template
+    [Titulo]="'home.bubbles.quadrant.title' | translate"
+    [title]="'home.bubbles.quadrant.title' | translate"
+    (onOpen)="open()"
+    (onToggle)="toggle($event)"
+    [titleIcon]="'cuadrante'"
+    [showHeaderOld]="false"
+    [TagComponent]="this.tagComponent"
+  >
+    <ng-container headerRigth>
+      @if (showBadge()) {
+        <ynb-badge [text]="quadrant()" theme="gray"></ynb-badge>
+      } @else {
+        @if (showAlertPpedExtra()) {
+          <span class="alerta-head">
+            ¡Si añades 1 PPED adicional&nbsp;<b>recibes {{formatBonoExtra()}} extra!</b>
+          </span>
+        }
+      }
+    </ng-container>
+
+    <ng-container value>
+      {{ quadrant() }}
+    </ng-container>
+    <ng-container body>
+      <div class="cuadrant">
+        <div class="cuadrant-divider hidden-head"></div>
+        @if (isWinSaleRequerid() && isWinPpedRequerid()) {
+          @let bono = isWinBonoExtraRequerid() ? ", además de " + formatBonoExtra() + " extra!" : "!";
+
+          <ynb-notification
+            padx="12px"
+            textColor="#1D6368"
+            [font]="'14px'"
+            theme="success"
+            text="<b>Cuadrante actual: {{quadrant()}}</b> ¡Ganaste un bono de {{utils.formatAmount(projectionCamp()?.quadrantBonus)}} en tus honorarios{{ bono }}"
+          ></ynb-notification>
+        } @else {
+          @let txt = bono()
+              ? "Para subir a Cuadrante A y ganar un bono de " + formatBono() + ", necesitas:"
+              : "Para subir a Cuadrante A necesitas:";
+
+          <ynb-notification
+            padx="0px"
+            [font]="'14px'"
+            text="<b>Cuadrante actual: {{ quadrant() }}</b><br> {{ txt }}"
+          ></ynb-notification>
+        }
+        <!-- ALERTA VENTA -->
+        <section class="alertas">
+          <div [class]="isWinSaleRequerid() ? 'dos' : 'uno'">
+            <ynb-notification
+              padx="0px"
+              [font]="'14px'"
+              [icon]="isWinSaleRequerid() ? 'check' : 'triangle'"
+              [iconColor]="isWinSaleRequerid() ? '#1D6368' : '#B02B25'"
+              [text]="'Venta requerida: <b>' + formatSaleRequerid() + '</b>'"
+            ></ynb-notification>
+            @if (showAlertWeekFitSale()) {
+              <ynb-notification
+                theme="danger"
+                [font]="'14px'"
+                [text]="'Te falta <b>' + formatCalcSaleAmount() + '</b> para lograrlo'"
+              ></ynb-notification>
+            }
+          </div>
+          <!-- ALERTA PPED -->
+          <div [class]="isWinPpedRequerid() ? 'dos' : 'uno'">
+            <ynb-notification
+              padx="0px"
+              [font]="'14px'"
+              [icon]="isWinPpedRequerid() ? 'check' : 'triangle'"
+              [iconColor]="isWinPpedRequerid() ? '#1D6368' : '#B02B25'"
+              [text]="'PPED requeridos: ' + ppedRequerid()"
+            ></ynb-notification>
+            @if (showAlertWeekFitPped()) {
+              <ynb-notification
+                theme="danger"
+                [font]="'14px'"
+                [text]="'Necesitas <b>' + calcPPEDAmount() + ' PPED más</b> para calificar'"
+              ></ynb-notification>
+            }
+          </div>
+          <!-- ALERTA BONO EXTRA -->
+          @if (isWinBonoExtraRequerid()) {
+            <div>
+              <ynb-notification
+                padx="0px"
+                [font]="'14px'"
+                [icon]="'check'"
+                [iconColor]="'#1D6368'"
+                text="Bono extra por PPED adicional"
+              ></ynb-notification>
+            </div>
+          }
+        </section>
+        @if (showAlertPpedExtra()) {
+          <div class="cuadrant-divider hidden-line"></div>
+          <section class="hidden-body">
+            <ynb-notification
+              [align]="'flex-start'"
+              padx="0px"
+              [font]="'14px'"
+              [icon]="'circle'"
+              iconColor="#0155A3"
+              [text]="'¡Si añades 1 PPED adicional <b>recibes ' + formatBonoExtra() + ' extra</b>'"
+            ></ynb-notification>
+          </section>
+        }
+      </div>
+
+        
+  <!-- <div *ngIf="this.urlredirect != ''" style="padding: 7px">
+    <div class="row">
+      <a class="btn-v2 secondary medium mb-8" href="{{ this.urlredirect }}">
+        Ver Reporte
+      </a>
+    </div>
+  </div> -->
+    </ng-container>
+  </app-bubble-group-template>
+</div>

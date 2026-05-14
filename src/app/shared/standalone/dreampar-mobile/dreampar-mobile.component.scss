@@ -1,0 +1,69 @@
+.sueno_load_mobi {
+    display: none;
+    @media (max-width: 767px) {
+        display: block;
+    }
+}
+
+.sueno {
+    border: 1px solid #1c1f28;
+    border-radius: 999px;
+    height: 30px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 12px;
+    padding-right: 5px;
+    letter-spacing: 0.2px;
+    gap: 6px;
+    background: white;
+    margin-right: 2px;
+    @media (min-width: 767.99px) {
+        display: none;
+    }
+    &.alert {
+        &::after,
+        &::before {
+            content: "";
+            position: absolute;
+            width: 8px;
+            right: 0;
+            top: 1px;
+            height: 8px;
+            background: #dc582a;
+            border-radius: 20px;
+        }
+
+        &::before {
+            animation: pulse 1.5s infinite;
+        }
+    }
+    span {
+        font-size: 14px;
+        line-height: 20px;
+        color: #1c1f28;
+    }
+    &_img {
+        border-radius: 1002px;
+        height: 20px;
+        width: 20px;
+        display: block;
+        background-position: center center !important;
+        background-size: cover !important;
+    }
+}
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    70% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}

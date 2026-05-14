@@ -1,0 +1,16 @@
+<div class="app-main ggp-v2" [class.restricted]="this.authService.isRestrictedBySanction  ">
+  <app-header (refreshData)="refreshPage()"></app-header>
+  <div class="content">
+    <div class="toolbar-restricted-by-sanction-trigger" *ngIf="this.authService.isRestrictedBySanction">
+      <div class="">
+        <img loading="lazy" src="../../../../../assets/v2/icons/icon-lock-filled.svg" /> <span class="s-16"> {{ 'header.toolbarRestricted' |
+        translate }}</span>
+      </div>
+    </div>
+    <div [@triggerName]="prepareRoute(outlet)" id="layout_class" style="height: 100%;">
+      <router-outlet #outlet="outlet"></router-outlet>
+    </div>
+  </div>
+  <app-footer *ngIf="!hideFooter"></app-footer>
+  <app-loader *ngIf="this.loading" [percentage]="this.totalPercentage"></app-loader>
+</div>

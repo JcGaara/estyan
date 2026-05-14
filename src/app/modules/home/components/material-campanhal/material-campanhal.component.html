@@ -1,0 +1,83 @@
+<div id="materiales-campanha">
+    <div *ngIf="this.materiales.length > 0">
+        <div class="materiales-header mb-16">
+            <div class="s-20 bold ">
+                {{"home.materialCampaignhal.title" | translate}}
+            </div>
+            <button class="ver-todo-btn" (click)="openMaterialesVerTodo()">
+              <span>Ver todo</span>
+              <img src="../../../../../assets/v2/icons/icon-chevron-right-orange.svg">
+            </button>
+          </div>
+
+        <div class="wrap-carrousel" #wrapCarrousel>
+            <div class="material-campagnha-carrusel zoom-in">
+                <owl-carousel-o [options]="optionsMateriales">                  
+                    <ng-template carouselSlide [width]="150" *ngFor="let material of materiales">
+                       
+                        <a  target="_blank" [href]="getURLExternal(getCampaign(material.isCurrentCampaign),material.url,material.key)" (click)="clickHandler($event,getCampaign(material.isCurrentCampaign),material.key)" *ngIf="material.key !== 'PREMIOS_GANAMAS' && material.key !== 'REPORTE_CAMPANAL'">
+                            <div   class="material-card">
+                                <div class="tag-new" *ngIf="material.isNew">
+                                    Nuevo
+                                </div>
+                                <div class="material-content">
+                                    <div class="material-image-section">
+                                  
+                                        <img class="material-image" src="{{material.image}}"
+                                            alt="Material" />
+                                        <div class="material-info">
+                                            <div class="material-title"> {{ getLabel(material.label) }} </div>
+                                            <div class="material-tag" *ngIf="material.isCurrentCampaign">
+                                                <span class="tag-text">Actual</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slide-show-more-overlay"></div>
+                                <div class="slide-show-more tag medium">
+                                  Ver detalles
+                                </div>
+                            </div>
+                        </a>
+
+                        <a (click)="clickHandler($event,getCampaign(true),material.key)" *ngIf="material.key ==='PREMIOS_GANAMAS' || material.key === 'REPORTE_CAMPANAL'">
+                            <div   class="material-card">
+                                <div class="tag-new" *ngIf="material.isNew">
+                                    Nuevo
+                                </div>
+                                <div class="material-content">
+                                    <div class="material-image-section">
+                                
+                                        <img class="material-image" src="{{material.image}}"
+                                            alt="Material" />
+                                        <div class="material-info">
+                                            <div class="material-title"> {{ getLabel(material.label) }} </div>
+                                            <div class="material-tag" *ngIf="material.isCurrentCampaign">
+                                                <span class="tag-text">Actual</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slide-show-more-overlay"></div>
+                                <div class="slide-show-more tag medium" *ngIf="!isBPlanDownloading">
+                                  Ver detalles
+                                </div>
+                                <div class="show-loading medium" *ngIf="material.key === 'REPORTE_CAMPANAL' && isBPlanDownloading">
+                                    <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                        </a>
+                        
+
+                        
+                        
+                        
+                    </ng-template>
+
+                </owl-carousel-o>
+            </div>
+
+        </div>
+    </div>
+
+</div>

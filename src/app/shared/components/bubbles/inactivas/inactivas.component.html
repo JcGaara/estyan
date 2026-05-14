@@ -1,0 +1,42 @@
+<!-- <section class="card_inact_info">
+    <section class="card_inact_info-header">
+        <img class="card_inact_info-header-img" src="/images/person-alerta.png" alt="inactivas">
+    </section>
+    <section class="card_inact_info-body">
+        <p class="card_inact_info-body-title">¡Aún puedes obtener ganancias con Yanbal!</p>
+        <p class="card_inact_info-body-subtitle">Aprovecha los descuentos exclusivos y las promociones de esta campaña.
+        </p>
+        <ynb-button-round class="card_inact_info-body-btn" text="Realizar Pedido" type="orange" padX="16px"
+            padY="8px" textSize="12px" />
+    </section>
+</section> -->
+
+<section class="card_inact">
+    <img class="card_inact-img" src="/cards/inactividad.png" alt="inactivas">
+    <section class="card_inact-info">
+        <p class="card_inact-info-title1">{{'home.bubbles.inactives.titleCamp' | translate}}: {{cantidadInactivas()}}
+        </p>
+        <p class="card_inact-info-title2">{{'home.bubbles.inactives.titlePedido' | translate}}:
+            {{getLastCampaignFormatted()}}</p>
+    </section>
+</section>
+
+<!-- <div class="mb-24">
+    <app-bubble-group-template [Titulo]="'home.bubbles.inactives.title' | translate"  (onOpen)="open()">
+        <ng-container value>
+            {{cantidadInactivas()}}
+        </ng-container>
+        <ng-container body>
+            <app-card-single-value [title]="'home.bubbles.inactives.title2' | translate"  [value]="cantidadInactivas()" [description] ="'home.bubbles.inactives.description' | translate: { periodoInactivo: getLastCampaignFormatted }" ></app-card-single-value>
+
+            <div *ngIf="this.urlredirect!=''" style="padding:7px;">
+                <div class="row">
+                    <a class="btn-v2 secondary medium mb-8" href="{{this.urlredirect}}">
+                    Ver Reporte
+                    </a>
+                </div>
+            </div>
+            
+        </ng-container>
+    </app-bubble-group-template>
+</div> -->

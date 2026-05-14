@@ -1,0 +1,25 @@
+header{
+    padding:16px 0;
+    min-height: 56px;
+    box-shadow: 0 3px 6px 0 rgba(0,0,0,0.1);
+}
+
+header .brand img {
+    width: 120px;
+}
+
+header  .top-bar .container {
+    display: flex;
+    justify-content: center;
+}
+
+.login-container{
+    padding: 64px 0;
+}
+
+.centerRc{
+    
+    display: grid;
+    justify-content: center;
+
+}

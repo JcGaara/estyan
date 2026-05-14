@@ -1,0 +1,17 @@
+<div class="indicador" [class.success]="showMeta() && isMetaSuccess()" [class.notmeta]="!showMeta()" [class.noclick]="!showRedirect()" (click)="onRedirect.emit(inUrlRedirect())">
+  <div class="indicador-info">
+    <span class="indicador-info-value">{{ text() }}: {{ value() }}</span>
+
+    @if(showMeta()) {
+    @if(isMetaSuccess()) {
+    <ynb-badge [text]="textMeta() + ': ' + metaValue() + ' ' + textSuccess()" theme="success_border"></ynb-badge>
+    } @else {
+    <span class="indicador-info-value">{{textMeta()}}: {{ metaValue() }}</span>
+    }
+    }
+
+  </div>
+  @if(showRedirect()) {
+  <app-icon class="indicador-icon" [name]="'chevron'"/>
+  }
+</div>

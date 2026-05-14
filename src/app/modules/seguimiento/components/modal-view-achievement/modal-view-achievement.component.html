@@ -1,0 +1,76 @@
+<section class="md_logro_meta">
+  <div class="modal-header md_logro_meta-head">
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+  </div>
+
+  <section class="md_logro_meta-img">
+    @if (isGenderWoman) {
+      <img src="images/logro-woman2.png" alt="logro de meta" style="position: relative; top: -20px;">
+    } @else {
+      <img src="images/logro-man2.png" alt="logro de meta">
+    }
+  </section>
+
+  <section class="md_logro_meta-info">
+    <p class="md_logro_meta-info-suptitle">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.suptitle' | translate : {camp: "C"+camp, year: year} }}</p>
+    <p class="md_logro_meta-info-title">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.title' | translate : {name: name} }}</p>
+    <p class="md_logro_meta-info-subtitle1">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.subtitle1' | translate }}</p>
+    <p class="md_logro_meta-info-subtitle2">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.subtitle2' | translate }}</p>
+  </section>
+
+  <section class="md_logro_meta-btns">
+    <ynb-button-round text="{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.donwload' | translate }}" [full]="true" [inPointerNone]="isStaff" [loading]="isLoadDown"
+      [type]="'orange-border'" (accion)="btnDownload()" iconName="download" [inDisabled]="disabledBtns()"></ynb-button-round>
+      @if(canUseNativeShare()) {
+        <ynb-button-round text="{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.shared' | translate }}" [full]="true" [inPointerNone]="isStaff" [loading]="isLoadShare"
+          [type]="'orange'" (accion)="btnShared()" iconName="share" [inDisabled]="disabledBtns()"></ynb-button-round>
+      } @else {
+        <ynb-button-round text="{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.shared' | translate }}" [full]="true" [inPointerNone]="isStaff"
+          [type]="'orange'" iconName="share" [ngbPopover]="infoPpSocial" triggers="click" placement="bottom" popoverClass="share-popover" container="body" [inDisabled]="disabledBtns()"></ynb-button-round>
+      }
+  </section>
+</section>
+
+<section class="content_print_logro">
+  <section class="md_logro_meta_print" #printmodallogro>
+    <section class="md_logro_meta_print-img">
+      @if (isGenderWoman) {
+      <img src="images/logro-woman2.png" alt="logro de meta" class="md_logro_meta_print-img-woman">
+      } @else {
+      <img src="images/logro-man2.png" alt="logro de meta" class="md_logro_meta_print-img-man">
+      }
+    </section>
+  
+    <section class="md_logro_meta_print-info">
+      <p class="md_logro_meta_print-info-suptitle">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.suptitle' | translate
+        : {camp: "C"+camp, year: year} }}</p>
+      <p class="md_logro_meta_print-info-title">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.title' | translate :
+        {name: name} }}</p>
+      <p class="md_logro_meta_print-info-subtitle1">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.subtitle1' |
+        translate }}</p>
+      <p class="md_logro_meta_print-info-subtitle2">{{ 'home.bubbles.personalGroupSales.modalSuccessGoal.subtitle2' |
+        translate }}</p>
+    </section>
+  </section>
+</section>
+
+<ng-template #infoPpSocial>
+  <section class="tooltip_social">
+    <section class="tooltip_social-item" (click)="btnCopyLink()">
+      <app-icon name="sharelink" [size]="24" color="#fff"/>
+      <p class="tooltip_social-item-label">Copiar enlace</p>
+    </section>
+    <section class="tooltip_social-item" (click)="btnSharedDesktop(1)">
+      <app-icon name="whatsapp" [size]="24" color="#fff"/>
+      <p class="tooltip_social-item-label">Whatsapp</p>
+    </section>
+    <section class="tooltip_social-item" (click)="btnSharedDesktop(2)">
+      <app-icon name="messenger" [size]="24" color="#fff"/>
+      <p class="tooltip_social-item-label">Messenger</p>
+    </section>
+    <section class="tooltip_social-item" (click)="btnSharedDesktop(3)">
+      <app-icon name="facebook" [size]="24" color="#fff"/>
+      <p class="tooltip_social-item-label">Facebook</p>
+    </section>
+  </section>
+</ng-template>

@@ -1,0 +1,395 @@
+<div class="mb-24">
+  <app-bubble-group-template
+    [showHeaderOld]="false"
+    [titleIcon]="'deuda'"
+    [Titulo]="'home.bubbles.currentDebt.title' | translate"
+    [title]="'home.bubbles.currentDebt.title' | translate"
+    [urlHeader]="getUrlDeuda"
+    [SubTitulo]="cantidadActivas"
+    (onToggle)="toggle($event)"
+    (onOpen)="open()"
+    [TagComponent]="this.tagComponent"
+  >
+    <ng-container headerRigth>
+      @if(showBadge()) {
+        @if(personalVencidas().length) {
+          <ynb-badge [text]="personalVencidas().length > 1 ? `${personalVencidas().length} cuota vencidas`: `${personalVencidas().length} cuota vencida`" [theme]="'danger'"></ynb-badge>
+        }
+      }@else {
+        <div class="modal-intereses">
+          <span> ¿Sabías que existen sanciones por no pagar tiempo? </span>
+          <a class="demi" (click)="openModalInteres($event)">
+            Conócelas aquí <img src="/icons/chevron-right-orange.svg" alt="" />
+          </a>
+        </div>
+      }
+    </ng-container>
+
+    <ng-container body>
+      <section class="deuda">
+        <section class="deuda-divider"></section>
+        <section class="deuda-content">
+          <div class="cuota-mobile">
+            @if (personalVencidas().length) {
+              <ynb-badge
+                [text]="
+                  personalVencidas().length > 1
+                    ? `${personalVencidas().length} cuota vencidas`
+                    : `${personalVencidas().length} cuota vencida`
+                "
+                theme="danger"
+                clase="danger_border"
+                textColor="#792623"
+              />
+            }
+          </div>
+          <div>
+            <h2 class="demi">Mi deuda:</h2>
+            <span class="amount demi">{{
+              utils.formatAmount(getData?.totalDebt ?? 0)
+            }}</span>
+            <div class="cuota">
+              @if (personalVencidas().length) {
+                <ynb-badge
+                  [text]="
+                    personalVencidas().length > 1
+                      ? `${personalVencidas().length} cuota vencidas`
+                      : `${personalVencidas().length} cuota vencida`
+                  "
+                  theme="danger"
+                  clase="danger_border"
+                  textColor="#792623"
+                />
+              }
+            </div>
+          </div>
+          @if (showBtnPagar()) {
+            @if(isAndinoCountries()) {
+            <ynb-button-round
+              [full]="screenWidth < 1024 ? true : false"
+              padX="24px"
+              type="orange"
+              text="Pagar deuda"
+              (click)="openSatelite()"
+            ></ynb-button-round>
+            } @else {
+                <ynb-button-round
+                  [full]="screenWidth < 1024 ? true : false"
+                  padX="24px"
+                  type="orange"
+                  text="Pagar deuda"
+                   (click)="getUrlPagoSeguro()"
+                ></ynb-button-round>
+             
+            }
+          }
+        </section>
+      </section>
+      @if (getData) {
+        <section class="cdr-deudas">
+          <ynb-debts
+            [hideborder]="true"
+            [list]="getData?.debts ?? []"
+            [code]="getData?.consultantCode"
+            [dataDebts]="detalleService?.debtsDetail"
+            (action)="getDebts($event)"
+          />
+        </section>
+      }
+      <section class="alerta">
+        <div>
+          <span> ¿Sabías que existen sanciones por no pagar tiempo? </span>
+          <a class="demi" (click)="openModalInteres($event)">
+            Conócelas aquí <img src="/icons/chevron-right-orange.svg" alt="" />
+          </a>
+        </div>
+      </section>
+      <!-- OLD -->
+      <!-- <ul ngbNav #navDeuda="ngbNav" class="nav-tabs">
+        <li ngbNavItem>
+          <button
+            ngbNavLink
+            *ngIf="!isUserCNS"
+            (click)="eventClickAccordionDeudaPersonal()"
+          >
+            {{ "seguimiento.DeudaGPTotal.textoTab01" | translate }}
+          </button>
+          <ng-template ngbNavContent>
+            <div class="card card-debs mb-16">
+              <div class="card-header">
+                <div>
+                  {{
+                    "seguimiento.DeudaGPTotal.deudaPersonalCampanha"
+                      | translate: { campanha: numberFormatCampaign }
+                  }}
+                </div>
+                <div class="s-20 bold mb-12">
+                  {{ personaltotalDebtFormatted }}
+                </div>
+                <div>
+                  <ng-container
+                    *ngIf="
+                      isAndinoCountries();
+                      then andinosHeader;
+                      else latamHeader
+                    "
+                  ></ng-container>
+
+                  <ng-template #andinosHeader>
+                    <a
+                      class="btn-v2 primary medium mb-8"
+                      (click)="openSatelite()"
+                      target="_blank"
+                      *ngIf="showPagoSeguro"
+                      >{{
+                        "seguimiento.DeudaGPTotal.textoEfectuarPago" | translate
+                      }}</a
+                    >
+                  </ng-template>
+
+                  <ng-template #latamHeader>
+                    <a
+                      [attr.href]="getUrlPagoSeguro()"
+                      (click)="
+                        authService.isStaff() ? $event.preventDefault() : null
+                      "
+                      class="btn-v2 primary medium mb-8"
+                      target="_blank"
+                      *ngIf="showPagoSeguro"
+                      >{{
+                        "seguimiento.DeudaGPTotal.textoEfectuarPago" | translate
+                      }}</a
+                    >
+                  </ng-template>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="debspayments-list">
+                  <div
+                    *ngFor="
+                      let item of this.detalleService.debtsPayments?.personal
+                        ?.debts ?? [];
+                      index as i
+                    "
+                  >
+                    <div
+                      *ngIf="item.typeRecord == 'debt'"
+                      class="flex-sw"
+                      (click)="openModalDetalleDeuda($event, item)"
+                    >
+                      <div>
+                        <div class="bold">{{ item.orderTypeDescription }}</div>
+                        <div
+                          class="flex-vl g-4 s-12 crimson-40"
+                          *ngIf="item.debtEnd && item.debtEnd < -1"
+                        >
+                          <img
+                            src="../../../../../assets/v2/icons/icon-alert-crimson-40.svg"
+                          />
+                          <span>{{
+                            "debts.status.debtdue"
+                              | translate: { days: item.debtEnd * -1 }
+                          }}</span>
+                        </div>
+                        <div
+                          class="flex-vl g-4 s-12 crimson-40"
+                          *ngIf="item.debtEnd == -1"
+                        >
+                          <img
+                            src="../../../../../assets/v2/icons/icon-alert-crimson-40.svg"
+                          />
+                          <span>{{
+                            "debts.status.debtdueyesterday" | translate
+                          }}</span
+                          >4444
+                        </div>
+                        <div
+                          class="flex-vl g-4 s-12 crimson-40"
+                          *ngIf="item.debtEnd == 0"
+                        >
+                          <span>{{
+                            "debts.status.expirestoday" | translate
+                          }}</span>
+                        </div>
+                        <div
+                          class="flex-vl g-4 s-12 crimson-40"
+                          *ngIf="item.debtEnd && item.debtEnd > 1"
+                        >
+                          <span>{{
+                            "debts.status.expiresin"
+                              | translate: { days: item.debtEnd }
+                          }}</span>
+                        </div>
+                        <div
+                          class="flex-vl g-4 s-12 crimson-40"
+                          *ngIf="item.debtEnd == 1"
+                        >
+                          <span>{{
+                            "debts.status.dueTomorrow" | translate
+                          }}</span>
+                        </div>
+                      </div>
+                      <div class="flex-vc g-8">
+                        <div *ngIf="!item.flgCancelDebt" class="s-16">
+                          {{
+                            this.amountFormat(
+                              item.currencySymbol,
+                              item.personalDebt ?? 0
+                            )
+                          }}
+                        </div>
+                        <div *ngIf="item.flgCancelDebt" class="s-16">
+                          Pagado
+                        </div>
+                        <div class="actions align-content-center">
+                          <a>
+                            <img
+                              loading="lazy"
+                              class="contenedorModal-imgSvg"
+                              src="../../../../../assets/v2/icons/chevron-right.svg"
+                              alt
+                            />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div *ngIf="item.typeRecord == 'payment'" class="flex-sw">
+                      <div>
+                        <div class="bold">Pago Realizado</div>
+                        <div class="s-12 neutral-70">
+                          {{ item.paymentRegisterDate | date: "dd/MM/yyyy" }}
+                        </div>
+                      </div>
+                      <div class="mint-40 s-16">
+                        {{
+                          this.amountFormat(
+                            item.currencySymbol,
+                            -(item.totalPayment ?? 0)
+                          )
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <app-go-report
+              labelHTML="¿Quieres ver más detalle de tu <strong>Estado de Cuenta</strong>?"
+              labelLink="Ver reporte"
+              [originComponent]="element.nativeElement.tagName"
+            ></app-go-report>
+
+            <app-go-report
+              labelHTML="Consulta el <strong>Estado de Deudas</strong> de campañas anteriores."
+              labelLink="Ver reporte"
+              [originComponent]="element.nativeElement.tagName + '-02'"
+            ></app-go-report>
+
+            <div>
+              <a
+                href="#"
+                class="btn-v2 secondary medium"
+                (click)="openModalInteres($event)"
+                >{{
+                  "seguimiento.DeudaGPTotal.textoBotonInteres" | translate
+                }}</a
+              >
+            </div>
+          </ng-template>
+        </li>
+        <li ngbNavItem *ngIf="!isUserCNS">
+          <button ngbNavLink (click)="eventClickAccordionDeudaGrupal()">
+            {{ "seguimiento.DeudaGPTotal.textoTab02" | translate }}
+          </button>
+          <ng-template ngbNavContent>
+            <div class="card card-debs mb-16">
+              <div class="card-header">
+                <div>
+                  {{
+                    "seguimiento.DeudaGPTotal.deudaGrupalCampanha"
+                      | translate: { campanha: numberFormatCampaign }
+                  }}
+                </div>
+                <div class="s-20 bold">
+                  {{ totalDebtGpFormatted }}
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="debspayments-list">
+                  <div>
+                    <div class="flex-sw">
+                      <div>
+                        <div class="bold">
+                          {{ "seguimiento.DeudaGPTotal.capital" | translate }}
+                        </div>
+                      </div>
+                      <div class="s-16">
+                        {{ capitalGpFormatted }}
+                      </div>
+                    </div>
+
+                    <div class="flex-sw">
+                      <div>
+                        <div class="bold">
+                          {{
+                            "seguimiento.DeudaGPTotal.interesesYGastos"
+                              | translate
+                          }}
+                        </div>
+                      </div>
+                      <div class="s-16">
+                        {{ interestExpensesGpFormatted }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="showSeccionDeudas" class="card mb-16">
+              <div class="badge red mb-8">
+                {{ "seguimiento.DeudaGPTotal.deudas" | translate }}
+              </div>
+              <div class="mb-16">
+                {{
+                  "seguimiento.DeudaGPTotal.mensajeDeudasConContador"
+                    | translate
+                      : {
+                          cantidadConsultoras:
+                            detalleService.debtsPayments?.grupal
+                              ?.debtCountConsultant ?? 0,
+                        }
+                }}
+              </div>
+              <div class="link">
+                <a
+                  href="javascript: void(0);"
+                  (click)="eventClickVerDeudoras()"
+                  class="link bold"
+                  >{{ "seguimiento.DeudaGPTotal.verConsultoras" | translate }}
+                  <img
+                    src="../../../../../assets/v2/icons/icon-chevron-right-orange.svg"
+                  />
+                </a>
+              </div>
+            </div>
+            <div>
+              <a
+                href="#"
+                class="btn-v2 secondary medium"
+                (click)="openModalInteres($event)"
+                >{{
+                  "seguimiento.DeudaGPTotal.textoBotonInteres" | translate
+                }}</a
+              >
+            </div>
+          </ng-template>
+        </li>
+      </ul> -->
+
+      <!-- <div [ngbNavOutlet]="navDeuda"></div> -->
+    </ng-container>
+  </app-bubble-group-template>
+</div>

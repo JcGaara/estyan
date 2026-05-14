@@ -1,0 +1,48 @@
+
+.orders > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+
+.pwd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+@media only screen and (max-width: 1023px) {
+
+    
+.orders > div:first-child {
+    display: block;
+    
+}
+
+
+    .orders > div {
+        display: block;
+    }
+
+    .orders > div > div {
+        margin-bottom: 16px;
+    }
+
+    .pwd {
+        display: block;
+        
+    }
+
+    .pwd > div {
+        margin-bottom: 16px;
+    }
+    
+    
+    .pwd a img {
+     display: none;
+    }
+
+    
+}

@@ -1,0 +1,196 @@
+<div id="premios-ganamas" class="full-width" *ngIf="this.isLoaded && this.levels.length">
+  <div>
+    <div class="premios-ganamas-header mb-16" *ngIf="!isModal">
+      <div class="s-20 bold" [hidden]="!this.levels.length">
+        {{"home.ganamas.title" | translate}} {{this.campaign.replace('C0','C') }}
+      </div>
+      <button class="ver-todo-btn" *ngIf="!this.authService.isStaff() && !this.isEmployee" (click)="openVerMisPremios()">
+        <span>{{"home.ganamas.btnVerTodo" | translate}}</span>
+        <img src="../../../../../assets/v2/icons/icon-chevron-right-orange.svg">
+      </button>
+    </div>
+
+    <ul #tabPremiosGanamas class="nav nav-tabs-two premios-ganamas mb-8"
+      [ngStyle]="{'display':'grid','grid-template-columns': 'repeat(' + this.levels.length + ',1fr)'}" role="tablist">
+      <li class="nav-item" role="presentation" *ngFor="let level of this.levels; index as i">
+        <button class="nav-link bold tag medium" id="{{level}}-tab"
+          [ngClass]="[ level.levelAwardProduct==this.selectedLevelValue ? 'active':'']" data-bs-toggle="tab"
+          [attr.data-bs-target]="'#tab'+level.levelAwardProduct" type="button" role="tab" aria-controls="home"
+          aria-selected="true" (click)="setCurrentAwards($event,level.levelAwardProduct)">
+            {{ this.getTabLabel(level.levelAwardProduct) | translate}}
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="tabPremiosGanamasContent">
+      <div class="tab-pane show-pane" [ngClass]="[level.levelAwardProduct==this.selectedLevelValue ? 'show':'']"
+        id="tab{{level.levelAwardProduct}}" role="tabpanel" aria-labelledby="-tab"
+        *ngFor="let level of this.levels; index as i">
+        <div class="wrap-carrousel" *ngIf="level.levelAwardProduct==this.selectedLevelValue"
+          [ngClass]="{'wrap-carrousel-hide-dots' : (this.currentAwards.length <= 1 && !isDesktop) || (this.currentAwards.length <= 4 && isDesktop)}">
+          <div class="premios-ganamas-carrousel zoom-in" #premiosganamascarrousel [ngClass]="{'withalert': level.levelAwardProduct!='0' && !this.isEmployee}">
+            <owl-carousel-o #carouselRef [options]="optionsPremios"
+              [ngClass]="{'carousel-hide-dots' : (this.currentAwards.length <= 1 && !isDesktop) || (this.currentAwards.length <= 4 && isDesktop) }">
+              <ng-template carouselSlide [width]="156" *ngFor="let awardProduct of this.currentAwards; index as j">
+                <div class="premio-ganamas"
+                  (click)="openModalDetalle($event,this.getTabLabel(level.levelAwardProduct),this.campaign,j,this.currentAwards )">
+                  <figure>
+                    <img [src]="homeService.currentcampaign ? this.productURL(awardProduct) : ''"
+                      (error)="handleImageError($event)" alt="image premio ganamas"
+                      [attr.data-product-code]="awardProduct.productCode">
+                  </figure>
+                  <div class="content">
+                    <div class="flex-sw mb-8">
+                      <div>
+
+
+                        <div class="tag-status " *ngIf="!authService.isAndinoCountry()">
+                          <div class="tag-text">{{"home.ganamas."+awardProduct.awardType | translate}}</div>
+
+                        </div>
+                      </div>
+                      <div class="img-download" *ngIf="isCEMS"
+                        (click)="downloadImage($event, awardProduct, $event.target)"><img
+                          src="../../../../../assets/v3/icons/icon-download.svg" alt="info">
+                      </div>
+                    </div>
+                    <p class="bold description s-14">{{awardProduct.productName}}</p>
+                    <div class="stock-container" *ngIf="showStock">
+                      <div class="stock"
+                        *ngIf="awardProduct.stock!=null && !checkMostrarPocasUnidades(awardProduct.stock, awardProduct.stockMaximum)">
+                        Stock: {{awardProduct.stock}}
+                      </div>
+
+                      <div class="stock bold s-12 info"
+                        *ngIf="awardProduct.stock!=null && checkMostrarPocasUnidades(awardProduct.stock, awardProduct.stockMaximum)">
+                        ¡Pocas unidades!
+                      </div>
+
+                    </div>
+
+                  </div>
+                  <div class="slide-show-more-overlay" *ngIf="!isModal"></div>
+                  <div class="slide-show-more tag medium" *ngIf="!isModal">
+                    Ver detalles
+                  </div>
+
+                </div>
+              </ng-template>
+
+
+
+            </owl-carousel-o>
+          </div>
+
+          <div class="alert" *ngIf="level.levelAwardProduct!='0'  &&  !this.isEmployee">
+            <img class="alert-image" src="../../../../../assets/v3/icons/icon-gift.png" alt="Alert Icon" />
+            <div class="alert-message"
+              [innerHTML]="'home.ganamas.threshold' | translate :{level:this.currentLevelValue, currency: this.currencySymbol ,amount: this.currentLevelThreshold | number : '1.0-0':this.authService.getLocaleID() }">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="carousel_ganamas skeleton-v2" *ngIf="!this.isLoaded">
+  <div class="carousel_ganamas_container">
+    <div class="carousel_ganamas_head gradien-400"></div>
+    <div class="carousel_ganamas_head gradien-400"></div>
+  </div>
+  <div class="carousel_ganamas_tag">
+    <div class="carousel_ganamas_tag_black gradien-100"></div>
+    <div class="carousel_ganamas_tag_black gradien-100"></div>
+    <div class="carousel_ganamas_tag_black gradien-100"></div>
+    <div class="carousel_ganamas_tag_black gradien-100"></div>
+    <div class="carousel_ganamas_tag_black gradien-100"></div>
+  </div>
+  <div class="carousel_ganamas_card_text">
+    <div class="carousel_ganamas_card">
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+      <div class="carousel_ganamas_atom_reward">
+        <div class="carousel_ganamas_atom_reward_image">
+          <div class="carousel_ganamas_atom_reward_rectangle_1185 gradien-400"></div>
+        </div>
+        <div class="carousel_ganamas_atom_reward_text">
+          <div class="carousel_ganamas_atom_reward_tag_status gradien-100"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2528 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2529 gradien-400"></div>
+          <div class="carousel_ganamas_atom_reward_rectangle_2530 gradien-100"></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="frame_1321318191">
+      <div class="scroll"></div>
+    </div>
+    <div class="level_tag"></div>
+  </div>
+</div>

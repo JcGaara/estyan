@@ -1,0 +1,111 @@
+@use '../../../../../../../styles/mixins/typography.mixins' as mix;
+
+.awards_camp {
+  &-wrapper {
+    position: relative;
+    width: var(--contentWidth);
+  }
+
+  &-cards {
+    &-card {
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-sizing: content-box;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid #D2D2D4;
+      // flex: 0 0 auto;
+      // flex-shrink: 0;
+      // max-width: $width_cards;
+
+      &-badge {
+        position: absolute;
+        top: 12px;
+        left: 16px;
+      }
+
+      &-img {
+        width: 100%;
+        height: auto;
+        min-height: 200px;
+        object-fit: cover;
+      }
+
+      &-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        padding-top: 16px;
+
+        &-info {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+
+          &-title {
+            @include mix.text(sm, demi);
+          }
+
+          &-name {
+            @include mix.text(md);
+            // text-transform: lowercase;
+
+            // &::first-letter {
+            //   text-transform: uppercase;
+            // }
+          }
+
+          &-item {
+            &-value {
+              @include mix.text(sm);
+            }
+          }
+        }
+
+        &-alert {
+          padding-top: 12px;
+        }
+      }
+
+      &:last-child {
+        margin-right: 0px !important;
+      }
+
+    }
+
+    &-cardgen {
+      background-color: #F5F3EF;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      padding: 24px;
+
+      &-img {
+        img {
+          width: 96px;
+          height: 96px;
+        }
+      }
+
+      &-titles {
+        text-align: center;
+
+        &-title {
+          @include mix.text(md, demi);
+        }
+
+        &-subtitle {
+          margin-top: 4px;
+          @include mix.text(sm);
+        }
+      }
+    }
+  }
+}

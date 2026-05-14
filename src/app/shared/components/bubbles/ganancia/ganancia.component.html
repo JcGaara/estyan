@@ -1,0 +1,81 @@
+<div class="ganancia mb-24">
+  <app-bubble-group-template (onOpen)="open()" [TagComponent]="this.tagComponent" [showHeaderOld]="false" [isGanancia]="true"
+    [title]="isCurrentCamp() ? ('home.bubbles.ganancia.title' | translate) : ('home.bubbles.ganancia.titleNotCamp' | translate)"
+  >
+    <ng-container headerExtra>
+      <div class="header">
+        <span class="book">{{validate() ? formatHidden() : formatGananciaTotal()}}</span>
+        <ynb-button
+          [block]="validate()"
+          [icon]="validate() ? '/icons/icon-closed-eye.svg' : '/icons/icon-open-eye.svg'"
+          [text]="validate() ? ('home.bubbles.ganancia.btnView' | translate) : ('home.bubbles.ganancia.btnNotView' | translate)"
+          iconColor="white"
+          (actionbtn)="hidden()"
+        ></ynb-button>
+      </div>
+    </ng-container>
+
+    <ng-container body>
+      <section class="ganancia-body">
+        <h3 class="ganancia-body-title">{{'home.bubbles.ganancia.subtitle' | translate}}:</h3>
+        <div class="ganancia-body-data">
+          <div class="ganancia-body-data-item">
+            <div class="ganancia-body-data-item-label">{{'home.bubbles.ganancia.labelEscalaDscto' | translate:  {descuento: discountScale()} }}:</div>
+            <span class="ganancia-body-data-item-value">{{ validate() ? formatHidden() : formatScale() }}</span>
+          </div>
+          @if(showIncorpa()) {
+          <div class="ganancia-body-data-item">
+            <div class="ganancia-body-data-item-label">{{'home.bubbles.ganancia.profitJoinEarnLabel' | translate}}:</div>
+            <span class="ganancia-body-data-item-value">{{  validate() ? formatHidden() : formatIncorpora() }}</span>
+          </div>
+          }
+          @if(showGP()) {
+          <div class="ganancia-body-data-item">
+            <div class="ganancia-body-data-item-label">{{'home.bubbles.ganancia.labelGp' | translate}}:</div>
+            <span class="ganancia-body-data-item-value">{{ validate() ? formatHidden() : formatPersonal() }}</span>
+          </div>
+          }
+          @if(showBono()) {
+          <div class="ganancia-body-data-item">
+            <div class="ganancia-body-data-item-label">{{'home.bubbles.ganancia.labelBonoQuadrant' | translate}}:</div>
+            <span class="ganancia-body-data-item-value">{{  validate() ? formatHidden() : formatBonoQuadrant() }}</span>
+          </div>
+          }
+          @if(showCrece()) {
+          <div class="ganancia-body-data-item">
+            <div class="ganancia-body-data-item-label">{{'home.bubbles.ganancia.profitGrowByGrowingLabel' | translate}}:</div>
+            <span class="ganancia-body-data-item-value">{{  validate() ? formatHidden() : formatCrece() }}</span>
+          </div>
+          }
+          @if(showFormate()) {
+          <div class="ganancia-body-data-item">
+            <div class="ganancia-body-data-item-label">{{'home.bubbles.ganancia.profitTrainAsDirLabel' | translate}}:</div>
+            <span class="ganancia-body-data-item-value">{{  validate() ? formatHidden() : formatFormate() }}</span>
+          </div>
+          }
+        </div>
+        @if(showAlert()){
+        <section class="ganancia-body-alert">
+          <ynb-notification 
+            [align]="'top'" theme="info" icon="circle" iconColor="#0155A3" font="14px" 
+            [text]="'home.bubbles.ganancia.alerts.currentCampaignMinorLastCampaign' | translate: { lastCampaign: lastCampaign() , profitLastCampaign: validate() ? formatHidden() : formatProfitCampPrevius() }"
+          />
+        </section>
+        }
+        @if(showReport()){
+        <section class="ganancia-body-link">
+          <app-go-report [labelHTML]="'home.bubbles.ganancia.reportHonorario' | translate" [originComponent]="originComponent()" [rank]="inRankCamp()" (onShowReport)="inOnShowReport.set($event)"></app-go-report>
+        </section>
+        }
+      </section>
+
+      <!-- OLD -->
+      <!-- <app-ganancia-resumen
+        [rank]="inRankCamp()"
+        [statusRank]="inRankCamp()"
+        [campaign]="this.detalleService.selectedCampaign.displayName"
+        [showDetails]="true"
+      ></app-ganancia-resumen> -->
+    </ng-container>
+  </app-bubble-group-template>
+</div>

@@ -1,0 +1,62 @@
+
+<div class="card-v3  mb-16">
+
+    <div >
+        <div class="d-flex justify-content-between" >
+            <div class="s-18 xs-20 bold mb-16 white">
+                Teléfonos
+            </div>
+            <div class="desk">
+                <ng-container *ngIf="editPhone">
+                    <div *ngIf="!IS_STAFF" class="mt-2">
+                        <a href="javascript:void(0)" (click)="ngRedirectEdit($event)" ><img class="mr-8" src="../../../../../assets/v3/icons/icon-edit-orange.svg"/> <span  class="orange bold"> Editar</span></a>
+                    </div>
+                    <div *ngIf="IS_STAFF" class="mt-2">
+                        <a href="javascript:void(0)" (click)="$event.preventDefault()" ><img class="mr-8" src="../../../../../assets/v3/icons/icon-edit-orange.svg"/> <span  class="orange bold"> Editar</span></a>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+
+        <div  class="row">
+
+
+            <div class="col-12 col-md-12">
+
+
+
+                <div class="field">
+                    <div >
+                        <label class="s-16 mb-0  bold">Móvil:</label>
+                    </div>
+                    <div >
+                        <label class="s-16 mb-0 ">{{formatPhoneNumber(model?.mobilePhone) | defaultValue}}</label>
+                    </div>
+                </div>
+
+   
+    
+                
+
+ 
+
+            </div>
+      
+        </div>
+
+        <div class="mob">
+            <ng-container *ngIf="editPhone">
+                <div *ngIf="!IS_STAFF" class="mt-2">
+                    <a href="javascript:void(0)" (click)="ngRedirectEdit($event)" class="btn-v2  mt-16 primary medium">
+                         Editar teléfonos</a>
+                </div>
+                <div *ngIf="IS_STAFF" class="mt-2">
+                    <a href="javascript:void(0)" (click)="$event.preventDefault()" class="btn-v2 mt-16  primary medium">
+                        
+                         Editar teléfonos</a>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+

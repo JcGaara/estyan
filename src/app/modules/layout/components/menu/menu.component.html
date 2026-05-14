@@ -1,0 +1,106 @@
+<ng-template ngFor let-item [ngForOf]="this.menuList" let-i="index">
+  <li class="app-menu-item" *ngIf="!item.children.length" [id]="getMenuID(item)" [idItem]="getMenuID(item)"
+    [url]="getMenuUrl(item)" [name]="getMenuName(item)" [icon]="getMenuIcon(item)"
+    [isSatelite]="getMenuIsSatelite(item)" [target]="getMenuTarget(item)" (navegate)="handleNavegate($event,item)"
+    [SSO]="getMenuSSO(item)"></li>
+  <li class="app-menu-group nav-accordion" ngbAccordion
+    *ngIf="item.children.length  && ( (this.authService.isThemeTEC && !isDesktop ) || !this.authService.isThemeTEC   )"
+    #accordion="ngbAccordion" [id]="'accordion-'+getMenuID(item)">
+
+    <div ngbAccordionItem [collapsed]="item.isCollapsed">
+      <div ngbAccordionHeader>
+        <div [id]="'list-'+getMenuID(item)">
+          <div>
+            <button ngbAccordionButton (click)="handleNavegate($event,item)">
+              <div>
+                <div class="nav-item-content">
+                  <img loading="lazy" class="new-icon" [src]="this.getMenuIconTranslate(item,'')" alt="" />
+                  <img loading="lazy" class="new-icon filled-icon" [src]="this.getMenuIconTranslate(item,'filled')"
+                    alt="" />
+                  <span>{{ getMenuName(item) | translate}}</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+        </div>
+      </div>
+      <div ngbAccordionCollapse>
+        <div ngbAccordionBody>
+          <ng-template>
+
+            <ul class="unstyle">
+              <ng-template ngFor let-item [ngForOf]="item.children" let-i="index">
+
+
+                <li class="app-menu-item" [id]="getMenuID(item)" [idItem]="getMenuID(item)" [url]="getMenuUrl(item)"
+                  [name]="getMenuName(item)" [isSatelite]="getMenuIsSatelite(item)" [target]="getMenuTarget(item)"
+                  [SSO]="getMenuSSO(item)" (navegate)="handleNavegate($event,item)"></li>
+
+                <li class="appmenuitem"
+                  *ngIf="getMenuID(item)=='MPED' && this.authService.getCountryCode().toLowerCase()=='mx'">
+                  <a href="https://misreportes.yanbal.com/#/reporte/M491?rm=" target="_self">
+                    <div class="nav-item-content m-0"><span class="m-0">Pedidos Grupo Personal</span></div>
+                  </a>
+                </li>
+
+                <li class="appmenuitem"
+                  *ngIf="getMenuID(item)=='MPED' && this.authService.getCountryCode().toLowerCase()=='gt'">
+                  <a href="https://misreportes.yanbal.com/#/reporte/M496?rm=" target="_self">
+                    <div class="nav-item-content m-0"><span class="m-0">Pedidos Grupo Personal</span></div>
+                  </a>
+                </li>
+              </ng-template>
+            </ul>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </li>
+
+  <li class="app-menu-group  nav-dropdown" ngbAccordion
+    *ngIf="item.children.length  && this.authService.isThemeTEC && isDesktop" [id]="'accordion-'+getMenuID(item)">
+
+    <div [id]="'list-'+getMenuID(item)">
+      <div>
+        <a (click)="handleNavegate($event,item)">
+
+          <div class="nav-item-content flex-sw" [ngClass]="{'has-children': item.children.length > 0}">
+            <div>
+              <img loading="lazy" class="new-icon" [src]="this.getMenuIconTranslate(item,'')" alt="" />
+              <img loading="lazy" class="new-icon filled-icon" [src]="this.getMenuIconTranslate(item,'filled')"
+                alt="" />
+              <span>{{ getMenuName(item) | translate}}</span>
+            </div>
+            <img loading="lazy" class="user-profile-chevron" src="../../../../../assets/v2/icons/chevron.svg" alt="" />
+          </div>
+
+          <ul class="submenu unstyle">
+            <ng-template ngFor let-item [ngForOf]="item.children" let-i="index">
+              <li class="app-menu-item" [id]="getMenuID(item)" [idItem]="getMenuID(item)" [url]="getMenuUrl(item)"
+                [name]="getMenuName(item)" [isSatelite]="getMenuIsSatelite(item)" [target]="getMenuTarget(item)"
+                [SSO]="getMenuSSO(item)" (navegate)="handleNavegate($event,item)"></li>
+
+              <li class="appmenuitem"
+                *ngIf="getMenuID(item)=='MPED' && this.authService.getCountryCode().toLowerCase()=='mx'">
+                <a href="https://misreportes.yanbal.com/#/reporte/M491?rm=" target="_self">
+                  <div class="nav-item-content m-0"><span class="m-0">Pedidos Grupo Personal</span></div>
+                </a>
+              </li>
+
+              <li class="appmenuitem"
+                *ngIf="getMenuID(item)=='MPED' && this.authService.getCountryCode().toLowerCase()=='gt'">
+                <a href="https://misreportes.yanbal.com/#/reporte/M496?rm=" target="_self">
+                  <div class="nav-item-content m-0"><span class="m-0">Pedidos Grupo Personal</span></div>
+                </a>
+              </li>
+            </ng-template>
+          </ul>
+
+        </a>
+      </div>
+
+    </div>
+  </li>
+
+</ng-template>

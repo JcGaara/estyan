@@ -1,0 +1,76 @@
+<div id="banner" class="" *ngIf="bannerCompleteShow && this.fillBannerList.length">
+    <div>
+
+        <ng-template ngFor let-item [ngForOf]="this.fillBannerList" let-i="index">
+            <div>
+                <div class="">
+                    <div class="card-info flex g-10">
+                        <div class="card-info-body">
+                            <span class="s-16" [innerHTML]="getText(item) | translate"></span>
+                            <div>
+                                <a *ngIf="!isExternal('home.banner.'+item.key+'.url'  | translate) &&  item.key!='ELIGE_CRECER'"
+                                    class="s-16 bold black-important flex-v"
+                                    [routerLink]="[getUrl('home.banner.'+item.key+'.url'  | translate)]">
+                                    {{ 'home.banner.enterHere' | translate }}
+                                    <img loading="lazy" class="chevron" src="../../../../../assets/v2/icons/chevron-right.svg" alt />
+                                </a>
+                                <a *ngIf="isExternal('home.banner.'+item.key+'.url'|translate) &&  item.key!='ELIGE_CRECER'"
+                                    target="_blank" class="s-16 bold black-important flex-v"
+                                    [href]="getUrl('home.banner.'+item.key+'.url'  | translate)">
+                                    {{ 'home.banner.enterHere' | translate }}
+                                    <img loading="lazy" class="chevron" src="../../../../../assets/v2/icons/chevron-right.svg" alt />
+                                </a>
+
+                                <a *ngIf="item.key=='ELIGE_CRECER'" target="_blank" class="s-16 bold black-important flex-v"
+                                    [routerLink]="['/external', this.applicationCodes.EligeCrecer]">
+                                    {{ 'home.banner.knowhere' | translate }}
+                                    <img loading="lazy" class="chevron" src="../../../../../assets/v2/icons/chevron-right.svg" alt />
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-info-picture flex-vc"
+                            *ngIf="item.key !== BannerTypes.BANNER_KEY_INICIO_GANANDOR">
+                            <div class="banner-img-container-info">
+                                <img [src]="getIcon(item) | translate" />
+                            </div>
+                        </div>
+
+                        <div class="card-info-picture flex-vc"
+                            *ngIf="item.key == BannerTypes.BANNER_KEY_INICIO_GANANDOR && homeService.winningStartBanner !== null">
+                            <div class="banner-img-container"
+                                *ngIf="homeService.winningStartBanner?.awardFirstCampaign != null">
+                                <img loading="lazy" [src]="this.productURL(homeService.winningStartBanner?.awardFirstCampaign)"
+                                    (error)="reemplazarImagen($event)" class="image-producbanner" />
+                                <img loading="lazy" src="../../../../../assets/v2/icons/check-green.svg" class="checks"
+                                    *ngIf="homeService.winningStartBanner?.checkAwardFirstCampaign">
+                                <img loading="lazy" src="../../../../../assets/v2/icons/check-block.svg" class="checks"
+                                    *ngIf="!homeService.winningStartBanner?.checkAwardFirstCampaign">
+                            </div>
+                            <div class="banner-img-container"
+                                *ngIf="homeService.winningStartBanner.awardSecondCampaign != null">
+                                <img loading="lazy" [src]="this.productURL(homeService.winningStartBanner?.awardSecondCampaign)"
+                                    (error)="reemplazarImagen($event)" class="image-producbanner" />
+                                <img loading="lazy" src="../../../../../assets/v2/icons/check-green.svg" class="checks"
+                                    *ngIf="homeService.winningStartBanner?.checkAwardSecondCampaign">
+                                <img loading="lazy" src="../../../../../assets/v2/icons/check-block.svg" class="checks"
+                                    *ngIf="!homeService.winningStartBanner?.checkAwardSecondCampaign">
+                            </div>
+                            <div class="banner-img-container"
+                                *ngIf="homeService.winningStartBanner?.awardThirdCampaign != null">
+                                <img loading="lazy" [src]="this.productURL(homeService.winningStartBanner?.awardThirdCampaign)"
+                                    (error)="reemplazarImagen($event)" class="image-producbanner" />
+                                <img loading="lazy" src="../../../../../assets/v2/icons/check-green.svg" class="checks"
+                                    *ngIf="homeService.winningStartBanner?.checkAwardThirdCampaign">
+                                <img  loading="lazy"src="../../../../../assets/v2/icons/check-block.svg" class="checks"
+                                    *ngIf="!homeService.winningStartBanner?.checkAwardThirdCampaign">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        
+    </div>
+
+</div>

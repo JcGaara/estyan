@@ -1,0 +1,29 @@
+<div #dialogConfirm class="modal fade" id="dialogConfirm" tabindex="-1" aria-labelledby="openModal" aria-hidden="true" (hidden.bs.modal)="ngClosedModal(true)">
+  <div class="modal-dialog modal-dialog-centered custom-modal-size">
+    <div class="modal-content custom-modal-height">
+      <div class="modal-header position-relative" >
+        <div class="modal-images">
+           <img loading="lazy" _ngcontent-ink-c39="" alt="" src="../../../../assets/v2/images/avatars/avatar-cns-{{config.gender}}.svg" class="img-profile ng-star-inserted">
+        </div>
+        <h5 class="modal-title" id="openModal"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="ngClosedModal(true)"></button>
+      </div>
+      <div class="modal-body mt-5">
+        <div class="content">
+          <div class="s-24 mb-0  bold">{{config.title}}</div>
+          <div class="s-16 mb-0  mt-3">{{config.messages}}</div>
+        </div>
+
+        <div class="modal-action d-flex justify-content-between">
+          
+            <button type="button" class="btn primary medium  submit btn-now-not" data-bs-dismiss="modal"
+              (click)="ngClosedModal(false)">Por ahora no</button>
+          
+            <button type="button" class="btn primary medium submit" (click)="ngConfirm()" (click)="ngConfirm()"  data-bs-dismiss="modal">Guardar</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

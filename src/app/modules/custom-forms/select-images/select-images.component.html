@@ -1,0 +1,34 @@
+
+    <div class="select-control">
+        <div>
+            
+            <a class="form-control" (click)="toggleDropdown($event)" [ngClass]="isDropDownOpen ? 'open' : ''" >
+                <div class="placehold" *ngIf="!optionSelected.text ; else selectedInfo"  >  {{"login.countryCode" | translate }}</div>
+                <ng-template #selectedInfo>
+                    <div class="flag {{ optionSelected.flag }}">
+                    </div>  
+                    <div>
+                        {{ optionSelected.text}}
+                    </div>
+                </ng-template>
+            </a>
+            <div (click)="toggleDropdown($event)" class="icon-chevron">
+
+                <img  *ngIf="!isDropDownOpen; else chevronopen" src="../../../../assets/v2/icons/chevron-down.svg" />
+                <ng-template #chevronopen>
+                     <img loading="lazy" src="../../../../assets/v2/icons/chevron-up.svg" />
+                </ng-template>
+            </div>
+        </div>
+        <ul class="list-group" *ngIf="isDropDownOpen">
+            <li [ngClass]="item.isActive ? 'activeOption' : ''" (click)="selectOption($event, index)"
+                *ngFor="let item of options; let index = index" class="item list-group-item">
+                <div class="flag {{ item.flag }}">
+
+                </div>  
+                 {{ item.text }}
+            </li>
+        </ul>
+    </div>
+
+

@@ -1,0 +1,104 @@
+@use './styles/main';
+@import "./assets/fonts/yanbal-fonts.css";
+@import "./assets/yanbal-icons/yanbal-icons-clean.css";
+@import "./assets/v3/styles/variables-clean.scss";
+@import "./assets/v3/styles/principal.scss";
+@import "./assets/v3/styles/typography.scss";
+@import "./assets/v3/styles/sizes.scss";
+@import "./assets/v3/styles/margins.scss";
+
+@import "./assets/v3/styles/main.scss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset para anclajes cuando hay header sticky */
+app-pedido {
+  scroll-margin-top: 80px;
+}
+
+:host {
+  --primary-text: #1c1f28;
+  --primary-bg: #1c1f28;
+
+  // --gray: #d2f5f2;
+  --gray-bg: #f1efea;
+  --gray-border: #f1efea;
+
+  --success: #0b3d6f;
+  --success-bg: #d2f5f2;
+  --success-border: #0066bf;
+
+  --info: #0066bf;
+  --info-bg: #e0eefe;
+  --info-border: #0066bf;
+
+  --warning: #6b4900;
+  --warning-bg: #fce5e4;
+  --warning-border: #ffcf88;
+
+  --danger: #792623;
+  --danger-bg: #fce5e4;
+  --danger-border: #b02b25;
+}
+
+.tooltip {
+  z-index: 2002 !important;
+}
+
+.tooltip_meta_ref {
+  .tooltip-inner {
+    width: 228px !important;
+    max-width: 228px !important;
+  }
+}
+
+.tooltip_activa_ref {
+  .tooltip-inner {
+    width: 280px !important;
+    max-width: 280px !important;
+  }
+}
+
+.tooltip_prod_ref {
+  .tooltip-inner {
+    width: 255px !important;
+    max-width: 255px !important;
+  }
+}
+
+.accordion-button.accordion-button-white::after {
+  background-image: none !important;
+  -webkit-mask-image: var(--bs-accordion-btn-icon);
+  mask-image: var(--bs-accordion-btn-icon);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 1.25rem;
+  mask-size: 1.25rem;
+  background-color: #fff;
+}
+
+.fw-normal {
+  font-weight: normal !important;
+}
+
+.fw-bold {
+  font-weight: bold !important;
+}
+
+.demi {
+  font-family: "Maison-Neue-Demi" !important;
+  font-weight: 600 !important;
+}
+
+.book {
+  font-family: "Maison-Neue-Book" !important;
+  font-weight: 400 !important;
+}
+
+.f-16 {
+  font-size: 16px !important;
+}

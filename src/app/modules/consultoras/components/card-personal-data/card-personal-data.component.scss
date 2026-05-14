@@ -1,0 +1,124 @@
+.data {
+  display: flex;
+  flex-direction: column;
+  background-color: #F5F3EF;
+  border-radius: 16px;
+  padding: 24px;
+  padding-bottom: 12px;
+
+  &-back {
+    display: none;
+    margin-bottom: 24px;
+    align-items: center;
+    gap: 8px;
+
+    &-img {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    &-text {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+  }
+
+  &-head {
+    &-info {
+      margin-bottom: 24px;
+
+      &-avatar {
+        margin-bottom: 16px;
+        display: flex;
+        gap: 12px;
+
+        &-data {
+          flex: 1;
+          overflow: hidden;
+
+          &-name {
+            font-size: 20px;
+            line-height: 32px;
+            font-weight: 600;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            text-transform: capitalize;
+            overflow: hidden;
+          }
+
+          &-code {
+            font-size: 14x;
+            line-height: 20px;
+            font-weight: 400;
+          }
+        }
+      }
+
+      &-cta {
+        &-btns {
+          display: flex;
+          gap: 8px;
+          flex-flow: 1;
+        }
+
+        &-link {
+          margin-top: 16px;
+        }
+      }
+
+    }
+
+    &-camp {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: row;
+
+      &-sem {
+        font-size: 14px;
+        line-height: 20px;
+        margin: 0px !important;
+        color: #606269;
+      }
+
+      &-date {
+        font-size: 14px;
+        line-height: 20px;
+        margin: 0px !important;
+        color: #606269;
+      }
+
+      &-date {
+        &::before {
+          content: "|";
+          margin: 0px 4px;
+        }
+      }
+    }
+  }
+
+  &-main {
+    border-top: 1px solid #D2D2D4;
+    padding-top: 22px;
+    padding-bottom: 14px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {}
+
+@media (max-width: 768px) {
+  .data {
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+
+    &-back {
+      display: flex;
+    }
+  }
+}

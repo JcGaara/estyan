@@ -1,0 +1,67 @@
+<div id="calendarModal" *ngIf="_initialized">
+
+  <div class="modal-header">
+    <div class="d-flex justify-content-between align-items-top">
+      <h5 class="modal-title mb-0 p-0" id="calendarModalLabel" style="margin-bottom: 0px !important;">
+        {{ config.title || 'Campaña' }}
+      </h5>
+      <button type="button" class="btn-close me-0 pe-0"  (click)="ngClosedModal()" aria-label="Close">
+          <img src="assets/v3/icons/icon-close.svg" alt="Close" class="info-icon-svg">
+        
+
+      </button>
+      
+    </div>
+
+  </div>
+  <div class="modal-body">
+
+    <!-- Días de la semana -->
+    <div class="calendar-weekdays">
+      <div class="weekday" *ngFor="let day of weekDays">{{ day }}</div>
+    </div>
+
+    <!-- Calendario -->
+    <div class="calendar-grid">
+      <div class="calendar-week" *ngFor="let week of calendarDates">
+        <div class="calendar-day" *ngFor="let date of week" [class.today]="date.isToday && !date.isDebtDue"
+          [class.today-debt]="date.isDebtDue && date.isToday"
+          [class.campaign-end-debt]="date.isDebtDue && date.isToday && date.isCampaignEnd">
+          <span class="month-abbr">
+            {{
+            date.isToday ? 'Hoy' :
+            (date.isInRange ? getMonthAbbreviation(date.month) : '')
+            }}
+          </span>
+          <span class="day-number" [class.debt-due]="date.isDebtDue" [class.campaign-end]="date.isCampaignEnd">{{
+            date.isInRange ? date.day : ''
+            }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información adicional -->
+    <div class="calendar-info mt-3">
+      <div class="info-item" [class.debt-info]="item.debtDue" [class.campaign-info]="item.endCampaign"
+        *ngFor="let item of dataMensajes">
+
+        <div class="d-flex " *ngIf="item.debtDue && !item.endCampaign">
+          <div class="info-icon me-1" *ngIf="item.debtDue">
+            <img src="assets/v2/icons/info.svg" alt="Información" class="info-icon-svg">
+          </div>
+          <div class="info-text" *ngIf="item.debtDue">
+            {{ ngShowText(item.date) }} {{ item.date|date:'dd/MM/yyyy' }}
+          </div>
+        </div>
+        <div class="d-flex  " *ngIf="item.endCampaign">
+          <div class="info-icon me-1" *ngIf="item.endCampaign">
+            <img src="assets/v2/icons/check-red.svg" alt="Check" class="info-icon-svg">
+          </div>
+          <div class="info-text" *ngIf="item.endCampaign">
+            Fin de campaña {{ item.date|date:'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

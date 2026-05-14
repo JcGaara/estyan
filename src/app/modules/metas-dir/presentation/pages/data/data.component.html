@@ -1,0 +1,155 @@
+<div class="wrapper">
+  <h2>BOTONES</h2>
+  <div class="flex flex-column gap-2">
+    <!-- BTN -->
+    <h4>Botones</h4>
+    <div class="flex gap-2">
+      @for (item of buttons; track item.id) {
+      <ynb-button
+        [text]="item?.text"
+        [iconRight]="item?.iconRight"
+        [iconColor]="item?.iconColor"
+        [color]="item?.color"
+        (actionbtn)="item?.evento()"
+      ></ynb-button>
+      }
+    </div>
+    <!-- BTN ROUND -->
+    <h4>Botones Redondeados</h4>
+    <div class="flex gap-2">
+      @for (item of rounded; track item.id) {
+      <ynb-button-round
+        [text]="item.text"
+        [icon]="item.icon"
+        [iconOne]="item.iconOne"
+        [type]="item.type"
+        (accion)="item.evento()"
+      ></ynb-button-round>
+      }
+    </div>
+    <!-- BTN ANIMATE -->
+    <h4>Botones Animados</h4>
+    <div
+      class="flex gap-2"
+      style="height: 200px; align-items: center; justify-content: center"
+    >
+      @for (item of animated; track $index) {
+      <ynb-button-animate
+        [animate]="item?.animate"
+        [textDesktop]="item?.textDesktop"
+        [textMobile]="item?.textMobile"
+      />
+      }
+      <!-- <ynb-button text="detalle"></ynb-button>
+      <ynb-button text="detalle" iconColor="red"></ynb-button>
+      <ynb-button
+        text="detalle"
+        iconColor="white"
+        [iconRight]="true"
+      ></ynb-button>
+      <ynb-button iconColor="white" [iconRight]="true"></ynb-button> -->
+
+      <!-- <ynb-button color="white" text="Anterior" [btnmodal]="true"></ynb-button>
+      <ynb-button text="Siguiente" [btnmodal]="true"></ynb-button>
+      <ynb-button
+        [disabled]="true"
+        text="Guardar meta"
+        [btnmodal]="true"
+      ></ynb-button> -->
+    </div>
+  </div>
+  <h2>CARDS</h2>
+  <div class="flex flex-column gap-3">
+    <div class="indicadores">
+      <ynb-indicator customer="CNS"></ynb-indicator>
+      <ynb-indicator></ynb-indicator>
+    </div>
+    <ynb-card-meta></ynb-card-meta>
+    <!-- <ynb-card-indicators [data]="isConsultant"></ynb-card-indicators> -->
+  </div>
+  <h2>NOTIFICACIONES</h2>
+  <div class="flex flex-column gap-3">
+    <!-- INFO -->
+    <ynb-notification
+      text="<strong>Cuadrante actual: A </strong>¡Ganaste un bono de $5.000 en tus honorarios!"
+      theme="info"
+      icon="circle"
+      iconColor="#0155A3"
+    ></ynb-notification>
+    <!-- WARNING -->
+    <ynb-notification
+      text="Aún no realizas tu venta personal."
+      theme="warning"
+      icon="triangle"
+      iconColor="#F96F07"
+    ></ynb-notification>
+    <!-- SUCCESS -->
+    <ynb-notification
+      text="En la C8 lograste ganar $500.000 <strong>¡Sigue avanzando y supérate!</strong>"
+      theme="success"
+      iconColor="#0155A3"
+    ></ynb-notification>
+    <!-- DANGER -->
+    <ynb-notification
+      text="Tu grupo necesita pagar $16.409.212 para tener un IM 4.5%"
+      theme="danger"
+      iconColor="#B02B25"
+    ></ynb-notification>
+    <!-- DANGER ICON -->
+    <ynb-notification
+      text="Tu grupo necesita pagar $16.409.212 para tener un IM 4.5%"
+      theme="danger"
+      icon="triangle"
+      iconColor="#B02B25"
+    ></ynb-notification>
+    <!-- FACE SAD -->
+    <ynb-notification
+      text="Venta para cobro de honorarios: <b>$23.000.000</b>"
+      theme="danger"
+      icon="facesad"
+      iconColor="#B02B25"
+    ></ynb-notification>
+    <!-- SUCCESS FACE HAPPY -->
+    <ynb-notification
+      text="Bono extra Cuadrante A S/50: <b>4 PPED</b>"
+      theme="success"
+      icon="facehappy"
+      iconColor="#1C1F28"
+    ></ynb-notification>
+  </div>
+
+  <h2>BADGES</h2>
+  <div class="flex gap-2">
+    <ynb-badge text="23 CNS" theme="gray"></ynb-badge>
+    <ynb-badge text="¡Lo lograste!" theme="success"></ynb-badge>
+    <ynb-badge text="5.65%" theme="danger"></ynb-badge>
+    <ynb-badge text="completo" theme="info"></ynb-badge>
+    <ynb-badge text="3.85%" theme="warning"></ynb-badge>
+  </div>
+  <!-- <div style="display: flex">
+    <div>
+      <h2>Profile service</h2>
+      <pre>
+      <code>
+          {{ profileService.userDataStorage | json }}
+      </code>
+  </pre>
+    </div>
+    <div>
+      <h2>Detail service</h2>
+      <pre>
+      <code>
+          {{ detalleService.detail | json }}
+      </code>
+  </pre>
+    </div>
+  </div> -->
+  <h2>ICONOS</h2>
+  <section style="display: flex; gap: 8px; align-items: flex-end;">
+    <app-icon class="download_link-icon" name="download"/>
+    <app-icon class="download_link-icon" name="download" color="#DC582A"/>
+    <app-icon class="download_link-icon" src="assets/v3/icons/alert.svg" color="red" [size]="32"/>
+  </section>
+  <h2>LINK DESCARGA</h2>
+  <app-download-link [inLabel]="'Descargar estructura'"/>
+</div>

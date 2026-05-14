@@ -1,0 +1,38 @@
+<div class="content-area ggp-v2 deuda-por-vencer" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header " [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw page-title">
+                <h1 class="s-24 mb-16">{{"home.cards.improve_im.status" | translate}}</h1>                
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        {{"home.cards.improve_im.status" | translate}}
+                    </div>
+                </div>
+                <div class=" mb-2 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                    <div > {{ 'grupoPersonal.updateAt' | translate }} </div>
+                    <div> {{ this.lastUpdateService.lastUpdate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div class="card-info">
+                <p class="s-14" [innerHTML]=" 'home.cards.improve_im.firstDescription' | translate " >
+                </p>
+                 <img loading="lazy" class="card-info-picture" src="../../../../../assets/v2/images/deuda-por-vencer-image.png"/>
+            </div>
+            <div class="gp-card-list-content">
+                <app-controla-tu-im [data]="homeService.improve_im" [isLoading]="homeService.dataControlaTuImLoading$ | async"></app-controla-tu-im>
+            </div>
+
+        </div>
+    </div>
+</div>

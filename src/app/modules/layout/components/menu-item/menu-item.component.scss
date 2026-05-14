@@ -1,0 +1,25 @@
+.app-menu-item{ 
+    position: relative !important;
+}
+.for-you-section{
+    position: absolute;
+    top: 0;
+    right: 24px;
+    bottom: 0;
+    width: 57px;
+    display: flex !important;
+    align-items: center !important;
+    > div{
+        font-size: 12px !important;
+        height: 24px;
+        background: green;
+        width: 100%;
+        line-height: 24px;
+        text-align: center;
+        background: #DC582A;
+        color: white;
+        font-weight: 600;
+        border-radius: 4px;
+        width: 52px;
+    }
+}

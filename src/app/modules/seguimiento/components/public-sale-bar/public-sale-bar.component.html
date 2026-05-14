@@ -1,0 +1,26 @@
+
+<div class="public-sale-bar">
+    <div class="amount bold">
+      {{this.getValidateCurrentSymbol(currencySymbol)}} {{saleAmount | number:'1.0-0':this.getLocaleID()}}
+    </div>
+    <div class="mrm">
+       <div class="label s-12">MRM {{this.getValidateCurrentSymbol(currencySymbol)}} {{mrm | number:'1.0-0':this.getLocaleID()}}</div>
+    </div>
+    <div class="goal">
+       <div class="label">
+            <p>{{this.getValidateCurrentSymbol(currencySymbol)}} {{growthGoal | number:'1.0-0':this.getLocaleID()}}</p>
+            <p class="s-12">Meta {{campaign}}</p>
+       </div>
+    </div>
+    <div style="position: relative; width: 100%; height: 100%;">
+        <div class="bar">
+            <div class="amount bold">
+                {{this.getValidateCurrentSymbol(currencySymbol)}} {{saleAmount | number:'1.0-0':this.getLocaleID()}}
+            </div>
+            <div class="mrm"></div>
+            <div class="goal"></div>
+        </div>
+    
+    </div>
+</div>
+

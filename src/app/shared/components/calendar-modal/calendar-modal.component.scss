@@ -1,0 +1,393 @@
+.calendar-modal-size {
+  max-width: 400px;
+  width: 100%;
+}
+
+.calendar-modal-height {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+
+  display: block;
+
+  padding: 24px 24px 16px 24px;
+
+  .modal-title {
+    font-weight: 600;
+    color: #1C1F28;
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #6c757d;
+    cursor: pointer;
+
+    &:hover {
+      color: #DC582A;
+    }
+  }
+
+  .btn-close:focus {
+    box-shadow: none;
+  }
+}
+
+.modal-body {
+  padding: 16px 24px 32px 24px;
+}
+
+// Navegación del calendario
+.calendar-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  .btn-nav {
+    background: none;
+    border: none;
+    color: #DC582A;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #f8f9fa;
+      color: #1C1F28;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(220, 88, 42, 0.2);
+    }
+  }
+
+  .current-month {
+    font-weight: 600;
+    color: #1C1F28;
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+// Días de la semana
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+
+  .weekday {
+    text-align: center;
+    font-weight: 600;
+    color: black;
+    font-size: 12px;
+    padding: 0.1rem 0;
+  }
+}
+
+// Grid del calendario
+.calendar-grid {
+  .calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 4px;
+    gap: 5px;
+    height: 56px;
+  }
+
+  .calendar-day {
+    position: relative;
+    //aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    background: #fff;
+    border: 1px solid transparent;
+    /*&:hover {
+        background: #f8f9fa;
+        border-color: #DC582A;
+      }*/
+
+    .month-abbr {
+      font-size: 11.5px;
+      color: #A4A5A9;
+      font-weight: 400;
+      margin-bottom: 0px;
+    }
+
+    .day-number {
+      font-weight: 500;
+      color: #1C1F28;
+      font-size: 13.5px;
+    }
+
+    .day-label {
+      font-size: 0.7rem;
+      color: #DC582A;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    // Mes actual vs otros meses
+    &.other-month {
+      .day-number {
+        color: #adb5bd;
+      }
+    }
+
+    // Día actual
+    &.today {
+      background: #DC582A;
+      color: white;
+      border-color: #DC582A;
+
+      .day-number,
+      .month-abbr,
+      .day-label {
+        color: white;
+      }
+    }
+
+    &.today-debt {
+      background: #0155A3;
+      color: white;
+      border-color: #0155A3;
+
+      .day-number,
+      .month-abbr,
+      .day-label {
+        color: white;
+      }
+    }
+
+    &.campaign-end-debt {
+      background: #dc3545;
+      color: white;
+      border-color: #dc3545;
+
+      .day-number,
+      .month-abbr {
+        color: white;
+      }
+    }
+
+    // Día seleccionado
+    >.debt-due {
+      background: #0155A3;
+      color: white;
+      border-color: #0155A3;
+      border-radius: 21px;
+      border-radius: 50%;
+      width: 21px;
+      height: 20px;
+      text-align: center;
+      font-size: 0.7rem;
+
+      .day-number {
+        color: white;
+      }
+    }
+
+    >.campaign-end {
+      background: #dc3545;
+      color: white;
+      border-color: #dc3545;
+      border-radius: 50%;
+      width: 21px;
+      height: 20px;
+      text-align: center;
+
+      font-size: 0.7rem;
+
+      .day-number {
+        color: white;
+      }
+    }
+
+    // Rango de fechas
+    &.in-range {
+      background: rgba(255, 193, 7, 0.2);
+      border-color: rgba(255, 193, 7, 0.4);
+      border-radius: 8px;
+    }
+
+    // Fecha de inicio
+    &.start-date {
+      background: #28a745;
+      color: white;
+      border-color: #28a745;
+      border-radius: 50%;
+
+      .day-number {
+        color: white;
+      }
+    }
+
+    // Fecha de fin
+    &.end-date {
+      background: #FBCFCD;
+      color: white;
+      border-color: #FBCFCD;
+      border-radius: 50%;
+
+      .day-number {
+        color: white;
+      }
+    }
+
+
+
+
+  }
+}
+
+.btn-close  .info-icon-svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+.info-icon .info-icon-svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+// Información adicional
+.calendar-info {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    border-radius: 6px;
+    gap: 0.75rem;
+    
+
+    .info-icon {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .info-text {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    &.debt-info {
+      background: rgba(0, 123, 255, 0.1);
+      border: 1px solid rgba(0, 123, 255, 0.2);
+
+      .info-icon-svg {
+        filter: brightness(0) saturate(100%) invert(27%) sepia(51%) saturate(2878%) hue-rotate(199deg) brightness(104%) contrast(97%);
+      }
+
+    }
+
+    &.campaign-info {
+      background: #FBCFCD;
+      border: 1px solid rgba(220, 53, 69, 0.2);
+
+      .info-icon-svg {
+        //filter: brightness(0) saturate(100%) invert(27%) sepia(85%) saturate(2878%) hue-rotate(340deg) brightness(104%) contrast(97%);
+      }
+
+    }
+  }
+}
+
+// Botón de acción
+.modal-action {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+
+  .btn {
+    min-width: 120px;
+  }
+}
+
+
+
+::ng-deep {
+
+
+  .modal-custom-360 .modal-content .modal-body {
+   /* width: 360px !important;*/
+    margin:auto;
+  }
+  @media only screen and (min-width: 1023px) {
+
+    /*
+    .modal-custom-360 .modal-dialog-centered{
+      position: fixed;
+      left: 387px !important;
+      top: 332px !important;
+    }*/
+  }
+  
+  @media only screen and (min-width: 1060px) {
+
+    /*.modal-custom-360 .modal-dialog-centered{
+      position: fixed;
+      left: 382px !important;
+      top: 332px !important;
+    }*/
+  }
+
+  
+  @media only screen and (min-width: 1358px) {
+
+    /*.modal-custom-360 .modal-dialog-centered{
+      position: fixed;
+      left: 458px !important;
+      top: 332px !important;
+    }*/
+  }
+  @media only screen and (max-width: 1023px) {
+    .modal-custom-360 .modal-content {
+
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: auto;
+      bottom: -100%;
+      border-radius: 10px 10px 0 0;
+    }
+  }
+
+  .modal-custom-360 .modal-dialog .modal-content {
+    opacity: 0;
+    transition: all 0.3s ease-out;
+    
+    height: 0px;
+  }
+
+  /* Estado visible (posición normal y opacidad 1) */
+  .modal-custom-360.show .modal-dialog .modal-content {
+     
+    opacity: 1;
+    height: auto;
+    bottom: 0;
+    
+  }
+
+}

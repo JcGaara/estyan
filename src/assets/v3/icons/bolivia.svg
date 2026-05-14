@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="21px" viewBox="0 0 32 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>8B83BC77-4450-4471-97D7-31900E729839</title>
+    <g id="pantallas" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="DSK-Selector" transform="translate(-415.000000, -634.000000)" fill-rule="nonzero">
+            <g id="bolivia" transform="translate(415.000000, 634.000000)">
+                <polygon id="Path" fill="#73AF00" points="0 14 32 14 32 21 0 21"></polygon>
+                <polygon id="Path" fill="#FF4B55" points="0 0 32 0 32 7 0 7"></polygon>
+                <rect id="Rectangle" fill="#FFE15A" x="0" y="7" width="32" height="7"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

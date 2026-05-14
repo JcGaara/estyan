@@ -1,0 +1,30 @@
+<input [formControl]="controlTarget" hidden>
+
+<div class="select-control" [ngClass]="{'error-border':!IS_FIRST_LOAD && controlTarget?.invalid}">
+  <div style="position: relative;background: white;">
+    <div class="placehold">
+      <input type="text" readonly id="{{id}}_form" name="{{id}}_form" class="select-selected padding-placeholder"
+        [ngClass]="{ 'disabled': this.controlTarget.disabled}" placeholder="" required autocomplete="off">
+      <label class="placeholder bg-transparent" for="{{id}}_form">{{labelHTML}}<span *ngIf="required">*</span></label>
+    </div>
+    <a class="form-control link-absolute" (click)="toggleDropdown($event)" [ngClass]="isDropDownOpen ? 'open' : ''"></a>
+    <div (click)="toggleDropdown($event)" class="icon-chevron">
+       <img loading="lazy" *ngIf="!isDropDownOpen; else chevronopen" src="../../../../assets/v2/icons/chevron-down.svg" />
+      <ng-template #chevronopen>
+         <img loading="lazy" src="../../../../assets/v2/icons/chevron-up.svg" />
+      </ng-template>
+    </div>
+  </div>
+  <ul [attr.data-id]="id" class="list-group list-select"
+    [ngClass]="{ 'show-item': isDropDownOpen , 'hide-item':!isDropDownOpen }">
+    <li [ngClass]="item.isActive||controlTarget.value==item.value ? 'activeOption' : ''"
+      (click)="selectOption($event, index,item)" *ngFor="let item of model; let index = index"
+      class="item list-group-item">
+      {{ item.text }}
+    </li>
+  </ul>
+</div>
+<div class="error-text"
+  [ngStyle]="{ visibility: (!IS_FIRST_LOAD && controlTarget?.errors?.['required'] && controlTarget?.invalid ) ? 'visible' : 'hidden' }">
+  El campo {{labelHTML.toLocaleLowerCase()}} es obligatorio.
+</div>

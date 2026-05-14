@@ -1,0 +1,33 @@
+<div class="ggp-v2">
+
+    <div class="pg-sorting">
+        <div class="new-modal-sorting">
+            <div class="modal-content">
+                <div class="flex-sw">
+                    <h6 class="s-16 mb-8 bold">{{ 'grupoPersonal.sorting.title' | translate }}</h6>
+                    <button class="close" (click)="closeSorting()" >
+                    <i class="icon-close"></i> 
+                    </button>
+                </div> 
+                <ul class="new-sorting-options unstyle ">
+                    <li class="mb-16" [ngClass]="{'active': this.personalGroupService.orderBY==1 }"><a href="#" (click)="onSort($event,1)">{{ 'grupoPersonal.sorting.criteria.1' | translate }}</a></li>    
+                    <li class="mb-16" [ngClass]="{'active': this.personalGroupService.orderBY==2 }"><a href="#" (click)="onSort($event,2)">{{ 'grupoPersonal.sorting.criteria.2' | translate }}</a></li>
+                    <li class="mb-16" [ngClass]="{'active': this.personalGroupService.orderBY==3 }"><a href="#" (click)="onSort($event,3)">{{ 'grupoPersonal.sorting.criteria.3' | translate }}</a></li>
+                    <li class="mb-16" [ngClass]="{'active': this.personalGroupService.orderBY==4 }"><a href="#" (click)="onSort($event,4)">{{ 'grupoPersonal.sorting.criteria.4' | translate }}</a></li>
+                    <li class="mb-16" [ngClass]="{'active': this.personalGroupService.orderBY==5 }"><a href="#" (click)="onSort($event,5)">{{ 'grupoPersonal.sorting.criteria.5' | translate }}</a></li>        
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <div class="actions">
+                    <button class="btn secondary medium m-b4" (click)="closeSorting()" >
+                        {{ 'grupoPersonal.sorting.cancelLabel' | translate }}
+                    </button>
+                    <button class="btn primary medium m-b4"  [disabled]="!this.personalGroupService.orderBYAux"  [ngClass]="{'disabled': !this.personalGroupService.orderBYAux }" (click)="applySorting($event)" >
+                        {{ 'grupoPersonal.sorting.sortLabel' | translate }}
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div> 
+</div>  

@@ -1,0 +1,317 @@
+<div class="card-v3 mb-16">
+
+    <div>
+        <div>
+            <div class="d-flex justify-content-between mb-16">
+                <div>
+                    <div class="s-18 xs-20  bold"> {{'profile.address.title' | translate }} </div>
+                </div>
+                <div class="desk">
+                    <a href="#" *ngIf="IS_STAFF && this.model?.address.updateEnabled"
+                        (click)="$event.preventDefault()"><img class="mr-8"
+                            src="../../../../../assets/v3/icons/icon-edit-orange.svg" /> <span class="text-primary bold">
+                            Cambiar</span></a>
+                    <a href="#" *ngIf="!IS_STAFF && this.model?.address.updateEnabled"
+                        (click)="ngRedirectEdit($event)"><img class="mr-8"
+                            src="../../../../../assets/v3/icons/icon-edit-orange.svg" /> <span class="text-primary bold">
+                            Cambiar</span></a>
+                </div>
+
+            </div>
+            <div class="address-list">
+                <div class="address">
+
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.country' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{'profile.address.mx' | translate | defaultValue
+                                        }}</label>
+                                </div>
+                            </div>
+                            <div class="field" *ngIf="countryCode.toUpperCase()=='MX'">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.postalCode' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.address?.postalCode | defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.level1' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.address?.level1 | defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.level2' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.address?.level2 | defaultValue}}</label>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-md-6">
+
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.level3' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.address?.level3 | defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.line1' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.address?.line1 | defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.address.reference' | translate }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.address?.line2 | defaultValue}}</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="mob">
+
+                        <div *ngIf="!IS_STAFF && this.model?.address.updateEnabled" class="mt-16">
+                            <a href="javascript:void(0)" (click)="ngRedirectEdit($event)" class="btn-v2 medium primary">Editar datos</a>
+                        </div>
+                        <div *ngIf="IS_STAFF && this.model?.address.updateEnabled" class="mt-16">
+                            <a href="javascript:void(0)"  (click)="$event.preventDefault()" class="btn-v2 medium primary">Editar
+                                datos</a>
+                        </div>
+                    </div>
+
+                </div>
+                <div>
+                    <hr class="mb-24" />
+                </div>
+                <div class="mb-16" *ngIf="isShowTaxAddressSection()">
+                    <div class="s-18 xs-20  bold">{{'profile.taxAddress.title' | translate}} </div>
+                </div>
+                <div class="shippingAddress" *ngIf="isShowTaxAddressSection()">
+
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.ruc' | translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.business?.taxIdNumber |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.country' | translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{ 'profile.taxAddress.countryValue' | translate}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.department' |
+                                        translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.legalAddress?.level1 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.district' | translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.legalAddress?.level2 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+
+
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.urbanization' |
+                                        translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.legalAddress?.level3 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.address' | translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.legalAddress?.line1 | defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.taxAddress.reference' |
+                                        translate}}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.legalAddress?.line2 | defaultValue}}</label>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div *ngIf="isShowTaxAddressSection()">
+                    <div class="alert info iconinfo mt-16" *ngIf="countryCode.toUpperCase()==='PE'">
+                        <div
+                            [innerHTML]="('profile.taxAddress.editLink' | translate:{editTaxAddressURL:getWhatsAppLink, phoneNumber:phoneNumber})">
+                        </div>
+                    </div>
+                    <div class="alert info iconinfo mt-16" *ngIf="countryCode.toUpperCase()!=='PE'">
+                        <div
+                            [innerHTML]="('profile.taxAddress.editMessage' | translate:{editTaxAddressURL:getWhatsAppLink, phoneNumber:phoneNumber})">
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="isShowTaxAddressSection()">
+                    <hr class="mb-24" />
+                </div>
+                <div class="mb-16">
+                    <div class="s-18 xs-20   bold"> {{'profile.shippingAddress.title' | translate }} </div>
+                </div>
+                <div class="shippingAddress">
+
+
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+
+
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.country' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{'profile.shippingAddress.mx' | translate | defaultValue
+                                        }}</label>
+                                </div>
+                            </div>
+                            <div *ngIf="countryCode.toUpperCase()=='MX'" class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.postalCode' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.shippingAddress?.postalCode |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.level1' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.shippingAddress?.level1 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.level2' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.shippingAddress?.level2 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.level3' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.shippingAddress?.level3 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.line1' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.shippingAddress?.line1 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <div>
+                                    <label class="s-16 mb-0  bold">{{'profile.shippingAddress.reference' | translate
+                                        }}</label>
+                                </div>
+                                <div>
+                                    <label class="s-16 mb-0 ">{{this.model?.shippingAddress?.line2 |
+                                        defaultValue}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+                </div>
+                <div>
+                    <div class="alert info iconinfo mt-16" *ngIf="!IS_STAFF && this.model?.shippingAddress?.updateEnabled">
+                        <div
+                            [innerHTML]="('profile.shippingAddress.editLink' | translate:{editShippingAddressURL:editShippingAddressURL})">
+
+                        </div>
+                    </div>
+                    <div class="alert info iconinfo mt-16" *ngIf="IS_STAFF && this.model?.shippingAddress?.updateEnabled">
+                        <div [innerHTML]="('profile.shippingAddress.editMessage' | translate)">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

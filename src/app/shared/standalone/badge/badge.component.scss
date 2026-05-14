@@ -1,0 +1,79 @@
+.badge {
+  border-radius: 4px;
+  font-size: var(--font);
+  line-height: 16px;
+  font-weight: 400;
+  width: auto;
+  height: auto;
+  text-align: left;
+
+  @media (max-width: 767.99px) {
+    white-space: pre-line;
+    // align-items: flex-end;
+  }
+
+  // margin-left: 8px;
+  &.gray {
+    color: var(--badge-neutral-text);
+    background-color: var(--badge-neutral-bg);
+  }
+
+  &.info {
+    color: var(--badge-info-text);
+    background-color: var(--badge-info-bg);
+    font-weight: 600;
+  }
+
+  &.info_border {
+    color: var(--badge-info-text);
+    background-color: var(--badge-info-bg);
+    border: 1px solid var(--badge-info-border);
+    font-weight: 600;
+  }
+
+  &.info_border2 {
+    color: var(--badge-info-text);
+    background-color: var(--badge-info-bg);
+    border: 1px solid var(--badge-info-border-strong);
+    font-weight: 600;
+  }
+
+  &.warning {
+    color: var(--badge-warning-text);
+    background-color: var(--badge-warning-bg);
+    font-weight: 600;
+  }
+
+  &.warning_border {
+    color: var(--badge-warning-text);
+    background-color: var(--badge-warning-bg);
+    font-weight: 600;
+    border: 1px solid var(--badge-warning-border);
+  }
+
+  &.danger {
+    color: var(--badge-error-text);
+    background-color: var(--badge-error-bg);
+    font-weight: 600;
+  }
+
+  &.danger_border {
+    color: var(--badge-error-text);
+    background-color: var(--badge-error-bg);
+    border: 1px solid var(--badge-error-border);
+    font-weight: 600;
+  }
+
+  &.success {
+    color: var(--badge-success-text);
+    background-color: var(--badge-success-bg);
+    font-weight: 600;
+  }
+
+  &.success_border {
+    color: var(--badge-success-text);
+    background-color: var(--badge-success-bg);
+    border: 1px solid var(--badge-success-border);
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,38 @@
+# Node.js with Angular
+# Build a Node.js project that uses Angular.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+  branches:
+    include: 
+      - develop
+      - feature/migracion_2.25.4
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: NodeTool@0
+  inputs:
+    versionSpec: '20.x'
+  displayName: 'Install Node.js 20'
+
+- script: |
+    npm install -g @angular/cli
+    npm install
+    npm run build-prd
+  displayName: 'npm install and build-prd'
+
+- task: CopyFiles@2
+  inputs:
+    contents: |
+      dist/ggp-web/browser/**
+      !dist/ggp-web/browser/assets/env/**
+    targetFolder: $(Build.ArtifactStagingDirectory)
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: $(Build.ArtifactStagingDirectory)/dist/ggp-web/browser
+    ArtifactName: 'ggp-web'
+    publishLocation: 'Container'

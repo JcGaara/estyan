@@ -1,0 +1,87 @@
+
+.icon-img img{
+    width: 24px !important;
+    height: 24px !important;
+}
+.ggp-v2.contact_us .header{
+    padding: 0 !important;
+    margin-bottom:32px;
+}
+
+
+.ggp-v2.contact_us .header .container{
+    padding: 32px 24px !important;
+}
+
+.ggp-v2.content-area.contact_us .body {
+    margin-top: 0;
+    /* padding-bottom: 64px; */
+}
+
+.ggp-v2.content-area.contact_us .body .container {
+    padding-left: 24px;
+    padding-right: 24px;
+    /* padding-bottom: 64px; */
+}
+
+
+
+.ggp-v2.contact_us .header h1 {
+    align-self: stretch;
+
+    color: var(--Marca-Yanbal-Black, #1C1F28);
+    /* Tipography/Maison Neue/H4 */
+    font-family: Maison-Neue-Book;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 32px; /* 133.333% */
+    letter-spacing: 0.2px;
+}
+
+.ggp-v2.contact_us .header .container div {
+    align-self: stretch;
+    color: var(--Marca-Yanbal-Black, #1C1F28);
+    /* Tipography/Paragrah/P16-Book */
+    font-family: Maison-Neue-Book;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+    letter-spacing: 0.2px;
+    }
+
+.contact_us .card {
+    border: none;
+    padding: 24px;
+}
+
+.contact_us .card .card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--Inset-Nano, 8px);
+    margin-bottom: 16px;
+}
+
+.contact_us .card .card-title .bold{
+    color: var(--Marca-Yanbal-Black, #1C1F28);
+    /* Tipography/Maison Neue/H7 */
+    font-family: Maison-Neue-Demi;
+    font-size: 18px;
+    font-style: normal;
+    //font-weight: 600;
+    line-height: 24px; /* 133.333% */
+    letter-spacing: 0.2px;
+}
+
+.contact_us a.link {
+    text-decoration: underline;
+}
+
+.ggp-v2.contact_us .btn{
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    border:0px
+}

@@ -1,0 +1,217 @@
+.modal-detalle-premios-ganamas {
+    width: 976px;
+    max-width: 100%;
+}
+
+.modal-detalle-premios-ganamas.width-small {
+  width: 348px;
+  max-width: 100%;
+}
+
+.modal-detalle-premios-ganamas.width-medium {
+  width: 662px;
+  max-width: 100%;
+}
+
+.modal-detalle-premios-ganamas .modal-header {
+    background-color: #F3F3F3;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 24px 24px 0 24px;
+    display: block;
+}
+
+.modal-detalle-premios-ganamas .modal-body {
+    padding: 16px 24px 24px 24px;
+    display: block;
+
+    background-color: #F3F3F3;
+}
+
+
+.modal-976 .modal-dialog {
+    width: 976px;
+    width: 100%;
+}
+
+
+.modal-detalle-premios-ganamas .premio-ganamas{
+    width: initial;
+}
+
+.modal-detalle-premios-ganamas .tag.medium{
+    width: 120px;
+}
+
+.modal-detalle-premios-ganamas .nav-tabs-two.nav {
+  
+    justify-content: space-between;
+  
+}
+
+.modal-detalle-premios-ganamas .premio-ganamas{
+width: 300px;
+border-radius: 8px;
+transition: transform 0.3s ease-in-out;
+cursor: pointer;
+}
+
+
+
+.modal-detalle-premios-ganamas .premio-ganamas figure{
+    height: 262px;
+    border-top-left-radius: 8px;
+    border-top-right-radius:8px;
+
+}
+
+
+.modal-detalle-premios-ganamas  .premios-ganamas-carrousel .owl-carousel .owl-dots{
+ position:initial !important;
+}
+
+.modal-detalle-premios-ganamas  .premios-ganamas-carrousel .tag-status {
+    padding: 4px;
+    background: var(--Primary-Neutral-Neutral-10, white);
+    border-radius: 4px;
+    outline: 1px var(--Brand-Yanbal, #DC582A) solid;
+    outline-offset: -1px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    display: inline-flex;
+  }
+  
+  .modal-detalle-premios-ganamas  .premios-ganamas-carrousel  .tag-text {
+    color: var(--Brand-Yanbal, #DC582A);
+    font-size: 10px;
+    font-family: 'Maison Neue', sans-serif;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    word-wrap: break-word;
+  }
+
+
+
+  .modal-detalle-premios-ganamas .premios-ganamas-carrousel .alert {
+    align-self: stretch;
+    padding: 8px 12px;
+    background: var(--State-Marigold-Marigold-20, #FFE9C6);
+    border-radius: 8px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .modal-detalle-premios-ganamas  .premios-ganamas-carrousel .alert-image {
+    width: 34px;
+    height: 33px;
+  }
+  
+  .modal-detalle-premios-ganamas  .premios-ganamas-carrousel  .alert-message {
+    flex: 1 1 0;
+    color: var(--Brand-Yanbal-Black, #1C1F28);
+    font-size: 14px;
+    font-family: 'Maison Neue', sans-serif;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    word-wrap: break-word;
+  }
+  
+
+  
+  .modal-detalle-premios-ganamas  .premios-ganamas-carrousel  .alert-message span:not(.bold) {
+    font-weight: 400;
+  }
+
+
+  .modal-detalle-premios-ganamas  .premios-ganamas-carrousel {
+    width: 100%;
+}
+
+
+.modal-detalle-premios-ganamas  .premios-ganamas-carrousel .owl-carousel .owl-stage-outer{
+  overflow: hidden;
+}
+
+
+.modal-detalle-premios-ganamas .premios-ganamas-carrousel .content .title {
+  font-size: 14;
+  line-height: 20px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: initial !important;
+}
+
+.modal-detalle-premios-ganamas .premios-ganamas-carrousel .content .description {
+  font-size: 14px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 60px !important;
+}
+
+.modal-detalle-premios-ganamas .premio-ganamas .content {
+  padding: 16px;
+  border-top: 1px solid #F3F3F3;
+}
+
+@media only screen and (max-width: 1023px) {
+
+  .modal-976 .modal-content {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: auto;
+}
+
+.modal-976.show .modal-content {
+  opacity: 1;
+  
+}
+
+
+    .modal-detalle-premios-ganamas   .modal-body {
+        padding: 16px 0 24px 24px;
+        display: block;
+        background-color: #F3F3F3;
+    }
+
+    .modal-detalle-premios-ganamas .wrap-carrousel-full {
+        width: calc(100vw - 24px);
+        overflow: hidden;
+    }
+
+    .modal-detalle-premios-ganamas .wrap-carrousel-full .premios-ganamas-carrousel{
+        width: calc(100% );
+    }
+
+    .modal-976 .modal-dialog{
+      display: block;
+    }
+
+    .modal-detalle-premios-ganamas.width-small {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .modal-detalle-premios-ganamas.width-medium {
+      width: 100%;
+      max-width: 100%;
+  }
+
+  
+
+
+
+  }
+  

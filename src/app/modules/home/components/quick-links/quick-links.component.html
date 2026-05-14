@@ -1,0 +1,137 @@
+<div class="quick_links skeleton-v2" *ngIf="!completeIsQuickLinks || !translateComplete">
+    <div class="quick_links_container">
+        <div class="quick_links_container_item">
+            <div class="quick_links_tag_status gradien-400"></div>
+            <div class="quick_links_rectangle_2521 gradien-100"></div>
+
+        </div>
+        <div class="quick_links_container_item">
+            <div class="quick_links_tag_status gradien-400"></div>
+            <div class="quick_links_rectangle_2521 gradien-100"></div>
+        </div>
+        <div class="quick_links_container_item">
+            <div class="quick_links_tag_status gradien-400"></div>
+            <div class="quick_links_rectangle_2521 gradien-100"></div>
+        </div>
+        <div class="quick_links_container_item">
+            <div class="quick_links_tag_status gradien-400"></div>
+            <div class="quick_links_rectangle_2521 gradien-100"></div>
+        </div>
+        <div class="quick_links_container_item">
+            <div class="quick_links_tag_status gradien-400"></div>
+            <div class="quick_links_rectangle_2521 gradien-100"></div>
+        </div>
+
+    </div>
+</div>
+
+<div class="quick_links" *ngIf="completeIsQuickLinks && translateComplete">
+    <div class="quick_links_container">
+        <ng-container *ngFor="let item of lstItems">
+            <ng-container *ngIf="item.SSO">
+                <a class="quick_links_item" [id]="item.codigo" [attr.href]="this.getUrl(item.codigo)" [target]="item.target" routerLinkActive="active"
+                    ariaCurrentWhenActive="page" *ngIf="!blockStaff(item.codigo) && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))" (click)="handleNavegate($event, item)">
+                    <div class="quick_links_icon">
+                        <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                    <div class="quick_links_label">
+                        <span>{{ item.title }}</span>
+                    </div>
+                </a>
+
+                <a  class="quick_links_item" [id]="item.codigo" [target]="item.target" *ngIf="blockStaff(item.codigo) && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))" (click)="handleNavegate($event, item)">
+                    <div class="quick_links_icon">
+                        <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                    <div class="quick_links_label">
+                        <span>{{ item.title }}</span>
+                    </div>
+                </a>
+            </ng-container>
+
+            <ng-container *ngIf="!item.SSO">
+                <ng-container *ngIf="!item.isSatelite">
+                    <!-- solo aplica para opciones que no son satelite -->
+                    <a  class="quick_links_item" [id]="item.codigo" 
+                        [href]="item.link"
+                        [target]="item.target" routerLinkActive="active"
+                        ariaCurrentWhenActive="page" *ngIf="!blockStaff(item.codigo) && item.link.startsWith('http')  && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos)) " 
+                        (click)="handleNavegate($event, item)">
+                        <div class="quick_links_icon">
+                            <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                            <div class="glow-effect"></div>
+                        </div>
+                        <div class="quick_links_label">
+                            <span>{{ item.title }}</span>
+                        </div>
+                    </a>
+                    <a  class="quick_links_item" [id]="item.codigo" 
+                        [routerLink]="item.link"
+                        [target]="item.target" routerLinkActive="active"
+                        ariaCurrentWhenActive="page" *ngIf="!blockStaff(item.codigo) && !item.link.startsWith('http') && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))" 
+                        (click)="handleNavegate($event, item)">
+                        <div class="quick_links_icon">
+                            <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                            <div class="glow-effect"></div>
+                        </div>
+                        <div class="quick_links_label">
+                            <span>{{ item.title }}</span>
+                        </div>
+                    </a>
+
+                    <a  class="quick_links_item" [id]="item.codigo" [target]="item.target" routerLinkActive="active" ariaCurrentWhenActive="page"
+                        *ngIf="blockStaff(item.codigo) && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))" (click)="handleNavegate($event, item)">
+                        <div class="quick_links_icon">
+                            <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                            <div class="glow-effect"></div>
+                        </div>
+                        <div class="quick_links_label">
+                            <span>{{ item.title }}</span>
+                        </div>
+                    </a>
+
+                </ng-container>
+
+
+
+
+                <a  class="quick_links_item" [id]="item.codigo" [routerLink]="['/external', item.codigo]"
+                    *ngIf="item.isSatelite && item.target =='_blank' && !blockStaff(item.codigo) && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))"
+                    [target]="item.target" (click)="handleNavegate($event, item)">
+                    <div class="quick_links_icon">
+                        <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                    <div class="quick_links_label">
+                        <span>{{ item.title }}</span>
+                    </div>
+                </a>
+
+                <a  class="quick_links_item" [id]="item.codigo" *ngIf="item.isSatelite && blockStaff(item.codigo) && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))" [target]="item.target"
+                    (click)="handleNavegate($event, item)">
+                    <div class="quick_links_icon">
+                        <div class="icon-placeholder" [ngClass]="item.icon"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                    <div class="quick_links_label">
+                        <span>{{ item.title  }}</span>
+                    </div>
+                </a>
+
+                <a  class="quick_links_item" [id]="item.codigo" *ngIf="item.isSatelite && !blockStaff(item.codigo) && item.target !='_blank' && (!isEmployee || (item.codigo == applicationCodes.MisCursos || item.codigo == applicationCodes.Pedidos))" (click)="handleNavegate($event, item)">
+                    <div class="quick_links_icon ">
+                        <div class="icon-placeholder growth-icon" [ngClass]="item.icon"></div>
+                        <div class="glow-effect"></div>
+                    </div>
+                    <div class="quick_links_label">
+                        <span>{{ item.title  }}</span>
+                    </div>
+                </a>
+
+            </ng-container>
+
+        </ng-container>
+    </div>
+</div>

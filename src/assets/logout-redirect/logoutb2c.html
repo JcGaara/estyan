@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <title>MAYA - Azure B2C Logout</title>
+    <script>
+        // Función para redirigir a la URL especificada
+        function redirectToLogout() {
+            console.log('redirectToLogout inicio');
+
+            const host = window.document.location.host;
+            let dominio = host.toLowerCase();
+            if (host.toLowerCase().includes('localhost')) {
+                dominio = 'localhost';
+            }
+
+            const maxAge = 1800; // 30 minutos en segundos
+            document.cookie = `SharedLogoutB2CMaya=true; Max-Age=${maxAge}; SameSite=None; Secure; domain=${dominio}; path=/`;
+
+            console.log('redirectToLogout fin');
+        }
+
+        // Redirige automáticamente después de cargar la página
+        window.onload = function() {
+            redirectToLogout();
+        };
+    </script>
+</head>
+<body>
+    <h1>Cerrando sesión en Maya...</h1>
+</body>
+</html>

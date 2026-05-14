@@ -1,0 +1,112 @@
+<!-- {{dataGP()?.directorTitle}} -
+{{dataGP()?.mainStart}} --
+{{dataGP()?.rangePlacement}} ->
+{{dataGP()?.rangePlacement > 1}} -->
+<!-- {{dataGP() | json}} -->
+<!-- {{personalGroup()}} -->
+<div class="card_meta_content">
+  <div class="card-meta">
+    <div class="amounts">
+      <div
+        class="first"
+        [ngClass]="{ noCurrent: !inIsCampNow() || dataGP()?.mainStart < 70 }"
+      >
+        @if(personalGroup()) {
+        <span class="g-p"
+          >{{ inIsCampNow() ? "Venta actual GP" : "Venta GP" }}:</span
+        >
+        }@else {
+        <span class="g-p"
+          >{{
+            inIsCampNow() ? "Venta Personal actual" : "Venta Personal"
+          }}:</span
+        >
+        }
+        <span class="amount">
+          <strong class="line">
+            {{ utils.formatAmount(dataGP()?.gv) }}</strong
+          ></span
+        >
+      </div>
+      @if(goalCompleted() && inIsCampNow() && dataGP()?.gv != 0 && dataGP()?.gv
+      != null && dataGP()?.mainStart >= 70){
+      <!-- ALERTA VERDE -->
+      <div class="meta">
+        @let goal = utils.formatAmount(dataGoal()?.projectedSale);
+        <ynb-badge [text]="`Meta: ${goal} ¡Lo lograste!`" theme="success_border" font="14px" />
+      </div>
+      }@else{ @if(dataGP()?.mainStart >= 70) { @if(inIsCampNow()) {
+      <div [ngClass]="{ noCurrent: !inIsCampNow() }">
+        <span>Te falta:</span>
+        <span class="amount">{{ utils.formatAmount(missing) }}</span>
+      </div>
+      }
+      <div [ngClass]="{ noCurrent: !inIsCampNow() }">
+        <span
+          >Meta {{ formatearCodigo(currentCampaign().split("_")[0]) }}:</span
+        >
+        <span class="amount">{{
+          utils.formatAmount(dataGoal()?.projectedSale)
+        }}</span>
+      </div>
+      } } @if (showAlertDreamGoal()) { 
+      <!-- ALERTA GRIS -->
+      <!-- cambiar -->
+      <div class="card-par notificationParMobile">
+        @let auxPar = utils.formatAmount(getMissingDreamGoal());
+        <ynb-notification
+          [padx]="'16px'"
+          [font]="'14px'"
+          [text]="`<b>¡Recuerda!</b> con <b>${auxPar}</b> más de venta llegarás a la estrella PAR+.`"
+          theme="default"
+        ></ynb-notification>
+      </div>
+      }
+    </div>
+    @if(dataGP()?.mainStart >= 70) { @if(inIsCampNow()) {
+    <div class="boton">
+      <ynb-button-animate
+        (actionButton)="actionCard.emit()"
+        [textDesktop]="
+          dataGoal()?.isProjectionEditable ? 'Editar meta' : 'Detalle de meta'
+        "
+        [textMobile]="dataGoal()?.isProjectionEditable ? 'Editar' : 'Detalle'"
+        [animate]="dataGoal()?.isProjectionEditable"
+        [showIcon]="dataGoal()?.isProjectionEditable"
+        [detail]="!dataGoal()?.isProjectionEditable"
+      ></ynb-button-animate>
+    </div>
+    }} @if(dataGP()?.mainStart >= 70) { @if(goalCompleted() && inIsCampNow()) {
+    <img
+      class="complete"
+      [ngClass]="{ cdrPar: showAlertDreamGoal() }"
+      src="/bolsa-dinero-done.png"
+      alt="Campaña completada"
+    />
+    } @else {
+    <img
+      src="/3D-moneybag-ventaactualGP.png"
+      alt="Te falta poco"
+      [class.notCurrent]="!inIsCampNow() && dataGP()?.mainStart <= 70"
+    />
+    } }@else {
+    <img
+      src="/3D-moneybag-ventaactualGP.png"
+      alt="Te falta poco"
+      [class.notCurrent]="dataGP()?.mainStart <= 70"
+    />
+
+    }
+  </div>
+  @if (showAlertDreamGoal()) {
+  <div class="card-par notificationPar">
+    @let auxPar = utils.formatAmount(getMissingDreamGoal());
+    <ynb-notification
+      [padx]="'16px'"
+      [font]="'14px'"
+      [text]="`<b>¡Recuerda!</b> con <b>${auxPar}</b> más de venta llegarás a la estrella PAR+.`"
+      theme="default"
+    ></ynb-notification>
+  </div>
+  }
+</div>

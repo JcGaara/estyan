@@ -1,0 +1,395 @@
+<div class="content-area ggp-v2 view-grupo-personal" [ngClass]="{ sticky: isStickyActive }">
+  <div class="scroll-trigger"></div>
+  <div class="header" [ngClass]="{ 'sticky-active': isStickyActive }">
+    <div class="container">
+      <div class="flex-sw mb-16 sticky-active-hide">
+        <h1 class="s-24 mb-0">{{ "grupoPersonal.title" | translate }}</h1>
+        <span class="badge color_Sem">{{ this.homeService.campaign }} - {{ this.homeService.week }}</span>
+      </div>
+      <div class="stick-content">
+        <div>
+          <div class="page-title s-16 bold">
+            {{ "grupoPersonal.title" | translate }}
+          </div>
+        </div>
+        <div class="mb-16 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+          <div>{{ "grupoPersonal.updateAt" | translate }}</div>
+          <div>{{ this.lastUpdateService.lastUpdate }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="body">
+    <div class="container">
+      <div class="yanbal-container">
+
+        <div class="search mb-16 sticky-active-hide">
+          <form action="">
+            <div class="form-field search">
+              <input type="text" class="form-control searchTerm" name="searchTerm" required minlength="3" maxlength="50"
+                placeholder="{{ 'grupoPersonal.searchPlaceHolder' | translate }}" (input)="search()"
+                [(ngModel)]="this.personalGroupService.searchTerm" />
+              <i class="icon-search  icon-search-right"></i>
+            </div>
+          </form>
+        </div>
+
+
+        <div class="structure sticky-active-hide mb-16">
+          <a href class="link height-option-how d-flex align-items-center"
+            (click)="openModalDownload(contentDownload, $event)"> <img loading="lazy"
+              src="../../../../../assets/v2/icons/icon-users-group.svg" class="icon-users-group" />
+            {{ "grupoPersonal.viewStructure" | translate }}</a>
+
+          <a *ngIf="!this.isShowReports()" href class="link height-option-how d-flex align-items-center"
+            (click)="openModalRead(contentRead, $event)"> <img loading="lazy"
+              src="../../../../../assets/v2/icons/book.svg" />
+            {{ "grupoPersonal.howToReadStructure" | translate }}</a>
+
+          <a *ngIf="this.isShowReports()" href class="link height-option-how d-flex align-items-center"
+            (click)="openModalReports(contentRead, $event)"> <img loading="lazy"
+              src="../../../../../assets/v3/icons/icon-file.svg" />
+            {{ "grupoPersonal.viewReports" | translate }}</a>
+        </div>
+        <div class="personal-group-content mb-40">
+          <div *ngIf="!this.personalGroupService.listLoaded">
+            <div class="card-consultant search-result skeleton flex-sw">
+              <div>
+                <div class>
+                  <div class="skeleton-loader-gradient"></div>
+                </div>
+                <div class="flex-v" style="width: 100%">
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div></div>
+
+              <div class="show-more">
+                <span class="skeleton-loader-gradient"></span>
+              </div>
+            </div>
+            <div class="card-consultant search-result skeleton flex-sw">
+              <div>
+                <div class>
+                  <div class="skeleton-loader-gradient"></div>
+                </div>
+                <div class="flex-v" style="width: 100%">
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div></div>
+
+              <div class="show-more">
+                <span class="skeleton-loader-gradient"></span>
+              </div>
+            </div>
+            <div class="card-consultant search-result skeleton flex-sw">
+              <div>
+                <div class>
+                  <div class="skeleton-loader-gradient"></div>
+                </div>
+                <div class="flex-v" style="width: 100%">
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div></div>
+
+              <div class="show-more">
+                <span class="skeleton-loader-gradient"></span>
+              </div>
+            </div>
+            <div class="card-consultant search-result skeleton flex-sw">
+              <div>
+                <div class>
+                  <div class="skeleton-loader-gradient"></div>
+                </div>
+                <div class="flex-v" style="width: 100%">
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                </div>
+              </div>
+              <div></div>
+              <div class="show-more">
+                <span class="skeleton-loader-gradient"></span>
+              </div>
+            </div>
+            <div class="card-consultant search-result skeleton flex-sw">
+              <div>
+                <div class>
+                  <div class="skeleton-loader-gradient"></div>
+                </div>
+                <div class="flex-v" style="width: 100%">
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                </div>
+              </div>
+              <div></div>
+              <div class="show-more">
+                <span class="skeleton-loader-gradient"></span>
+              </div>
+            </div>
+            <div class="card-consultant search-result skeleton flex-sw">
+              <div>
+                <div class>
+                  <div class="skeleton-loader-gradient"></div>
+                </div>
+                <div class="flex-v" style="width: 100%">
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                  <div style="width: 50%">
+                    <div class="skeleton-loader-gradient"></div>
+                    <div class="skeleton-loader-gradient"></div>
+                  </div>
+                </div>
+              </div>
+              <div></div>
+
+              <div class="show-more">
+                <span class="skeleton-loader-gradient"></span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="this.personalGroupService.listLoaded">
+            <div class="bold text-center" [hidden]="this.personalGroupService.personalGroupList.length > 0">
+              {{ "grupoPersonal.notFound" | translate }}
+            </div>
+            <div class="bold" [hidden]="this.personalGroupService.personalGroupList.length == 0">
+              <div class="card-consultant {{ item.status.color.toLowerCase()}} search-result" *ngFor="
+                  let item of this.personalGroupService.personalGroupList;
+                  let index = index;
+                  trackBy: trackByItemCode" [attr.id]="'personal-group-item-' + item.code"
+                (click)="DetalleConsultora($event, item)">
+                <div class="flex-sw">
+                  <div class="content w-100">
+                    <div class="cardText d-flex justify-content-between">
+
+                      <p class="s-16 bold" ngbTooltip="{{ homeService.getFullName(item) }} mb-8" triggers="click"
+                        [autoClose]="'inside'">
+                        {{ homeService.getFullName(item) }}
+                      </p>
+                      <span class="badge {{ item.status.color.toLowerCase() }} mb-8">{{ item.status.titleCode }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <div>
+                          <p class="s-14 mb-10">
+                            {{ "grupoPersonal.vp" | translate }}:
+                            {{ getValidateCurrentSymbol(item.currencySymbol)
+                            }} {{ item.pv | number : "1.0-0":this.authService.getLocaleID() }}
+                          </p>
+                        </div>
+                        <div *ngIf="item.rangePlacement > 1">
+                          <p class="s-14 mb-16">
+                            {{ "grupoPersonal.vg" | translate }}:
+                            {{ getValidateCurrentSymbol(item.currencySymbol)
+                            }} {{ item.gv | number : "1.0-0":this.authService.getLocaleID() }}
+                          </p>
+                        </div>
+                      </div>
+                      <div class="actions pe-2 align-content-center">
+                        <div class="show-more">
+                          <img loading="lazy" class="contenedorModal-imgSvg"
+                            src="../../../../../assets/v2/icons/chevron-right.svg" alt />
+                        </div>
+                        <!--<div  class="warning contenedorModal-imgSvg" triggers="click" [autoClose]="'inside'"  ngbTooltip="{{ 'grupoPersonal.detail.statusQualified' | translate }}: {{item.status.statusTitleCode}}" *ngIf="item.status.titleRank > item.status.statusTitleRank"  style="background-image:url(../../../../../assets/v2/images/alert.png); background-repeat: no-repeat; background-position: center;"  >  
+                                            </div>-->
+                      </div>
+                    </div>
+
+
+
+
+
+                  </div>
+
+                </div>
+
+                <div style="text-align: left">
+                  <div class="alert info iconalert mb-20" *ngIf="item.alertType == 'INFORMATIVO'">
+                    {{ "home.cards.debtors.alert.informative" | translate }}
+                    {{ item.status.statusTitleCode }}
+                  </div>
+
+                  <div class="alert info iconalert mb-20" *ngIf="item.alertType == 'PREVENTIVO'">
+                    {{ "home.cards.debtors.alert.preventive" | translate: {daysLeftPayment:
+                    getDaysLeftPaymentFormatted(item)} }}
+                  </div>
+
+                  <div class="alert danger2 iconalert mb-20" *ngIf="item.alertType == 'ALARMA'">
+                    {{ "home.cards.debtors.alert.alarm" | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters flex-sw">
+    <div class="filters-opcion">
+      <a class="opcion" (click)="openSortings($event)">
+        <i class="icon-order"></i>
+        <span class="s-16">{{ "grupoPersonal.labelOrderBy" | translate }}</span>
+      </a>
+    </div>
+    <div class="line"></div>
+    <div class="filters-opcion">
+      <a class="opcion" (click)="openFilters($event)">
+        <i class="icon-filter"></i>
+        <span class="s-16">{{
+          "grupoPersonal.labelFilterBy" | translate
+          }}</span>
+      </a>
+    </div>
+  </div>
+
+
+  <ng-template #contentRead let-modal>
+    <div class="modal-header">
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+      <h6 class="text-center mb-24">
+        {{ "grupoPersonal.modalReadStructure.title" | translate }}
+      </h6>
+      <p class="mb-8">
+        {{ "grupoPersonal.modalReadStructure.description" | translate }}
+      </p>
+      <div class="row mb-24">
+        <div class="col-6 mb-8">
+          <div class="flex-v">
+            <div class="oval green"></div>
+            <span>{{
+              "grupoPersonal.modalReadStructure.active" | translate
+              }}</span>
+          </div>
+        </div>
+        <div class="col-6 mb-8">
+          <div class="flex-v">
+            <div class="oval yellow"></div>
+            <span>{{
+              "grupoPersonal.modalReadStructure.inactive" | translate
+              }}</span>
+          </div>
+        </div>
+        <div class="col-6 mb-8">
+          <div class="flex-v">
+            <div class="oval blue"></div>
+            <span>{{
+              "grupoPersonal.modalReadStructure.newConsultant" | translate
+              }}</span>
+          </div>
+        </div>
+        <div class="col-6 mb-8">
+          <div class="flex-v">
+            <div class="oval red"></div>
+            <span>{{
+              "grupoPersonal.modalReadStructure.debtor" | translate
+              }}</span>
+          </div>
+        </div>
+        <div class="col-12 mb-8">
+          <div class="flex-v">
+            <div class="oval white"></div>
+            <span>{{
+              "grupoPersonal.modalReadStructure.withoutFirstOrder" | translate
+              }}</span>
+          </div>
+        </div>
+      </div>
+      <p class="mb-8">
+        {{ "grupoPersonal.modalReadStructure.more" | translate }}
+      </p>
+      <div class="flex">
+        <div class="mr-8">
+          <img loading="lazy" src="../../../../../assets/v2/images/alert.png" alt="alert" />
+        </div>
+        <span>{{
+          "grupoPersonal.modalReadStructure.moreDescription" | translate
+          }}</span>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #contentDownload let-modal>
+    <div class="ggp-v2 modal-download">
+      <div class="modal-header">
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+      </div>
+      <div class="modal-body">
+        <div class="img-profile-container">
+          <img loading="lazy" class="img-profile" *ngIf="profileService.userData.LinkProfile"
+            src="{{profileService.userData.LinkProfile}}" alt="" />
+          <img loading="lazy" class="img-profile"
+            *ngIf="(!profileService.userData.LinkProfile && profileService.userData.Gender=='female')"
+            src="../../../../../assets/v2/images/avatars/avatar-sen-female.svg" alt="" />
+          <img loading="lazy" class="img-profile"
+            *ngIf="(!profileService.userData.LinkProfile && profileService.userData.Gender=='male')"
+            src="../../../../../assets/v2/images/avatars/avatar-sen-male.svg" alt="" />
+        </div>
+
+        <h6 class="modal-title text-center">
+          {{ "grupoPersonal.modalViewStructure.title" | translate }}
+        </h6>
+        <div class="flex-v mb-32">
+          <p class="mb-24" [innerHtml]="'grupoPersonal.modalViewStructure.content' | translate"></p>
+        </div>
+
+        <div class="actions">
+          <button class="btn secondary m-b4" (click)="modal.dismiss('Cross click')">
+            {{ "grupoPersonal.sorting.cancelLabel" | translate }}
+          </button>
+          <button class="btn primary m-b4" [disabled]="donwnloading" [ngClass]="{ disabled: donwnloading }"
+            (click)="downloadPDF($event)">
+            <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true" *ngIf="donwnloading"></span>
+            {{ "grupoPersonal.modalViewStructure.labelDownload" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+
+  <app-filtros [class.show]="this.personalGroupService.showFiltersModal" (close)="onCloseFilter()" />
+  <app-ordenamiento [class.show]="this.personalGroupService.showSortingModal" (close)="onCloseSortings()" />
+</div>

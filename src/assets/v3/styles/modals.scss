@@ -1,0 +1,100 @@
+%modal-base {
+  .modal-dialog {
+    margin: 0 auto;
+    padding: 42px 24px;
+
+    .modal-content {
+      overflow: auto !important;
+      border: none !important;
+      max-width: 960px;
+      border-radius: 16px !important;
+
+      .modal-header {
+        padding: 16px;
+        align-items: flex-start;
+        justify-content: flex-end;
+
+        .btn-close {
+          margin: 0px;
+          padding: 0px;
+          filter: drop-shadow(0 0 0 currentColor) drop-shadow(0 0 0 currentColor);
+        }
+      }
+    }
+  }
+}
+
+.modal {
+  &.modalnew-400 {
+    @extend %modal-base;
+
+    .modal-dialog {
+      .modal-content {
+        max-width: 400px;
+      }
+    }
+  }
+
+  &.modalnew-430 {
+    @extend %modal-base;
+
+    .modal-dialog {
+      .modal-content {
+        max-width: 430px;
+      }
+    }
+  }
+
+  &.modalnew-440 {
+    @extend %modal-base;
+
+    .modal-dialog {
+      .modal-content {
+        max-width: 440px;
+      }
+    }
+  }
+
+  &.modalnew-600 {
+    @extend %modal-base;
+
+    .modal-dialog {
+      .modal-content {
+        max-width: 600px;
+      }
+    }
+  }
+
+  &.modalnew_fit_fullsm {
+    @extend %modal-base;
+
+    .modal-dialog {
+      width: auto;
+      max-width: fit-content;
+    }
+
+    @media (max-width: 767px) {
+      .modal-dialog {
+        padding: 0px;
+
+        .modal-content {
+          width: 100vw;
+          height: 100vh;
+          border-radius: 0px !important;
+        }
+      }
+    }
+  }
+
+  &.modalnew-par {
+    @extend %modal-base;
+
+    .modal-dialog {
+      .modal-content {
+        max-width: 312px;
+        margin: auto;
+        border-radius: 16px!important;
+      }
+    }
+  }  
+}

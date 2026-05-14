@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="21px" viewBox="0 0 32 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>8F15ACD1-06D3-4A00-B863-6719CACE7AA5</title>
+    <g id="pantallas" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="DSK-Selector" transform="translate(-415.000000, -689.000000)" fill-rule="nonzero">
+            <g id="colombia" transform="translate(415.000000, 689.000000)">
+                <path d="M32,15.7 L0,15.7 L0,20.9 C0,20.9 0,20.9 0,20.9 L32,20.9 L32,15.7 L32,15.7 Z" id="Path" fill="#FF4B55"></path>
+                <path d="M32,10.5 L0,10.5 L0,0 C0,0 0,0 0,0 L32,0 L32,10.5 L32,10.5 Z" id="Path" fill="#FFE15A"></path>
+                <rect id="Rectangle" fill="#41479B" x="0" y="10.5" width="32" height="5.2"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

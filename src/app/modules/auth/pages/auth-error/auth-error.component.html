@@ -1,0 +1,72 @@
+<div class="error-page-wrap">
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="brand text-center">
+                     <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo.svg?v=1.1" alt="" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="content">
+        <div class="container yanbal-container ">
+            <div class="row">
+                <div class="col-md-4 offset-md-4">
+                    <div class="text-center"role="alert" *ngIf="errorCode=='013'">
+                         <img loading="lazy" class="mb-24" src="../../../../assets/v2/images/restricted.png" />
+                        <div >
+                            <h1 class="mb-24 bold">
+                                {{ 'Tu perfil se encuentra restringido' }}
+                            </h1>
+                            <div class="mb-24" >
+                                <p class="s-18 mb-32">No puedes ingresar a Maya debido a las restricciones de tu cuenta.</p>
+                                <p class="s-18">Contáctanos para mayor información a través de nuestros canales: <br>
+                                    <span class="s-18 bold">Call Center, WhatsApp o Correo </span></p>
+                            </div>
+                            <div class="text-center">
+                                <a href="{{loginURL}}" class="btn primary large m-b4">Regresar al inicio</a>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div   *ngIf="errorCode!='013'">
+                      <ng-container *ngIf="errorCode != '017'">
+
+                        <div class="alert alert-danger d-flex align-items-center" role="alert" >
+                            <button type="button" data-bs-dismiss="alert" aria-label="Close"><i
+                                    class="icon-cancel"></i></button>
+
+                            <div *ngIf="errorCode=='016';else errorTemplate">
+                                <strong>En estos momentos nos encontramos en mantenimiento.</strong>
+                                <ul style='margin-top: 8px;'>
+                                    <li>Para pasar pedidos ingresa <a href='https://pedidos.yanbal.com/yanbal-mx-b2b/es_MX/' >aquí</a></li>
+                                    <li>Para incorporar ingresa <a href='https://incorporate.yanbal.com/index.html?hc_reset#/mx/intro'>aquí</a></li>
+                                </ul>
+                            </div>
+                            <ng-template #errorTemplate>
+                                <div [innerHtml]="('login.errors.'+errorCode | translate:{signupUrl:null,changePasswordUrl:null})">
+                                </div>
+                            </ng-template>
+
+                        </div>
+                      </ng-container>
+                      <ng-container *ngIf="errorCode == '017'">
+                        <div class="alert info iconalert d-flex align-items-center justify-content-center" role="alert" >
+                          <button type="button" data-bs-dismiss="alert" aria-label="Close"><i
+                            class="icon-info"></i></button>
+                          <div>
+                            <strong>Espere un momento por favor!</strong>
+                          </div>
+                        </div>
+                      </ng-container>
+                        <div class="text-center">
+                            <a href="{{loginURL}}" class="orange link">Regresar al inicio de sesión</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <app-footer *ngIf="errorCode!='013'"></app-footer>
+</div>

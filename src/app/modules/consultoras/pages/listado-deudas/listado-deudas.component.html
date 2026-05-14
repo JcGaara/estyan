@@ -1,0 +1,54 @@
+<section [style.paddingTop.px]="screenService.isMobile() ? 16 : 0">
+  <div class="back demi" (click)="onBack()">
+    <img [src]="screenService.isMobile() ? '/icons/chevron-left.svg' : '/icons/flecha.svg'" alt="back"/>
+    Regresar
+  </div>
+</section>
+<section>
+  <h2 class="title demi">Mi deuda</h2>
+</section>
+<section class="amount_content">
+  <div>
+    <span [class]="screenService.isMobile() ? 'amount book' : 'amount demi'">{{
+      utils.formatAmount(totalDebt())
+    }}</span>
+    @if(personalVencidas().length) {
+      <ynb-badge
+        [text]="
+          personalVencidas().length > 1
+            ? `${personalVencidas().length} cuotas vencidas`
+            : `${personalVencidas().length} cuota vencida`
+        "
+        theme="danger"
+        clase="danger_border"
+        textColor="#792623"
+      />
+    }
+  </div>
+  @if(showBtnPagar()) {
+    <ynb-button-round
+      [full]="screenService.isMobile() ? true : false"
+      padX="24px"
+      type="orange"
+      text="Pagar deuda"
+      (click)="validatePay()"
+    ></ynb-button-round>
+  }
+</section>
+<!-- LISTADO -->
+<ynb-debts
+  [hideborder]="false"
+  [showReport]="showReport()"
+  [list]="personalDebt()"
+  [code]="getData()?.consultantCode"
+  [dataDebts]="detalleService?.debtsDetail"
+  (action)="getDebts($event)"
+/>
+<section class="alerta">
+  <div>
+    <span> ¿Sabías que existen sanciones por no pagar tiempo? </span>
+    <a class="demi" (click)="openModalInteres($event)">
+      Conócelas aquí <img src="/icons/chevron-right-orange.svg" alt="" />
+    </a>
+  </div>
+</section>

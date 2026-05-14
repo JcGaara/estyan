@@ -1,0 +1,4 @@
+<div class="orders">
+    
+    <app-pedido [id]="item.order_code" *ngFor="let item of this.orders; let index = index" [order]="item" [isCollapsed]="this.orders.length>1 && item.order_code!=this.elementId" ></app-pedido>
+</div>

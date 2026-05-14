@@ -1,0 +1,253 @@
+<div class="content-area ggp-v2 view-incorpora-y-gana-boletin" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header" [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw mb-16 sticky-active-hide">
+                <h1 class="s-24 mb-0">{{ "incorporaYGanaBoletin.title" | translate }} </h1>
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        {{ "incorporaYGanaBoletin.title" | translate }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="body">
+        <div class="container">
+            <div class="card-info mb-24">
+                <div class="sub-title s-14"
+                    [innerHTML]="'incorporaYGanaBoletin.subTitle' | translate : {monto: this.parameters.Earnings_MAX_IG, moneda: this.parameters.currencySymbol} ">
+                </div>
+              
+                <div class="btn-card-header s-14">{{ "incorporaYGanaBoletin.subTitle2" | translate }}</div>
+            </div>
+
+            <ul ngbNav #nav="ngbNav" class="stepper" (navChange)="onNavChange($event)">
+                <li ngbNavItem class="stepper__item is-complete">
+                    <button class="step__number" ngbNavLink>1</button>
+                    <ng-template ngbNavContent>
+                        <div class="card radius-16 card-wizard card-wizard-1 mb-16">
+                            <div class="s-16 bold mb-8">{{ "incorporaYGanaBoletin.wizard.1.title" | translate }}</div>
+                            <div class="text-center mb-48">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-1-{{ profileService.userData.Gender }}.svg"
+                                    class="mb-16 mt-30" />
+                                <p class=" s-12">{{ "incorporaYGanaBoletin.wizard.1.body" | translate }}</p>
+                            </div>
+
+                            <div class="msg msg-gray ">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-1-icon.svg"> <span
+                                    [innerHTML]="'incorporaYGanaBoletin.wizard.1.message' | translate"
+                                    class="s-12"></span>
+                            </div>
+                        </div>
+                    </ng-template>
+                </li>
+                <li ngbNavItem class="stepper__item">
+                    <button ngbNavLink class="step__number">2</button>
+                    <ng-template ngbNavContent>
+                        <div class="card  radius-16  card-wizard card-wizard-2 mb-16">
+                            <div class="s-16 bold mb-8">{{ "incorporaYGanaBoletin.wizard.2.title" | translate }}</div>
+                            <div class="text-center mb-32">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-2-{{ profileService.userData.Gender }}.svg"
+                                    class="mb-16 mt-30" />
+                                <p class="mb-16 s-12"
+                                    [innerHTML]="'incorporaYGanaBoletin.wizard.2.body' | translate : {monto: this.parameters.PublicSalesTargetPPED, moneda: this.parameters.currencySymbol} ">
+                                </p>
+                                <p class=" s-12 card"
+                                    [innerHTML]="'incorporaYGanaBoletin.wizard.2.body2' | translate"></p>
+                            </div>
+
+                            <div class="msg msg-gray mb-16">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-2-icon.svg"> <span
+                                    [innerHTML]="'incorporaYGanaBoletin.wizard.2.message' | translate : {monto: this.parameters.PublicSalesTargetPPED, moneda: this.parameters.currencySymbol} "
+                                    class="s-12"></span>
+                            </div>
+                        </div>
+
+
+                    </ng-template>
+                </li>
+                <li ngbNavItem class="stepper__item">
+                    <button ngbNavLink class="step__number">3</button>
+                    <ng-template ngbNavContent>
+                        <div class="card  radius-16  card-wizard card-wizard-3 mb-16">
+                            <div class="s-16 bold mb-8">{{ "incorporaYGanaBoletin.wizard.3.title" | translate }}</div>
+                            <div class="text-center">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-3-{{ profileService.userData.Gender }}.svg"
+                                    class="mb-16 mt-30" />
+                                <p class="mb-40 s-12" [innerHTML]="'incorporaYGanaBoletin.wizard.3.body' | translate">
+                                </p>
+                            </div>
+
+                            
+                            <div class="msg msg-gray mb-16">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-3-icon.svg">
+                                <div>
+                                    <div [innerHTML]="'incorporaYGanaBoletin.wizard.3.message' | translate"
+                                        class="s-12 mb-8"></div>
+                                        <a (click)="openModalPaymentMethods(contentPaymentMethods, $event)" class="link msg-btn s-14">{{
+                                        "incorporaYGanaBoletin.wizard.3.btnLabel" | translate }} <img
+                                            src="../../../../../assets/v3/icons/chevron-right-orange.svg" /></a>
+                          
+                                </div>
+                            </div>
+                    
+                        </div>
+
+                    </ng-template>
+                </li>
+                <li ngbNavItem class="stepper__item">
+                    <button ngbNavLink class="step__number">4</button>
+                    <ng-template ngbNavContent>
+                        <div class="card  radius-16  card-wizard card-wizard-4 mb-16">
+                            <div class="s-16 bold mb-8">{{ "incorporaYGanaBoletin.wizard.4.title" | translate : {monto:
+                                this.parameters.EarningsPPED, moneda: this.parameters.currencySymbol} }}</div>
+                            <div class="text-center mb-40">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-4-{{ profileService.userData.Gender }}.svg"
+                                    class="mb-16 mt-30" />
+                                <p class="mb-16 s-12"
+                                    [innerHTML]="'incorporaYGanaBoletin.wizard.4.body' | translate : {monto: this.parameters.EarningsPPED, moneda: this.parameters.currencySymbol} ">
+                                </p>
+                                <a (click)="openModalWhenPaid(contentWhenPaid, $event)" class="msg-btn link s-14">{{
+                                    "incorporaYGanaBoletin.wizard.4.btnLabel" | translate }} <img
+                                        src="../../../../../assets/v3/icons/chevron-right-orange.svg" /></a>
+                            </div>
+
+                            <div class="msg msg-gray mb-16">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-4-icon.svg">
+                                <div>
+                                    <span [innerHTML]="'incorporaYGanaBoletin.wizard.4.message' | translate"
+                                        class="s-12"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </li>
+                <li ngbNavItem class="stepper__item">
+                    <button ngbNavLink class="step__number">5</button>
+                    <ng-template ngbNavContent>
+
+                        <div class="card  radius-16  card-wizard card-wizard-5 mb-16">
+                            <div class="s-16 bold mb-8">{{ "incorporaYGanaBoletin.wizard.5.title" | translate : {monto:
+                                this.parameters.EarningsPPED + this.parameters.EarningsRET2, moneda:
+                                this.parameters.currencySymbol} }}</div>
+                            <div class="text-center mb-30">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-5-{{ profileService.userData.Gender }}.svg"
+                                    class="mb-16 mt-30" />
+                                <ul class="text-start mb-16">
+                                    <li class="mb-16"><span class="s-12"
+                                            [innerHTML]="'incorporaYGanaBoletin.wizard.5.body' | translate : {monto: this.parameters.EarningsPPED + this.parameters.EarningsRET2, moneda: this.parameters.currencySymbol} "></span>
+                                    </li>
+                                    <li><span class="s-12"
+                                            [innerHTML]="'incorporaYGanaBoletin.wizard.5.body2' | translate : {monto: this.parameters.Earnings_MAX_IG, moneda: this.parameters.currencySymbol} "></span>
+                                    </li>
+                                </ul>
+                                <p class="s-12 card"
+                                    [innerHTML]="'incorporaYGanaBoletin.wizard.5.body3' | translate"></p>
+                            </div>
+
+                            <div class="msg msg-gray">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/wizard-5-icon.svg">
+                                <div>
+                                    <span [innerHTML]="'incorporaYGanaBoletin.wizard.5.message' | translate"
+                                        class="s-12"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </li>
+                <div class="bar" style="left: 10%; width: 0%;"></div>
+            </ul>
+            <div [ngbNavOutlet]="nav"></div>
+
+
+
+
+
+
+
+
+
+            <div class="card  radius-16  card-alert mb-16">
+                <div class="flex-sw">
+                     <img loading="lazy" src="../../../../../assets/v2/images/light.svg"> <span
+                        [innerHTML]="'incorporaYGanaBoletin.alert' | translate" class="s-12"></span>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<ng-template #contentWhenPaid let-modal>
+    <div class="ggp-v2 modal-when-paid">
+        <div class="modal-header">
+            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <div class="modal-body">
+            <div class="img-profile-container">
+                 <img loading="lazy" class="img-profile" src="../../../../../assets/v2/images/avatars/avatar-{{
+              profileService.userData.TitleCode
+            }}-{{ profileService.userData.Gender }}.svg" alt />
+            </div>
+
+            <h6 class="modal-title text-center">
+                {{ "incorporaYGanaBoletin.modalWhenPaid.title" | translate }}
+            </h6>
+            <div class="mb-32">
+                <ol class="text-start">
+                    <li><span class="s-16"
+                            [innerHTML]="'incorporaYGanaBoletin.modalWhenPaid.content' | translate "></span></li>
+                    <li><span class="s-16"
+                            [innerHTML]="'incorporaYGanaBoletin.modalWhenPaid.content2' | translate "></span></li>
+                </ol>
+                <div class="msg msg-gray">
+                    <ul class="text-start">
+                        <li><span class="s-16"
+                                [innerHTML]="'incorporaYGanaBoletin.modalWhenPaid.content3' | translate "></span></li>
+                        <li><span class="s-16"
+                                [innerHTML]="'incorporaYGanaBoletin.modalWhenPaid.content4' | translate "></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn primary m-b4" (click)="modal.dismiss('Cross click')">
+                    {{ "incorporaYGanaBoletin.modalWhenPaid.labelOK" | translate }}
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #contentPaymentMethods let-modal>
+    <div class="ggp-v2 modal-payment-methods">
+        <div class="modal-header">
+            <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+        </div>
+        <div class="modal-body">
+            <h6 class="modal-title text-center bold s-20 mb-16">
+                {{ "incorporaYGanaBoletin.modalPaymentMethods.title" | translate }}
+            </h6>
+            <div class="mb-32">
+                <p class="text-center mb-16">{{ "incorporaYGanaBoletin.modalPaymentMethods.content" | translate }}</p>
+                 <img loading="lazy" *ngIf="this.parameters.countryCode=='ec'" src="../../../../../assets/v2/images/medios-pago/payment-methods-{{ this.parameters.countryCode }}.svg" style="width: 100%;">
+                <div *ngIf="this.parameters.countryCode!='ec'" class="text-center">
+                    <a href="https://info01.yanbal.com/yanbal/portal_mediospago/{{this.parameters.countryCode.toUpperCase()}}_MediosDePago.pdf" target="_blank">Ver medios de pago</a></div>
+                </div>
+
+            <div class="actions">
+                <button class="btn primary m-b4" (click)="modal.dismiss('Cross click')">
+                    {{ "incorporaYGanaBoletin.modalPaymentMethods.labelOK" | translate }}
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

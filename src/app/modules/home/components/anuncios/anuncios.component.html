@@ -1,0 +1,261 @@
+<div class="anuncios skeleton-v2" *ngIf="!this.homeService.BannerCarouselComplete">
+  <div class="anuncios_frame_1321318163">
+    <div class="anuncios_head gradien-100"></div>
+    <div class="anuncios_frame_1321318146">
+      <div class="anuncios_banner_message gradien-400"></div>
+      <div class="anuncios_banner_message gradien-400"></div>
+      <div class="anuncios_banner_message gradien-400"></div>
+      <div class="anuncios_banner_message gradien-400"></div>
+      <div class="anuncios_banner_message gradien-400"></div>
+    </div>
+    <div class="anuncios_frame_1321318191">
+      <div class="anuncios_scroll gradien-100"></div>
+    </div>
+  </div>
+</div>
+
+<div #wrapCarrouselAnuncios>
+<div id="anuncios" [ngClass]="{ 'anuncios-bg': !isDesktop }" *ngIf="(this.homeService.carouselBanner.length>0 || this.homeService.carouselOrdersTracker.length>0 || this.homeService.carouselWinningStartBanner) && this.homeService.BannerCarouselComplete && ((withTracking && this.homeService.carouselOrdersTracker?.length>0) || (!withTracking && this.homeService.carouselOrdersTracker?.length==0) ) ">
+  <div class="materiales-header mb-16">
+    <div class="s-20 bold ">
+      {{"home.advertisements.title" | translate}}
+    </div>
+  </div>
+
+  <div class="wrap-carrousel">
+    
+    <div class="anuncios-carousel zoom-in"
+      [ngClass]="{'wrap':  this.homeService.carouselBanner.length > 1, 'wrap-full': this.homeService.carouselBanner.length == 1}">
+      <owl-carousel-o [options]="options">
+        <ng-container *ngIf="this.homeService.carouselOrdersTracker?.length < 4; else resumen">
+          <ng-container *ngFor="let orderTracker of this.homeService.carouselOrdersTracker ; index as j">
+            <ng-template carouselSlide [width]="300">
+              <div class="anuncios-carousel-slide" (click)="openDetailTracker(orderTracker)" style="cursor: pointer;">
+                <div class="yanbal track invoiced anuncio-wrap" [ngClass]="{'personal': isOrderPersonal(orderTracker.orderType), 'yanbal': !isOrderPersonal(orderTracker.orderType) }">
+                  <div class="wrap">
+                    <div class="head">
+                      <div class="text-head">
+                        <div class="order-title bold">{{isOrderPersonal(orderTracker.orderType) ? ('home.orderTracker.typePersonal' | translate) : ('home.orderTracker.typeDelivery' | translate) }}</div>
+                      </div>
+                      <div class="s-16">
+                        #{{orderTracker.orderCode}}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="steps mb-12">
+                        <div class="step" [ngClass]="{'active': pasoTracker(1, orderTracker.orderStatus) }"></div>
+                        <div class="line "></div>
+                        <div class="step" [ngClass]="{'active': pasoTracker(2, orderTracker.orderStatus) }"></div>
+                        <div class="line"></div>
+                        <div class="step" [ngClass]="{'active': pasoTracker(3, orderTracker.orderStatus) }"></div>
+                        <div class="line"></div>
+                        <div class="step" [ngClass]="{'active': pasoTracker(4, orderTracker.orderStatus) }"></div>
+                        <div *ngIf="!authService.isAndinoCountry()" class="line"></div>
+                        <div *ngIf="!authService.isAndinoCountry()" class="step" [ngClass]="{'active': pasoTracker(5, orderTracker.orderStatus) }"></div>
+                      </div>
+                      <div class="track-info flex-sw" [ngClass]="{'order-alert': orderTracker.orderStatus == 'Revisar estado de pedido' || orderTracker.orderStatus == 'Pedido devuelto'}">
+                        <div class="state-date">
+                          <div class="state-title">
+                            <div class="icon" [ngSwitch]="orderTracker.orderStatus">
+                              <svg *ngSwitchCase="'Pedido facturado'" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12.54 2.33301C12.6683 2.33302 12.7838 2.38739 12.8672 2.47168L12.8701 2.47363L17.2812 7.05078L17.2842 7.05273L17.2881 7.05664C17.3046 7.07497 17.3144 7.098 17.3281 7.11816C17.3474 7.14472 17.369 7.17003 17.3809 7.20117C17.4037 7.25518 17.417 7.3146 17.417 7.375V10.583H18.792C19.0448 10.5832 19.25 10.7891 19.25 11.042V20.208C19.25 20.4609 19.0448 20.6668 18.792 20.667H3.20801C2.95516 20.6668 2.75 20.4609 2.75 20.208V11.042C2.75 10.7891 2.95516 10.5832 3.20801 10.583H4.58301V2.79199C4.58301 2.53899 4.78899 2.33301 5.04199 2.33301H12.54ZM7.79199 14.25C7.53897 14.25 7.33318 14.455 7.33301 14.708C7.33301 14.9611 7.53886 15.167 7.79199 15.167H14.208C14.4611 15.167 14.667 14.9611 14.667 14.708C14.6668 14.455 14.461 14.25 14.208 14.25H7.79199ZM5.5 10.583H16.5V7.83301H12.54C12.287 7.83301 12.082 7.628 12.082 7.375V3.25H5.5V10.583ZM12.998 6.91699H15.8799L12.998 3.92773V6.91699Z" fill="#DC582A"/>
+                              </svg>
+                              <svg *ngSwitchCase="'En Preparación'" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M11.0464 9.06836L10.9677 9.09553L9.1134 12.3747L9.01719 12.4381L2.31718 12.4562C2.09851 12.4562 1.95856 12.275 2.01104 12.0576L4.19773 8.18064L4.32018 8.10817H17.589C17.7464 8.09006 17.8427 8.18064 17.9039 8.31651C18.4812 9.51221 19.3646 10.6807 19.9069 11.8674C20.0119 12.1029 20.0818 12.2841 19.8107 12.429H12.9795C12.8483 12.3837 12.7258 12.121 12.6471 11.9942C12.0698 11.0431 11.5712 10.0376 11.0289 9.06836H11.0464Z" fill="#DC582A"/>
+                              <path d="M17.9115 13.0722V19.3858C17.9115 19.3858 17.8152 19.5307 17.7803 19.5579L11.3164 20.4909V10.8166L12.3923 12.6736C12.4885 12.8276 12.8208 13.0631 12.987 13.0631H17.9202L17.9115 13.0722Z" fill="#DC582A"/>
+                              <path d="M10.7122 20.4909L4.24839 19.5579C4.24839 19.5579 4.11719 19.413 4.11719 19.3858V13.0722H9.05035C9.21654 13.0722 9.54892 12.8276 9.64513 12.6827L10.721 10.8257V20.5L10.7122 20.4909Z" fill="#DC582A"/>
+                              <path d="M6.01566 3.95042C6.12062 3.92324 6.22558 3.95042 6.3043 4.02288L8.29856 6.11536C8.39478 6.4324 8.09739 6.66792 7.82624 6.48675L5.87571 4.46674C5.72702 4.30369 5.79699 3.99571 6.01566 3.95042Z" fill="#DC582A"/>
+                              <path d="M15.839 3.95042C16.1364 3.87795 16.3288 4.18593 16.1626 4.44863L14.2121 6.46864C13.9147 6.70415 13.5561 6.37805 13.766 6.04289L15.699 4.041C15.699 4.041 15.7865 3.96853 15.839 3.95042Z" fill="#DC582A"/>
+                              <path d="M10.9233 2.51014C11.1332 2.46485 11.2819 2.57355 11.3081 2.79095C11.4043 3.67867 11.2294 4.75661 11.3081 5.66244C11.2556 6.02478 10.7308 5.9976 10.7133 5.62621C10.7921 4.72943 10.6171 3.66055 10.7133 2.79095C10.7308 2.65507 10.7921 2.53731 10.932 2.51014H10.9233Z" fill="#DC582A"/>
+                              </svg>
+                              <svg *ngSwitchCase="'Listo para despacho'" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8833 7.83333H3.11758C2.91408 7.83333 2.75 7.66925 2.75 7.46667V2.7C2.75 2.49742 2.91408 2.33333 3.11758 2.33333H18.8833C19.0868 2.33333 19.25 2.49742 19.25 2.7V7.46667C19.25 7.66925 19.0868 7.83333 18.8833 7.83333ZM14.2087 11.5H7.79203C7.53903 11.5 7.3337 11.2947 7.3337 11.0417C7.3337 10.7887 7.53903 10.5833 7.79203 10.5833H14.2087C14.4617 10.5833 14.667 10.7887 14.667 11.0417C14.667 11.2947 14.4617 11.5 14.2087 11.5ZM17.967 8.75H4.0337C3.83112 8.75 3.66703 8.91408 3.66703 9.11667V20.3C3.66703 20.5026 3.83112 20.6667 4.0337 20.6667H17.967C18.1696 20.6667 18.3337 20.5026 18.3337 20.3V9.11667C18.3337 8.91408 18.1696 8.75 17.967 8.75Z" fill="#DC582A"/>
+                              </svg>
+                              <svg *ngSwitchCase="'En camino'" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15.9326 8.97949C16.2232 8.9795 16.5095 9.00812 16.7891 9.05762C16.7907 9.05759 16.7923 9.05782 16.7939 9.05762C16.7958 9.05739 16.7998 9.05664 16.7998 9.05664C16.81 9.05773 16.8194 9.06243 16.8291 9.06641C16.8359 9.06919 16.8434 9.07136 16.8506 9.07324C17.5718 9.20802 18.243 9.49503 18.791 9.92578C19.6435 10.5977 20.1031 11.591 20.1572 12.8779C20.1746 13.2811 20.1567 13.6824 20.1338 14.0801C20.1356 14.1021 20.1346 14.1245 20.1328 14.1475C20.1007 14.6368 20.0545 15.1161 20.0068 15.5605L19.9229 16.3418C19.6525 18.8324 19.6524 18.833 19.2412 18.833H17.8047C17.593 19.8779 16.6742 20.6669 15.5762 20.667C14.478 20.667 13.5594 19.878 13.3477 18.833H9.55762C9.34678 19.878 8.42824 20.667 7.33008 20.667C6.23211 20.6668 5.31328 19.8779 5.10156 18.833H3.75684C3.6285 18.833 3.50505 18.7789 3.41797 18.6836C3.33202 18.5892 3.28887 18.4611 3.2998 18.333L3.67676 14.25H14.207C14.444 14.25 14.6425 14.069 14.6641 13.833L14.8633 11.6396C15.1067 11.647 15.4426 11.6608 15.8613 11.6826L16.0596 11.7031L16.2471 9.9209C16.2125 9.91817 16.178 9.9138 16.1436 9.91016C16.0741 9.90281 16.0042 9.89551 15.9326 9.89551H15.0234L15.1074 8.97949H15.9326ZM7.33008 17C6.58137 17.0002 5.97168 17.6171 5.97168 18.375C5.97168 19.1329 6.58137 19.7498 7.33008 19.75C8.07808 19.75 8.6875 19.1331 8.6875 18.375C8.6875 17.6169 8.07808 17 7.33008 17ZM15.5762 17C14.8282 17 14.2188 17.6169 14.2188 18.375C14.2188 19.1331 14.8282 19.75 15.5762 19.75C16.3084 19.7499 16.9029 19.1588 16.9287 18.4229C16.9283 18.4152 16.9268 18.4075 16.9248 18.4004C16.9225 18.3923 16.9199 18.3842 16.9199 18.375C16.9199 18.3663 16.9225 18.3578 16.9248 18.3496C16.9268 18.3424 16.9283 18.3348 16.9287 18.3271C16.903 17.5921 16.3084 17.0001 15.5762 17ZM13.7891 13.333H3.76172L3.93066 11.5H2.74902C2.49522 11.5 2.29119 11.2958 2.29102 11.042C2.29102 10.789 2.49511 10.583 2.74902 10.583H6.41602C6.669 10.5828 6.87402 10.378 6.87402 10.125C6.87402 9.87198 6.669 9.66717 6.41602 9.66699H4.09961L4.125 9.39551C4.125 9.39327 4.12601 9.39042 4.12695 9.38867L4.12793 9.3877L4.27051 7.83301H2.29102C2.0371 7.83301 1.83203 7.62892 1.83203 7.375C1.83203 7.122 2.0371 6.91699 2.29102 6.91699H6.87402C7.12715 6.91699 7.33203 6.71114 7.33203 6.45801C7.33186 6.20503 7.12705 6 6.87402 6H4.44141L4.65723 3.66602C4.67928 3.42958 4.8778 3.25 5.11426 3.25H14.71L13.7891 13.333ZM16.9668 11.8496C18.0473 12.1283 18.662 12.6849 19.1377 13.1221C19.1548 13.1378 19.1714 13.1513 19.1875 13.165C19.2032 13.1785 19.2191 13.1921 19.2354 13.207C19.235 13.165 19.2364 13.123 19.2383 13.0811C19.2407 13.0261 19.2438 12.9707 19.2412 12.915C19.199 11.8941 18.866 11.1515 18.2236 10.6465C17.912 10.4008 17.5465 10.2133 17.1514 10.085L16.9668 11.8496Z" fill="#DC582A"/>
+                              </svg>
+                              <svg *ngSwitchCase="'En ruta de reparto'" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15.9326 8.97949C16.2232 8.9795 16.5095 9.00812 16.7891 9.05762C16.7907 9.05759 16.7923 9.05782 16.7939 9.05762C16.7958 9.05739 16.7998 9.05664 16.7998 9.05664C16.81 9.05773 16.8194 9.06243 16.8291 9.06641C16.8359 9.06919 16.8434 9.07136 16.8506 9.07324C17.5718 9.20802 18.243 9.49503 18.791 9.92578C19.6435 10.5977 20.1031 11.591 20.1572 12.8779C20.1746 13.2811 20.1567 13.6824 20.1338 14.0801C20.1356 14.1021 20.1346 14.1245 20.1328 14.1475C20.1007 14.6368 20.0545 15.1161 20.0068 15.5605L19.9229 16.3418C19.6525 18.8324 19.6524 18.833 19.2412 18.833H17.8047C17.593 19.8779 16.6742 20.6669 15.5762 20.667C14.478 20.667 13.5594 19.878 13.3477 18.833H9.55762C9.34678 19.878 8.42824 20.667 7.33008 20.667C6.23211 20.6668 5.31328 19.8779 5.10156 18.833H3.75684C3.6285 18.833 3.50505 18.7789 3.41797 18.6836C3.33202 18.5892 3.28887 18.4611 3.2998 18.333L3.67676 14.25H14.207C14.444 14.25 14.6425 14.069 14.6641 13.833L14.8633 11.6396C15.1067 11.647 15.4426 11.6608 15.8613 11.6826L16.0596 11.7031L16.2471 9.9209C16.2125 9.91817 16.178 9.9138 16.1436 9.91016C16.0741 9.90281 16.0042 9.89551 15.9326 9.89551H15.0234L15.1074 8.97949H15.9326ZM7.33008 17C6.58137 17.0002 5.97168 17.6171 5.97168 18.375C5.97168 19.1329 6.58137 19.7498 7.33008 19.75C8.07808 19.75 8.6875 19.1331 8.6875 18.375C8.6875 17.6169 8.07808 17 7.33008 17ZM15.5762 17C14.8282 17 14.2188 17.6169 14.2188 18.375C14.2188 19.1331 14.8282 19.75 15.5762 19.75C16.3084 19.7499 16.9029 19.1588 16.9287 18.4229C16.9283 18.4152 16.9268 18.4075 16.9248 18.4004C16.9225 18.3923 16.9199 18.3842 16.9199 18.375C16.9199 18.3663 16.9225 18.3578 16.9248 18.3496C16.9268 18.3424 16.9283 18.3348 16.9287 18.3271C16.903 17.5921 16.3084 17.0001 15.5762 17ZM13.7891 13.333H3.76172L3.93066 11.5H2.74902C2.49522 11.5 2.29119 11.2958 2.29102 11.042C2.29102 10.789 2.49511 10.583 2.74902 10.583H6.41602C6.669 10.5828 6.87402 10.378 6.87402 10.125C6.87402 9.87198 6.669 9.66717 6.41602 9.66699H4.09961L4.125 9.39551C4.125 9.39327 4.12601 9.39042 4.12695 9.38867L4.12793 9.3877L4.27051 7.83301H2.29102C2.0371 7.83301 1.83203 7.62892 1.83203 7.375C1.83203 7.122 2.0371 6.91699 2.29102 6.91699H6.87402C7.12715 6.91699 7.33203 6.71114 7.33203 6.45801C7.33186 6.20503 7.12705 6 6.87402 6H4.44141L4.65723 3.66602C4.67928 3.42958 4.8778 3.25 5.11426 3.25H14.71L13.7891 13.333ZM16.9668 11.8496C18.0473 12.1283 18.662 12.6849 19.1377 13.1221C19.1548 13.1378 19.1714 13.1513 19.1875 13.165C19.2032 13.1785 19.2191 13.1921 19.2354 13.207C19.235 13.165 19.2364 13.123 19.2383 13.0811C19.2407 13.0261 19.2438 12.9707 19.2412 12.915C19.199 11.8941 18.866 11.1515 18.2236 10.6465C17.912 10.4008 17.5465 10.2133 17.1514 10.085L16.9668 11.8496Z" fill="#DC582A"/>
+                              </svg>
+                              <svg *ngSwitchCase="'En proceso de despacho'" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8833 7.83333H3.11758C2.91408 7.83333 2.75 7.66925 2.75 7.46667V2.7C2.75 2.49742 2.91408 2.33333 3.11758 2.33333H18.8833C19.0868 2.33333 19.25 2.49742 19.25 2.7V7.46667C19.25 7.66925 19.0868 7.83333 18.8833 7.83333ZM14.2087 11.5H7.79203C7.53903 11.5 7.3337 11.2947 7.3337 11.0417C7.3337 10.7887 7.53903 10.5833 7.79203 10.5833H14.2087C14.4617 10.5833 14.667 10.7887 14.667 11.0417C14.667 11.2947 14.4617 11.5 14.2087 11.5ZM17.967 8.75H4.0337C3.83112 8.75 3.66703 8.91408 3.66703 9.11667V20.3C3.66703 20.5026 3.83112 20.6667 4.0337 20.6667H17.967C18.1696 20.6667 18.3337 20.5026 18.3337 20.3V9.11667C18.3337 8.91408 18.1696 8.75 17.967 8.75Z" fill="#DC582A"/>
+                              </svg>
+                              <svg *ngSwitchCase="'Revisar estado de pedido'" width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M18.6203 16.7093L10.9544 3.42693C10.6129 2.85769 9.79698 2.85769 9.45543 3.42693L1.78959 16.7093C1.44804 17.2786 1.86549 17.9996 2.54858 17.9996H17.8993C18.5254 18.0186 18.9429 17.2976 18.6203 16.7093ZM10.1955 15.6278C9.72108 15.6278 9.36056 15.2483 9.36056 14.7929C9.36056 14.3185 9.74006 13.958 10.1955 13.958C10.6698 13.958 11.0303 14.3375 11.0303 14.7929C11.0303 15.2483 10.6698 15.6278 10.1955 15.6278ZM10.9816 8.53117L10.8975 12.3451C10.8975 12.7246 10.575 13.0472 10.1955 13.0472C9.81596 13.0472 9.49338 12.7246 9.49338 12.3451V8.53117V8.33333C9.49338 7.85896 9.79048 7.52551 10.193 7.52551C10.5738 7.52551 10.9816 7.85896 10.9816 8.33333V8.53117Z" fill="#B02B25"/>
+                              </svg>
+                              <svg *ngSwitchCase="'Entregado'" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12.1534 2.29119C11.8366 1.99671 11.4264 1.83383 11.0013 1.83337C10.5762 1.83308 10.1659 1.99539 9.84848 2.28927L2.42613 9.09256C2.06898 9.41821 1.85545 9.88147 1.83495 10.3749C1.81457 10.8682 1.9889 11.3489 2.31789 11.7053C2.64674 12.0618 3.10138 12.2632 3.57668 12.2629H3.70984C3.797 12.2639 3.86733 12.337 3.86832 12.4276V19.014C3.86874 19.3197 3.98562 19.6126 4.19363 19.8287C4.40164 20.0448 4.68349 20.1663 4.9777 20.1667H7.83036C8.12454 20.1663 8.4064 20.0448 8.61444 19.8287C8.82244 19.6126 8.93932 19.3197 8.93975 19.014V15.7208C8.93975 14.956 9.33242 14.2494 9.96989 13.867C10.6074 13.4846 11.3927 13.4846 12.0301 13.867C12.6676 14.2494 13.0603 14.956 13.0603 15.7208V19.014C13.0607 19.3197 13.1776 19.6126 13.3856 19.8287C13.5936 20.0448 13.8755 20.1663 14.1697 20.1667H17.0223C17.3165 20.1663 17.5984 20.0448 17.8064 19.8287C18.0144 19.6126 18.1313 19.3197 18.1317 19.014V12.4276C18.1327 12.337 18.203 12.2639 18.2902 12.2629H18.4234C18.8985 12.2632 19.3532 12.0619 19.682 11.7055C20.0108 11.3491 20.1853 10.8687 20.1651 10.3754C20.1447 9.88219 19.9315 9.41906 19.5745 9.09313L12.1534 2.29119Z" fill="#DC582A" stroke="#DC582A" stroke-width="0.5"/>
+                              </svg>
+                              <svg *ngSwitchCase="'Pedido devuelto'" width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M10.0013 2.16667C5.40964 2.16667 1.66797 5.90833 1.66797 10.5C1.66797 15.0917 5.40964 18.8333 10.0013 18.8333C14.593 18.8333 18.3346 15.0917 18.3346 10.5C18.3346 5.90833 14.593 2.16667 10.0013 2.16667ZM12.793 12.7083C12.9596 12.875 12.9596 13.1333 12.793 13.3C12.7096 13.3833 12.6013 13.425 12.5013 13.425C12.4013 13.425 12.2846 13.3833 12.2096 13.3L10.0013 11.0917L7.79297 13.3C7.70964 13.3833 7.6013 13.425 7.5013 13.425C7.4013 13.425 7.28464 13.3833 7.20964 13.3C7.04297 13.1333 7.04297 12.875 7.20964 12.7083L9.41797 10.5L7.20964 8.29167C7.04297 8.125 7.04297 7.86667 7.20964 7.7C7.3763 7.53333 7.63464 7.53333 7.8013 7.7L10.0096 9.90833L12.218 7.7C12.3846 7.53333 12.643 7.53333 12.8096 7.7C12.9763 7.86667 12.9763 8.125 12.8096 8.29167L10.6013 10.5L12.8096 12.7083H12.793Z" fill="#B02B25"/>
+                              </svg>
+                              <div *ngSwitchDefault></div>
+                            </div>
+                            <div class="order-status bold">{{orderTracker.orderStatus}}</div>
+                          </div>
+                          <div class="date">
+                            <div class="ddmmaaaa">{{orderTracker.orderStatusDate}}</div>
+                            <div class="divider"></div>
+                            <div class="hhmmam">{{orderTracker.orderStatusHour}}</div>
+                          </div>
+                        </div>
+                        <div class="icons-chevron">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                              d="M8.5 4C8.59166 4 8.64582 4.01501 8.68457 4.03223C8.72371 4.04966 8.77114 4.08114 8.83691 4.14551L15.835 11.6416L15.8467 11.6533C15.917 11.7237 15.9496 11.7746 15.9678 11.8154C15.985 11.8542 16 11.9083 16 12C16 12.0917 15.985 12.1458 15.9678 12.1846C15.9496 12.2254 15.917 12.2763 15.8467 12.3467L15.835 12.3584L8.83691 19.8535C8.77089 19.9182 8.72381 19.9503 8.68457 19.9678C8.64583 19.985 8.59166 20 8.5 20C8.40834 20 8.35417 19.985 8.31543 19.9678C8.27455 19.9496 8.22367 19.917 8.15332 19.8467C7.94858 19.6419 7.94858 19.3581 8.15332 19.1533L8.15918 19.1484L8.16406 19.1426L14.5645 12.3428L14.8867 12L14.5645 11.6572L8.16406 4.85742L8.15918 4.85156L8.15332 4.84668L8.08594 4.7666C7.95157 4.57239 7.97417 4.33247 8.15332 4.15332C8.22367 4.08297 8.27455 4.05043 8.31543 4.03223C8.35418 4.01501 8.40834 4 8.5 4Z"
+                              fill="#DC582A" stroke="#DC582A" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-template> 
+          </ng-container>
+        </ng-container>
+        <ng-template #resumen>
+        <ng-template carouselSlide [width]="300">
+          <div class="anuncios-carousel-slide" (click)="openResume()">
+            <div class="varios track invoiced anuncio-wrap">
+              <div class="wrap">
+                <div class="head">
+                  <div class="text-head">
+                    <div class="order-title" [innerHtml]="'home.orderTracker.resumenOrderTitle' | translate:{numeroPedidos:this.homeService.carouselOrdersTracker.length}"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="steps mb-12">
+                    <div class="step active"></div>
+                    <div class="line "></div>
+                    <div class="step "></div>
+                    <div class="line"></div>
+                    <div class="step "></div>
+                    <div class="line"></div>
+                    <div class="step "></div>
+                    <div class="line"></div>
+                    <div class="step"></div>
+                  </div>
+                  <div class="track-info  flex-sw">
+                    <div class="state-date">
+                      <div class="state-title">
+                          <div class="bold resumen">{{'home.orderTracker.resumenOrderMessage' | translate}}</div>
+                        </div>
+                    </div>
+                    <div class="icons-chevron">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M8.5 4C8.59166 4 8.64582 4.01501 8.68457 4.03223C8.72371 4.04966 8.77114 4.08114 8.83691 4.14551L15.835 11.6416L15.8467 11.6533C15.917 11.7237 15.9496 11.7746 15.9678 11.8154C15.985 11.8542 16 11.9083 16 12C16 12.0917 15.985 12.1458 15.9678 12.1846C15.9496 12.2254 15.917 12.2763 15.8467 12.3467L15.835 12.3584L8.83691 19.8535C8.77089 19.9182 8.72381 19.9503 8.68457 19.9678C8.64583 19.985 8.59166 20 8.5 20C8.40834 20 8.35417 19.985 8.31543 19.9678C8.27455 19.9496 8.22367 19.917 8.15332 19.8467C7.94858 19.6419 7.94858 19.3581 8.15332 19.1533L8.15918 19.1484L8.16406 19.1426L14.5645 12.3428L14.8867 12L14.5645 11.6572L8.16406 4.85742L8.15918 4.85156L8.15332 4.84668L8.08594 4.7666C7.95157 4.57239 7.97417 4.33247 8.15332 4.15332C8.22367 4.08297 8.27455 4.05043 8.31543 4.03223C8.35418 4.01501 8.40834 4 8.5 4Z"
+                          fill="#DC582A" stroke="#DC582A" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template> 
+        </ng-template>
+        <ng-container *ngIf="this.homeService.carouselWinningStartBanner">
+          <ng-template carouselSlide [width]="300">
+            <div class="anuncios-carousel-slide" (click)="getPathWinningStart" style="cursor: pointer;">
+              <div class="yanbal winning-start anuncio-wrap" >
+                <div class="wrap">
+                  <div class="head">
+                    <div class="text-head">
+                      <div class="bold">{{'home.inicioGanador.title' | translate}}</div>
+                    </div>
+                    <div class="s-12">
+                      <div class="d-flex align-items-center gap-1">
+                      <span class="tag black s-12">{{'home.inicioGanador.linkmessage' | translate}}</span>
+                      <svg width="6px" height="12px" viewBox="0 0 8 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <title>797BA999-42BF-4D11-B056-17563526C4D6</title>
+                        <g id="Components" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <g id="Page-5" transform="translate(-200.000000, -442.000000)" fill="#1C1F28">
+                                <g id="Outline" transform="translate(96.000000, 315.000000)">
+                                    <g id="3.-icons/outline/icon-play" transform="translate(103.999881, 126.999939)">
+                                        <path d="M0.499918617,15.9995614 C0.377918617,15.9995614 0.254918617,15.9545614 0.158918617,15.8645614 C-0.0430813828,15.6765614 -0.0540813828,15.3595614 0.134918617,15.1585614 L6.81591862,7.99956139 L0.134918617,0.840561391 C-0.0540813828,0.639561391 -0.0430813828,0.322561391 0.158918617,0.134561391 C0.359918617,-0.0544386089 0.676918617,-0.0424386089 0.864918617,0.158561391 L7.86491862,7.65856139 C8.04491862,7.85056139 8.04491862,8.14856139 7.86491862,8.34056139 L0.864918617,15.8405614 C0.766918617,15.9455614 0.633918617,15.9995614 0.499918617,15.9995614" id="Fill-1"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg>
+                    </div>
+                    </div>
+                  </div>
+                  <div>
+
+                    <div class="products-wrap">
+                      <div class="product-item">
+                        <div class="product-image">
+                          <img loading="lazy" [src]="this.productURL(this.homeService.carouselWinningStartBanner?.awardFirstCampaign)"
+                               (error)="reemplazarImagen($event)" alt="Product Image">
+                        </div>
+                        <div class="product-message" [ngClass]="{'win': this.homeService.carouselWinningStartBanner?.checkAwardFirstCampaign}">
+                          <span class="bold">{{this.productMessage(this.homeService.carouselWinningStartBanner?.checkAwardFirstCampaign, this.homeService.carouselWinningStartBanner?.campaignFirstCampaign)}}</span>
+                        </div>
+                        <div class="status">
+                          <img alt="Status" [src]="this.homeService.carouselWinningStartBanner?.checkAwardFirstCampaign ?
+                                                   '../../../../../assets/v3/icons/icon-check-success.svg' :
+                                                   '../../../../../assets/v3/icons/icon-lock-circle.svg'">
+                        </div>
+                      </div>
+                      <div class="product-item">
+                        <div class="product-image">
+                          <img loading="lazy" [src]="this.productURL(this.homeService.carouselWinningStartBanner?.awardSecondCampaign)"
+                               (error)="reemplazarImagen($event)" alt="Product Image">
+                        </div>
+                        <div class="product-message" [ngClass]="{'win': this.homeService.carouselWinningStartBanner?.checkAwardSecondCampaign}">
+                          <span class="bold">{{this.productMessage(this.homeService.carouselWinningStartBanner?.checkAwardSecondCampaign, this.homeService.carouselWinningStartBanner?.campaignSecondCampaign)}}</span>
+                        </div>
+                        <div class="status">
+                          <img alt="Status" [src]="this.homeService.carouselWinningStartBanner?.checkAwardSecondCampaign ?
+                                                   '../../../../../assets/v3/icons/icon-check-success.svg' :
+                                                   '../../../../../assets/v3/icons/icon-lock-circle.svg'">
+                        </div>
+                      </div>
+                      <div class="product-item">
+                        <div class="product-image">
+                          <img loading="lazy" [src]="this.productURL(this.homeService.carouselWinningStartBanner?.awardThirdCampaign)"
+                               (error)="reemplazarImagen($event)" alt="Product Image">
+                        </div>
+                        <div class="product-message" [ngClass]="{'win': this.homeService.carouselWinningStartBanner?.checkAwardThirdCampaign}">
+                          <span class="bold">{{this.productMessage(this.homeService.carouselWinningStartBanner?.checkAwardThirdCampaign, this.homeService.carouselWinningStartBanner?.campaignThirdCampaign)}}</span>
+                        </div>
+                        <div class="status">
+                          <img alt="Status" [src]="this.homeService.carouselWinningStartBanner?.checkAwardThirdCampaign ?
+                                                   '../../../../../assets/v3/icons/icon-check-success.svg' :
+                                                   '../../../../../assets/v3/icons/icon-lock-circle.svg'">
+                        </div>
+                      </div>
+                    </div>
+                 
+                  </div>
+                </div>
+              </div>
+            </div>
+           </ng-template>
+        </ng-container>
+        <ng-container *ngFor="let slide of this.homeService.carouselBanner ; index as i">
+          <ng-template carouselSlide [width]="300" [id]="(i+this.homeService.carouselBanner.length).toString()"   >
+            <div class="anuncios-carousel-slide">
+              <div class="anuncio-wrap">
+                <a class="anuncios-carousel-link" *ngIf="slide.urlAccionable && !authService.isStaff()"
+                  [href]="slide.urlAccionable" [target]="slide.target"  (click)="openDetail(slide)">
+                  <img class="anuncios-background" loading="lazy" [src]="getUrlImagen(slide)">
+                </a>
+                <a class="anuncios-carousel-link" *ngIf="!slide.urlAccionable || authService.isStaff()" (click)="openDetail(slide)"
+                  href="javascript:void(0);">
+                  <img class="anuncios-background" loading="lazy" [src]="getUrlImagen(slide)">
+                </a>
+              </div>
+            </div>
+
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </div>
+  </div>
+
+</div>
+</div>

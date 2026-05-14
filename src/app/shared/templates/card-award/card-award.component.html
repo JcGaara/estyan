@@ -1,0 +1,64 @@
+<div class="card mb-8 award-item">
+  <div class="flex g-16">
+    <div class="award-image">
+      <img loading="lazy" [src]="productURL" alt="" />
+    </div>
+    <div class="award-data">
+      <div *ngIf="this.data.notAccumulative" class="s-12 gray mb-c4">
+        {{ "home.bubbles.ganamas.awardNoCumulative" | translate }}
+      </div>
+      <div *ngIf="!this.data.notAccumulative" class="s-12 gray mb-c4">
+        {{ "home.bubbles.ganamas.awardcumulative" | translate }}
+      </div>
+      <!-- <div *ngIf="this.data.levelAwardProduct && this.data.levelAwardProduct.startsWith('0')  && this.data.awardType=='campaign'" class="s-12 gray mb-c4">{{'home.bubbles.ganamas.awardNoCumulative'|translate}}</div>
+            <div *ngIf="this.data.levelAwardProduct && !this.data.levelAwardProduct.startsWith('0')  && this.data.awardType=='campaign'" class="s-12 gray mb-c4">{{'home.bubbles.ganamas.awardcumulative'|translate}}</div> -->
+      <div
+        *ngIf="
+          this.data.status == 'qualified' &&
+          this.data.awardType == 'bi-campaign' &&
+          this.data.flagCampaign == 'current'
+        "
+        class="award-status dark mb-c4"
+      >
+        {{ "home.bubbles.ganamas.awardStatus.qualified" | translate }}
+      </div>
+      <div
+        *ngIf="
+          this.data.status == 'not-qualified' &&
+          this.data.awardType == 'bi-campaign' &&
+          this.data.flagCampaign == 'current'
+        "
+        class="award-status red mb-c4"
+      >
+        {{ "home.bubbles.ganamas.awardStatus.notQualified" | translate }}
+      </div>
+      <div
+        *ngIf="
+          this.data.levelAwardProduct &&
+          this.data.levelAwardProduct.startsWith('0')
+        "
+        class="s-16 bold mb-c4"
+      >
+        {{ "home.bubbles.ganamas.awardSpecialLevel" | translate }}
+      </div>
+      <div
+        *ngIf="
+          this.data.levelAwardProduct &&
+          !this.data.levelAwardProduct.startsWith('0')
+        "
+        class="s-16 bold mb-c4"
+      >
+        {{
+          "home.bubbles.ganamas.awardLevel"
+            | translate
+              : {
+                  nivel: this.data.levelAwardProduct
+                    ? this.data.levelAwardProduct
+                    : ""
+                }
+        }}
+      </div>
+      <div class="s-12">{{ this.data.productDescription }}</div>
+    </div>
+  </div>
+</div>

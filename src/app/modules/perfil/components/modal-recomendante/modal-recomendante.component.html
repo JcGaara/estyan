@@ -1,0 +1,24 @@
+<div class="modal-header  ggp-v2">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+  </div>
+<div class="modal-body ggp-v2">
+    <ng-container>
+    <h1 class="modal-title text-center" [innerHTML]="titulo"></h1>
+    
+    <div class="modal-description text-left" >
+        <div class="s-16" [innerHTML]="descripcion"  ></div>
+        <div *ngIf="detalle != ''" class="s-16 text-left" [innerHTML]="detalle">
+        </div>
+
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <button  class="btn-v2 primary medium m-b4 modal-button" (click)="acceptModal($event)">
+                {{'profile.sponsor.validate.textButton' | translate }}
+            </button>
+        </div>
+    </div> 
+    </ng-container>
+</div>
+

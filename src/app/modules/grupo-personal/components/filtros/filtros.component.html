@@ -1,0 +1,81 @@
+<div class="ggp-v2 app-filter-container">
+<div class="pg-new-filters">
+
+    <div class="modal-content">
+    <div class="flex-sw">
+        <h6 class="s-16 mb-8 bold">{{ 'grupoPersonal.filters.title' | translate }}</h6>
+        <button class="close" (click)="closeFilter()" >
+           <i class="icon-close"></i> 
+        </button>
+    </div> 
+
+    <div class="filters-list">
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.byTitle' | translate }}</p>
+
+        
+        <div #status class="filter-tags mb-8">
+                <a href="" *ngFor="let status of personalGroupService.filtersAux.status; let index = index"  [class.active]="status.selected"  class="filter-tag" (click)="selectStatus(index, $event)"  > {{  status.text}}</a>
+            
+        </div>
+     </div>
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.byActivity' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let activity of personalGroupService.filtersAux.activity; let index = index"  [class.active]="activity.selected"  class="filter-tag" (click)="selectactivity(index, $event)"  > {{  activity.text}}</a>
+        </div>
+     </div>    
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.byDebts' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let debts of personalGroupService.filtersAux.debts; let index = index"  [class.active]="debts.selected"  class="filter-tag" (click)="selectdebts(index, $event)"  > {{  debts.text}}</a>
+        </div>
+     </div> 
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.bySale' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let sales of personalGroupService.filtersAux.sales; let index = index"  [class.active]="sales.selected"  class="filter-tag" (click)="selectsales(index, $event)"  > {{  sales.text}}</a>
+        </div>
+     </div>
+
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.ganaMas' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let ganaMas of personalGroupService.filtersAux.ganaMas; let index = index"  [class.active]="ganaMas.selected"  class="filter-tag" (click)="selectGanaMas(index, $event)"  > {{  ganaMas.text}}</a>
+        </div>
+     </div>
+
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.winningStart' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let campaign of personalGroupService.filtersAux.campaign; let index = index"  [class.active]="campaign.selected"  class="filter-tag" (click)="selectcampaign(index, $event)"  > {{  campaign.text}}</a>
+        </div>
+     </div>
+ 
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.byScaleDiscount' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let discountscale of personalGroupService.filtersAux.discountscale; let index = index"  [class.active]="discountscale.selected"  class="filter-tag" (click)="selectdiscountscale(index, $event)" >{{discountscale.text }}</a>
+        </div>
+     </div>
+     
+     <div class="filter-group">
+        <p class="s-14">{{ 'grupoPersonal.filters.byInactiveCampaigns' | translate }}</p>
+        <div class="filter-tags mb-8">
+            <a href="" *ngFor="let inactivecampaigns of personalGroupService.filtersAux.inactivecampaigns; let index = index"  [class.active]="inactivecampaigns.selected"  class="filter-tag" (click)="selectinactivecampaigns(index, $event)"  > {{  inactivecampaigns.text}}</a>
+
+        </div>
+     </div>
+    
+    </div>
+    </div>
+
+    <div class="modal-footer">
+        <div class="new-filter-actions flex-sw">
+            <a href="#" class="btn secondary medium" (click)="clearFilters($event)">{{ 'grupoPersonal.filters.clearFilters' | translate }}</a>
+            <a href="" class="btn primary medium" (click)="applyFilters($event)"  [class.disabled]="!this.personalGroupService.hasSelectedFiltersAux()">{{ 'grupoPersonal.filters.applyFilters' | translate }}</a>
+        </div>
+    </div>
+
+</div>
+</div>

@@ -1,0 +1,30 @@
+<section class="layoutside">
+  @let isDetail = inLayout() === 'detail';
+  @let isCamp = inLayout() === 'camp';
+
+  <section class="layoutside-body" [style.paddingTop.px]="isDetail && !screenService.isMobile() ? 24 : 0">
+    @if(showAside()) {
+      <aside class="layoutside-body-aside" [class.detail]="isDetail" [class.asidesticky]="setPaddingDetailAside()">
+        <section class="layoutside-body-aside-fixed scroll" [class.detail]="isDetail">
+          @if (inBread().length) {
+          <section class="layoutside-body-aside-bread" [style.marginBottom.px]="isDetail ? 20 : 32">
+            <app-breadcrumb [inBread]="inBread()" (onUrl)="redirectTo($event)" />
+          </section>
+          }
+          <ng-content select="[aside]"></ng-content>
+        </section>
+      </aside>
+    }
+
+    <section class="layoutside-body-main">
+      <section class="layoutside-body-main-content" [class.detail]="isDetail">
+        <section class="layoutside-body-main-content-wrapper">
+          <ng-content select="[main]"></ng-content>
+        </section>
+      </section>
+      @if(isCamp) {
+      <app-home-footer></app-home-footer>
+      }
+    </section>
+  </section>
+</section>

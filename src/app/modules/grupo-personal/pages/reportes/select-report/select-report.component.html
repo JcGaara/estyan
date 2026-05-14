@@ -1,0 +1,24 @@
+<div class="contenedor-comp" #myElement >
+    <a *ngIf="!this.isStaff" href="{{urlRedirect}}">
+        <div class="report-item">
+            <div class="icon">
+                <img src="{{urlImagen}}"/>
+            </div>
+            <div class="message">{{labelTitulo}}</div>
+            <div class="icon-chevron">
+            <img src="../../../../../assets/v2/icons/chevron-right.svg"/>
+            </div>
+        </div>
+    </a>
+    <a *ngIf="this.isStaff">
+        <div class="report-item">
+            <div class="icon">
+                <img src="{{urlImagen}}"/>
+            </div>
+            <div class="message">{{labelTitulo}}</div>
+            <div class="icon-chevron">
+            <img src="../../../../../assets/v2/icons/chevron-right.svg"/>
+            </div>
+        </div>
+    </a>
+</div>

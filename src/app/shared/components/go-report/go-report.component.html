@@ -1,0 +1,12 @@
+@if(showOption()) {
+<section class="go_report">
+  <a class="go_report-link" target="_self" rel="noreferrer noopener" (click)="goReport()">
+    <span class="go_report-link-label">{{labelHTML()}}</span>
+    @if(isIconChevron()) {
+      <app-icon name="chevron" color="#C94E22" [size]="20"/>
+    }@else {
+      <app-icon name="arrow-up-right" color="#C94E22" [size]="20"/>
+    }
+  </a>
+</section>
+}

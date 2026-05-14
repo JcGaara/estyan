@@ -1,0 +1,46 @@
+<div class="public-sale-bar">
+    <div style="position: relative; width: 100%; height: 100%;">
+        <div  *ngIf="isMobile" class="bar red" (click)="openToolTip1($event)"  >
+        </div>
+        <div *ngIf="!isMobile" class="bar red"  (mouseover)="openToolTip1($event)" (mouseleave)="openToolTip1Close($event)" >
+        </div>
+        <div   *ngIf="isMobile" class="bar2 soft-red"  (click)="openToolTip2($event)" >
+        </div>
+        <div   *ngIf="!isMobile" class="bar2 soft-red"   (mouseover)="openToolTip2($event)" (mouseleave)="openToolTip2Close($event)">
+        </div>
+
+        <div *ngIf="isMobile"  class="bar3 primary-50"  (click)="openToolTip3($event)"  > 
+        </div>
+
+        <div  *ngIf="!isMobile"  class="bar3 primary-50"    (mouseover)="openToolTip3($event)" (mouseleave)="openToolTip3Close($event)"> 
+        </div>
+    </div>
+</div>
+
+
+
+<div class="bar-tooltip1" ngbTooltip="Venta Personal"
+    [autoClose]="true"
+    placement="bottom"
+    triggers="manual"
+    #t1="ngbTooltip"
+    (hidden)="onTooltipHidden1()"
+    >
+</div>
+<div class="bar-tooltip2" ngbTooltip="Venta Grupo Personal"
+    [autoClose]="true"
+    placement="bottom"
+    triggers="manual"
+    #t2="ngbTooltip"
+    (hidden)="onTooltipHidden2()"
+    >
+</div>
+<div class="bar-tooltip3" ngbTooltip="Venta Familiar"
+    [autoClose]="true"
+    placement="bottom"
+    triggers="manual"
+    #t3="ngbTooltip"
+    (hidden)="onTooltipHidden3()"
+    >
+</div>
+

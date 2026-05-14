@@ -1,0 +1,153 @@
+@defer (on viewport) {
+@if(loadingAll()) {
+<ynb-skeleton-campaing [type]="'ganamas'" [viewCamp]="inIsViewCamp()"/>
+} @else {
+<div class="mb-24">
+  <app-bubble-group-template [Titulo]="'home.bubbles.ganamas.title' | translate" (onOpen)="open()"
+    (onToggle)="toggle($event)" [TagComponent]="this.tagComponent" [showHeaderOld]="false"
+    [title]="'home.bubbles.ganamas.title' | translate" [titleIcon]="'award'"
+    [titleValue]="showTitleValue() ? (dataAwardCarousel().length + ' ' + ('home.bubbles.ganamas.label' | translate)) + (dataAwardCarousel().length > 1 ? 's' : '') + ' en ' + campaingNameSelect() : ''">
+
+    <ng-container headerRigth>
+      @if (showBadge()) {
+      <ynb-badge [text]="textBadge()" theme="gray"></ynb-badge>
+      }
+    </ng-container>
+
+    <ng-container body>
+      @if(showViewAwards()) {
+        <!-- VISTA PREMIOS -->
+      <section class="ganamas_awards">
+        <section class="ganamas_awards-divider"></section>
+        @if(showTitleNumAwards()) {
+        <p class="ganamas_awards-title">Total: {{dataAwardCarousel().length + ' ' + ('home.bubbles.ganamas.label' | translate) + (dataAwardCarousel().length > 1 ? 's' : '') + ' en ' + campaingNameSelect()}}</p>
+        }
+        @defer (on viewport) {
+          @if (dataAwardCarousel().length) {
+            <app-awards-campaing [inAwardsSort]="dataAwardCarousel()" [isViewCard]="true" [maxCardTb]="2" [isCurrentCampViewCard]="isCurrentCamp()"/>
+          } @else {
+            @if (isCurrentCamp()) {
+              <section>
+                @if(showAlertCurrent()) {
+                <section class="ganamas-my-alert">
+                  <ynb-notification theme="warning" icon="triangle" [font]="'14px'" [pady]="'12px'" [text]="showAlertCurrent()" />
+                </section>
+                }
+              </section>
+            }@else {
+              <ynb-notification theme="warning" icon="triangle" [font]="'14px'" [pady]="'12px'" [text]="'home.bubbles.ganamas.noDataCamp' | translate" />
+            }
+          }
+        } @placeholder {
+        <i></i>
+        }
+      </section>
+      } @else {
+      <!-- VISTA RESUMEN -->
+      <section class="ganamas">
+        <section class="ganamas-divider"></section>
+        @let bonosCalificados = 'home.bubbles.ganamas.titleRetener' | translate;
+        @let cercaBono = 'home.bubbles.ganamas.titleActivas' | translate;
+        @let misBonificaciones = 'home.bubbles.ganamas.titleMy' | translate;
+        <section class="ganamas-gp">
+          <p class="ganamas-gp-title">{{'home.bubbles.ganamas.titleGP' | translate}}:</p>
+          @if(isCurrentCamp()) {
+            <section class="ganamas-gp-awards">
+            <section class="ganamas-gp-awards-award">
+              <section class="ganamas-gp-awards-award-info">
+                <p class="ganamas-gp-awards-award-info-label">{{'home.bubbles.ganamas.titleRetener' | translate}}:</p>
+                <p class="ganamas-gp-awards-award-info-value">{{numRetener()}} CNS</p>
+              </section>
+              <app-icon class="ganamas-chevron" name="chevron-circle" [size]="28" (click)="btnGoReneter(bonosCalificados)" />
+            </section>
+            <div class="ganamas-gp-awards-divider"></div>
+            <section class="ganamas-gp-awards-award">
+              <section class="ganamas-gp-awards-award-info">
+                <p class="ganamas-gp-awards-award-info-label">{{'home.bubbles.ganamas.titleActivas' | translate}}:</p>
+                <p class="ganamas-gp-awards-award-info-value">{{numActivas()}} CNS</p>
+              </section>
+              <app-icon class="ganamas-chevron" name="chevron-circle" [size]="28" (click)="btnGoActivas(cercaBono)" />
+            </section>
+            </section>
+          } @else {
+            <section class="ganamas-gp-resumen">
+              <section class="ganamas-gp-resumen-item1">
+                @if(numRetener()) {
+                <ynb-notification theme="danger_color" [font]="'14px'" [pady]="'4px'" [radius]="'4px'" [text]="'home.bubbles.ganamas.cnsLostAlert' | translate : {numCns: numRetener()}" />
+                }@else {
+                <ynb-notification theme="success_color" [font]="'14px'" [pady]="'4px'" [radius]="'4px'" [text]="'home.bubbles.ganamas.cnsWonAlert' | translate" />
+                }
+              </section>
+              <div class="ganamas-gp-awards-divider"></div>
+              <P class="ganamas-gp-resumen-item2"><b>{{numActivas() + ' CNS'}}</b> {{'home.bubbles.ganamas.cnsQualifiedAlert' | translate }}</P>
+            </section>
+          }
+        </section>
+        <section class="ganamas-my">
+          <section class="ganamas-my-head">
+            <p class="ganamas-my-head-title">
+              {{'home.bubbles.ganamas.titleMy' | translate}} {{campaingNameSelect()}}:
+              @if(!dataAwardCarousel().length) { <span class="ganamas-my-head-titleValue">{{'home.bubbles.ganamas.noData' | translate}}</span> }
+              @if(dataAwardCarousel().length && dataAwardCarousel()[0].auxIsJ6) {
+              <section class="ganamas-my-head-title-j6">
+                <p class="ganamas-my-head-title-j6-value">{{dataAwardCarousel().length}}</p>
+                <ynb-badge [theme]="dataAwardCarousel()[0].auxBadgeTheme" [text]="dataAwardCarousel()[0].auxStatusCalendarDes + (dataAwardCarousel().length > 1 ? 's' : '')"></ynb-badge>
+              </section>
+              }
+            </p>
+            @if(dataAwardCarousel().length) {
+            <app-icon class="ganamas-chevron" name="chevron-circle" [size]="28" (click)="btnOpenModal(misBonificaciones)" />
+            }
+          </section>
+          @if(dataAwardsBurbble().length) {
+          <section class="ganamas-my-awards">
+            @for (item of dataAwardsBurbble(); track $index) {
+            <section class="ganamas-my-awards-award">
+              @if(item.title) {
+                <p class="ganamas-my-awards-award-title">{{item.title}} @if(!item.show) { <span class="ganamas-my-awards-award-titleValue">{{'home.bubbles.ganamas.noData' | translate}}</span> }</p>
+              }
+              @if(item.show) {
+              <section class="ganamas-my-awards-award-list">
+                @for (award of item.awards; track $index) {
+                @if(award.list.length) {
+                <section class="ganamas-my-awards-award-list-item">
+                  <p class="ganamas-my-awards-award-list-item-label">{{award.list.length}}</p>
+                  <ynb-badge [theme]="award.badge" [text]="award.status+award.plural"></ynb-badge>
+                </section>
+                }
+                }
+              </section>
+              }
+            </section>
+            }
+          </section>
+          }
+          <section class="ganamas-divider2"></section>
+          <section class="ganamas-my-sales">
+            <p class="ganamas-my-sales-label">{{'home.bubbles.ganamas.salesPersonal' | translate}}: <b
+                class="ganamas-my-sales-value">{{formatPv()}}</b></p>
+          </section>
+
+          @if(showAlertCurrent()) {
+          <section class="ganamas-my-alert">
+            <ynb-notification theme="warning" icon="triangle" [font]="'14px'" [pady]="'12px'" [text]="showAlertCurrent()" [align]="'flex-start'"/>
+          </section>
+          }
+        </section>
+      </section>
+      }
+
+      <!-- <div *ngIf="this.urlredirect!=''" style="padding:7px;">
+        <div class="row">
+          <a class="btn-v2 secondary medium mb-8" href="{{this.urlredirect}}">
+            Ver Reporte
+          </a>
+        </div>
+      </div> -->
+    </ng-container>
+  </app-bubble-group-template>
+</div>
+}
+}@placeholder {
+<ynb-skeleton-campaing [type]="'ganamas'" [viewCamp]="inIsViewCamp()"/>
+}

@@ -1,0 +1,29 @@
+.swiper {
+  &-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 12px 32px;
+  }
+
+  &-btns {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+
+    &.prev {
+      transform: rotate(180deg);
+      left: 8px;
+    }
+
+    &.next {
+      right: 8px;
+    }
+  }
+
+  &-container {
+    padding: 0px;
+    display: flex;
+    overflow: hidden;
+  }
+}

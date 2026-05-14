@@ -1,0 +1,104 @@
+:root {
+  /* Base */
+  --brand-yanbal: #DC582A;
+  --brand-yanbal-black: #1C1F28;
+  --yanbal-10: #FBEEE9;
+  --yanbal-20: #F8DED4;
+  --yanbal-30: #F5CDBF;
+  --yanbal-100: #863503;
+  --neutral-10: #F3F3F3;
+  --neutral-20: #E8E8E9;
+  --neutral-30: #D2D2D4;
+  --neutral-70: #606269;
+  --neutral-90: #33353D;
+  --pearl-10: #F8F7F4;
+  --pearl-20: #F5F3EF;
+  --pearl-30: #F1EFEA;
+  --pearl-50: #E3E0D5;
+  --pistachio-10: #ECF0ED;
+  --pistachio-30: #A2B2A3;
+  --aegean-40: #1A677E;
+  --red-30: #E5554F;
+  --wine-10: #F9F0F5;
+  --salt-10: #F8F1EF;
+  --mint-10: #D2F5F2;
+  --mint-20: #A5EAE7;
+  --mint-50: #2EB0B4;
+  --mint-60: #1D6368;
+  --marigold-10: #FFF7EB;
+  --marigold-20: #FFE9C6;
+  --marigold-30: #FFCF88;
+  --marigold-40: #FFB049;
+  --marigold-50: #FF9420;
+  --marigold-60: #F96F07;
+  --marigold-70: #6B4900;
+  --crimson-10: #FCE5E4;
+  --crimson-30: #F7ADAA;
+  --crimson-60: #B02B25;
+  --crimson-70: #792623;
+  --blue-10: #F0F7FF;
+  --blue-20: #E0EEFE;
+  --blue-30: #B9DDFE;
+  --blue-50: #36A5FA;
+  --blue-60: #0066BF;
+  --blue-70: #0155A3;
+  --blue-80: #0B3D6F;
+  --ui-success: #00BFA5;
+  --ui-warning: #F5A70A;
+  --mint-40: #43B8BB;
+
+  /* Semánticos Generales */
+  --color-brand-primary: var(--brand-yanbal);
+  --color-surface-strong: var(--yanbal-100);
+  --color-surface-soft: var(--yanbal-20);
+
+  --color-success-bg: var(--mint-10);
+  --color-success-text: var(--mint-60);
+  --color-error-text: var(--crimson-60);
+  --color-error-bg: var(--crimson-10);
+
+  /* Semánticos por Componente */
+
+  /* Componente: Badge */
+  --badge-neutral-bg: var(--pearl-30);
+  --badge-neutral-text: var(--brand-yanbal-black);
+
+  --badge-success-bg: var(--color-success-bg);
+  --badge-success-text: var(--color-success-text);
+  --badge-success-border: var(--mint-50);
+
+  --badge-info-bg: var(--blue-20);
+  --badge-info-text: var(--blue-80);
+  --badge-info-border: var(--blue-30);
+  --badge-info-border-strong: var(--blue-60);
+
+  --badge-warning-bg: var(--marigold-20);
+  --badge-warning-text: var(--marigold-70);
+  --badge-warning-border: var(--marigold-40);
+
+  --badge-error-bg: var(--color-error-bg);
+  --badge-error-text: var(--crimson-70);
+  --badge-error-border: var(--crimson-30);
+
+  /* Componente: Notification */
+  --notif-success-bg: var(--color-success-bg);
+  --notif-success-text: var(--color-success-text);
+  --notif-award-success-bg: var(--pistachio-10);
+  --notif-award-success-text: var(--color-success-text);
+  --notif-award-success-border: var(--pistachio-30);
+
+  --notif-info-bg: var(--blue-20);
+  --notif-info-border: var(--blue-60);
+  --notif-award-info-bg: var(--blue-10);
+  --notif-award-info-text: var(--blue-80);
+  --notif-award-info-border: var(--blue-50);
+
+  --notif-warning-bg: var(--marigold-20);
+  --notif-warning-border: var(--marigold-30);
+  --notif-award-warning-bg: var(--marigold-10);
+  --notif-award-warning-text: var(--marigold-70);
+  --notif-award-warning-border: var(--marigold-50);
+
+  --notif-error-bg: var(--color-error-bg);
+  --notif-error-text: var(--crimson-70);
+}

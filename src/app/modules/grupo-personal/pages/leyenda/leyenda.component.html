@@ -1,0 +1,126 @@
+<div class="content-area ggp-v2 view-leyenda" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header" [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw mb-16 sticky-active-hide">
+                <h1 class="s-24 mb-0">{{ "grupoPersonal.leyenda.title" | translate }} </h1>
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        {{ "grupoPersonal.leyenda.title" | translate }}
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <div class="body">
+        <div class="container">
+            <div class="card-info">
+                <p class="s-14" [innerHTML]="'grupoPersonal.leyenda.subTitle' | translate"></p>
+                 <img loading="lazy" class="card-info-picture" src="../../../../../assets/v2/images/leyenda-image.svg"/>
+            </div>
+            <div class="gp-card-list-content">
+
+                <div class="card shadows-level-1 acordion">
+                    <div class="acordion-header">
+                        <span>{{"grupoPersonal.leyenda.colores.title" | translate}}</span>
+                        <div class="acordion-header-chevron" (click)="collapse.toggle();eventClickQueSignificanLosColores()" [attr.aria-expanded]="!isCollapsedColores"
+                        aria-controls="collapseExample">
+                             <img loading="lazy" src="../../../../assets/v2/icons/chevron-down.svg" [hidden]="!isCollapsedColores">
+                             <img loading="lazy" src="../../../../assets/v2/icons/chevron-up.svg" [hidden]="isCollapsedColores">
+                        </div>
+                    </div>
+                    <div class="acordion-content mt-8" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsedColores">
+
+                        <ul class="unstyle">
+                            <li class="flex-v mb-8">
+                                <span class="badge-circle verde"></span>
+                                {{"grupoPersonal.leyenda.colores.activa" | translate}}
+                            </li>
+                            <li class="flex-v mb-8">
+                                <div class="badge-circle azul"></div>
+                                {{"grupoPersonal.leyenda.colores.nuevaConsultora" | translate}}
+                            </li>
+                            <li class="flex-v mb-8">
+                                <div class="badge-circle naranja"></div>
+                                {{"grupoPersonal.leyenda.colores.inactiva" | translate}}
+                            </li>
+                            <li class="flex-v mb-8">
+                                <div class="badge-circle rojo"></div>
+                                {{"grupoPersonal.leyenda.colores.deudora" | translate}}
+                            </li>
+                            <li class="flex-v mb-8">
+                                <div class="badge-circle white"></div>
+                                {{"grupoPersonal.leyenda.colores.sinPrimerPedido" | translate}}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card shadows-level-1 acordion">
+                    <div class="acordion-header">
+                        <span>{{"grupoPersonal.leyenda.abreviaturas.title" | translate}}</span>
+                        <div class="acordion-header-chevron" (click)="collapse_abreviaturas.toggle();eventClickQueSignificanLasAbreviaturas()" [attr.aria-expanded]="!isCollapsedAbreviaturas"
+                        aria-controls="collapseExample">
+                             <img loading="lazy" src="../../../../assets/v2/icons/chevron-down.svg" [hidden]="!isCollapsedAbreviaturas">
+                             <img loading="lazy" src="../../../../assets/v2/icons/chevron-up.svg" [hidden]="isCollapsedAbreviaturas">
+                        </div>
+                    </div>
+                    <div class="acordion-content mt-8" #collapse_abreviaturas="ngbCollapse" [(ngbCollapse)]="isCollapsedAbreviaturas">
+                        
+                        <ul class="unstyle">
+                            <li>
+                                <div class="badge white mr-8 mb-8">
+                                    <div class="role">CNS</div>
+                                </div>
+                                {{"grupoPersonal.leyenda.abreviaturas.cns" | translate}}
+                            </li>
+                            <li>
+                                <div class="badge white mr-8 mb-8">
+                                    <div class="role">CEM</div>
+                                </div>
+                                {{"grupoPersonal.leyenda.abreviaturas.cem" | translate}}
+                            </li>
+                            <li>
+                                <div class="badge white mr-8 mb-8">
+                                    <div class="role">{{authService.getCEMSLabel()}}</div>
+                                </div>
+                                {{"grupoPersonal.leyenda.abreviaturas.cems" | translate}}
+                            </li>
+                            <li>
+                                <div class="badge white mr-8">
+                                    <div class="role">ASP</div>
+                                </div>
+                                {{"grupoPersonal.leyenda.abreviaturas.asp" | translate}}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card shadows-level-1 acordion">
+                    <div class="acordion-header">
+                        <span>{{"grupoPersonal.leyenda.grupoPersonal.title" | translate}}</span>
+                        <div class="acordion-header-chevron" (click)="collapse_grupo_personal.toggle();eventClickQueSignificanQueEsGrupoPersonal()" [attr.aria-expanded]="!isCollapsedGrupoPersonal"
+                        aria-controls="collapseExample">
+                             <img loading="lazy" src="../../../../assets/v2/icons/chevron-down.svg" [hidden]="!isCollapsedGrupoPersonal">
+                             <img loading="lazy" src="../../../../assets/v2/icons/chevron-up.svg" [hidden]="isCollapsedGrupoPersonal">
+                        </div>
+                    </div>
+                    <div class="acordion-content mt-8" #collapse_grupo_personal="ngbCollapse" [(ngbCollapse)]="isCollapsedGrupoPersonal">
+                        {{"grupoPersonal.leyenda.grupoPersonal.subTitle" | translate}}
+                         <img loading="lazy" src="../../../../assets/v2/images/diagrama-estructura-image.svg" width="100%">
+                        <div class="msg msg-gray">
+                             <img loading="lazy" src="../../../../assets/v2/images/bolsa-money-image.svg"> {{"grupoPersonal.leyenda.grupoPersonal.alertTitle" | translate}}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

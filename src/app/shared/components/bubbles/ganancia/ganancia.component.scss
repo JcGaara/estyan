@@ -1,0 +1,87 @@
+@use '../../../../../styles/mixins/typography.mixins' as typo;
+
+.ganancia {
+  margin-bottom: 24px;
+
+  &-body {
+    padding: 16px 32px;
+    padding-bottom: 24px;
+
+    &-title {
+      @include typo.text(sm, demi);
+      margin-bottom: 12px;
+    }
+
+    &-data {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 8px;
+
+      &-item {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+
+        &-label {
+          @include typo.text(sm);
+        }
+
+        &-value {
+          @include typo.text(md);
+        }
+      }
+
+      &:has(> :last-child:nth-child(1)) &-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    &-alert {
+      margin-top: 16px;
+    }
+
+    &-link {
+      margin-top: 16px;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  span {
+    line-height: 32px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ganancia {
+    &-body {
+      padding: 24px;
+      padding-top: 16px;
+
+      &-data {
+        grid-template-columns: 1fr;
+
+        &-item {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+      }
+    }
+  }
+
+}

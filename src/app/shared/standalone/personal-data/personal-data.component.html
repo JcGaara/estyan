@@ -1,0 +1,72 @@
+<!-- {{detalleService.detail | json }} -->
+<div class="accordion personales" id="accordionExample">
+  <header>
+    <button
+      class="accordion-button collapsed"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#collapseOne"
+    >
+      <div class="title demi">
+        {{ "home.bubbles.datosPersonales.title" | translate }}
+      </div>
+    </button>
+  </header>
+  <!-- BODY -->
+  <div
+    id="collapseOne"
+    class="accordion-collapse collapse"
+    data-bs-parent="#accordionExample"
+  >
+    <div class="accordion-body">
+      <div>
+        <app-icon name="birthday-cake" [size]="20" />
+        <span>{{ birthday() }}</span>
+      </div>
+      <div>
+        <app-icon name="smartphone" [size]="20" />
+        <span>{{ getMobile() }}</span>
+      </div>
+      <div>
+        <app-icon name="location-pin" [size]="20" />
+        <div class="moreline">
+          <span class="dos-lineas">{{ address() }}</span>
+          <a class="demi" (click)="openGoogleMap($event)"
+            >Ir al mapa
+            <app-icon
+              color="#DC582A"
+              name="chevron-right-orange2"
+              [size]="16"
+            />
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div>
+          <app-icon name="user" [size]="20" />
+          <div class="moreline">
+              <label
+                >{{ "home.bubbles.datosPersonales.sponsor" | translate }}:</label
+              >
+              <div class="f-z16">
+                {{ sponsorName() }} |
+                {{ "home.bubbles.datosPersonales.cod" | translate }}
+                {{ sponsorCode() }}
+              </div>
+        <a class="demi" (click)="getWhatsAppMessage()"
+          >Contactarla por WhatsApp
+          <app-icon
+            color="#DC582A"
+            name="chevron-right-orange2"
+            [size]="16"
+          />
+        </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="content_button"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,360 @@
+<div class="content-area ggp-v2 contact_us">
+    <div class="header">
+        <div class="container">
+            <h1>Contáctanos</h1>
+            <div >Elige cómo comunicarte con nosotros.</div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+
+            <div *ngIf="isActiveNumberPhoneChateemosContactUsParam==true">
+                <div id="" data-location="contact_us">
+                    <div class="">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <div class="card mb-16" >
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                 <img loading="lazy" src="../../../../../../assets/v2/icons/whatsapp.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Chateemos</div>
+                                        </div>
+                                        <div class="s-18 bold mb-16">
+                                            <p class="s-16">Atendemos tus preguntas sobre pedidos, deudas y más las
+                                                24/7.</p>
+                                        </div>
+                                        <div >
+                                            <a class="btn primary m-b4" target="_blank" [href]="this.getWhatsAppLink"
+                                                rel="noreferrer noopener">Chatear ahora</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                 <img loading="lazy" src="../../../../../../assets/v2/icons/icon-mail-new.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Escríbenos</div>
+                                        </div>
+
+                                        <div>
+                                            <p class="s-16">Envíanos un correo a
+                                                <a href="mailto:{{emailContactUs}}" class="link bold s-16">
+                                                    {{emailContactUs}}
+                                                </a>
+                                                y te responderemos lo antes posible.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="card mb-16" *ngIf="countryCode=='MX'">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                 <img loading="lazy" src="../../../../../../assets/v2/icons/call.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Conversemos</div>
+                                        </div>
+                                        <div class="mb-16 s-16" > Estamos
+                                            para tí de lunes a viernes de 8:00 a.m. a 7:00 p.m.</div>
+                                       
+                                     
+                                        <a href="tel:{{numberPhoneContactUs}}"
+                                            class="link bold s-24-2">{{numberPhoneContactUs}}</a>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16" *ngIf="countryCode!='MX'">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                 <img loading="lazy" src="../../../../../../assets/v2/icons/call.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Conversemos</div>
+                                        </div>
+                                        <div class="mb-16 s-16" *ngIf="countryCode=='MX' ||  countryCode=='GT' "> Estamos
+                                            para tí de lunes a viernes de 8:00 a.m. a 7:00 p.m.</div>
+                                        <div class="mb-16 s-16" *ngIf="countryCode=='BO'"> Estamos para ti de lunes a
+                                            sábado de 8:30 a 20:30</div>
+                                        <div class="mb-16 s-16"
+                                            *ngIf="countryCode!='BO' && countryCode!='MX' && countryCode!='GT'  ">
+                                            Estamos para ti de lunes a sábado de 8:00 a 20:00</div>
+                                        <a href="tel:{{numberPhoneContactUs}}"
+                                            class="link bold s-24">{{numberPhoneContactUs}}</a>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16" *ngIf="urlReporteCasosParam">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/icon-restore.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Estado de Casos</div>
+                                        </div>
+                                        <div class="">
+                                            <p class="s-16">Revisa los estados de tus solicitudes. <a
+                                                    [href]="urlReporteCasosParam" class="link bold s-16"
+                                                    target="_blank">Ver reporte</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                 <img loading="lazy" src="../../../../../../assets/v2/icons/book.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Legales</div>
+                                        </div>
+                                        <div class="">
+                                            <p class="s-16" *ngIf="(privacyPolicyUrl && termsOfServiceUrl )   && countryCode!='BO'">
+                                                <span class="s-16" >Aquí puedes acceder a nuestra </span>
+                                                <a  [href]="this.privacyPolicyUrl" class="link bold s-16" target="_blank"> Política de Privacidad</a>,
+                                                <!--, <a [href]="cookiesPolicyUrl" class="link bold s-16" target="_blank">Política de Cookies</a>-->
+                                                 
+                                                <a  [href]="termsOfServiceUrl" class="link bold s-16" target="_blank"> Términos de Servicio</a>.
+                                                <span> y </span> 
+                                                <a  [routerLink]="['/legales']"  class="link bold s-16">{{ 'Legales' }}</a>
+                                            </p>
+                                            <p class="s-16" *ngIf="(!privacyPolicyUrl && termsOfServiceUrl )   && countryCode!='BO'">
+                                                <span class="s-16" >Aquí puedes acceder a nuestros </span>
+                                                <a  [href]="termsOfServiceUrl" class="link bold s-16" target="_blank"> Términos de Servicio</a>
+                                                <span> y </span> 
+                                                <a  [routerLink]="['/legales']"  class="link bold s-16">{{ 'Legales' }}</a>.
+                                            </p>
+                                            <p class="s-16" *ngIf="(privacyPolicyUrl && !termsOfServiceUrl )   && countryCode!='BO'">
+                                                <span class="s-16" > Aquí puedes acceder a nuestra </span>
+                                                <a  [href]="this.privacyPolicyUrl" class="link bold s-16" target="_blank"> Política de Privacidad</a>.
+                                                <!--, <a [href]="cookiesPolicyUrl" class="link bold s-16" target="_blank">Política de Cookies</a>-->
+                                                <span> y </span> 
+                                                <a  [routerLink]="['/legales']"  class="link bold s-16">{{ 'Legales' }}</a>.
+                                            </p>
+                                            <p class="s-16" *ngIf="this.termsOfServiceUrl && countryCode=='BO'">Aquí puedes acceder a nuestros <a
+                                                    [href]="termsOfServiceUrl" class="link bold s-16"
+                                                    target="_blank">Términos de Servicio</a>
+                                                    <span> y </span> 
+                                                <a  [routerLink]="['/legales']"  class="link bold s-16">{{ 'Legales' }}</a>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16">
+                                    <div class="">
+                                            <div class="card-title">
+                                                <div class="icon-img ">
+                                                    <img src="../../../../../../assets/v3/icons/icon-ask-bold.svg" alt="">
+                                                </div>
+                                                <div class="s-18 bold">Preguntas Frecuentes</div>
+                                            </div>
+                                            <div class="">
+                                                <p class="s-16">
+                                                    <span  class="s-16" >¿Necesitas ayuda? Encuentra </span>
+                                                    <a  href="#/preguntas-frecuentes" class="link bold bold s-16" >aquí</a>  
+                                                    <span  class="s-16" > las respuestas a todas tus dudas.</span>  
+                                                </p>
+                                            </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="isActiveNumberPhoneChateemosContactUsParam!=true">
+                <div id="" data-location="contact_us">
+                    <div class="">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card mb-16">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/icon-mail-new.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Escríbenos</div>
+                                        </div>
+
+                                        <div>
+                                            <p class="s-16">Envíanos un correo a
+                                                <a href="mailto:{{emailContactUs}}" class="link bold s-16">
+                                                    {{emailContactUs}}
+                                                </a>
+                                                y te responderemos lo antes posible.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mb-16" *ngIf="countryCode=='MX'">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/call.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Conversemos</div>
+                                        </div>
+                                        <div class="mb-16 s-16" > Estamos
+                                            para tí de lunes a viernes de 8:00 a.m. a 7:00 p.m.</div>
+                                       
+                                     
+                                        <a href="tel:{{numberPhoneContactUs}}"
+                                            class="link bold s-24">{{numberPhoneContactUs}}</a>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16" *ngIf="countryCode=='GT'">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/call.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Conversemos</div>
+                                        </div>
+                                        <div class="mb-16 s-16" *ngIf="countryCode=='GT' ">
+                                            Estamos para tí de lunes a viernes de 8:00 a.m. a 7:00 p.m.
+                                        </div>
+                                        
+                                        <a href="tel:{{numberPhoneContactUs}}"
+                                            class="link bold s-24">{{numberPhoneContactUs}}</a>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16" *ngIf="countryCode=='EC'">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/call.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Conversemos</div>
+                                        </div>
+                                        
+                                        <div class="mb-16 s-16" >
+                                            Estamos para ti de lunes a sábado de 8:00 a 20:00</div>
+                                        <a href="tel:{{numberPhoneContactUs}}"
+                                            class="link bold s-24">{{numberPhoneContactUs}}</a>
+                                    </div>
+                                </div>
+
+                                
+                            </div>
+
+                            <div class="col-md-6">
+
+                                
+
+                                <div class="card mb-16" *ngIf="countryCode!='MX' &&countryCode!='EC' && countryCode!='GT' ">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/call.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Conversemos</div>
+                                        </div>
+                                        
+                                        <div class="mb-16 s-16" *ngIf="countryCode=='BO'">
+                                            Estamos para ti de lunes a sábado de 8:30 a 20:30
+                                        </div>
+                                        <div class="mb-16 s-16" *ngIf="countryCode!='BO' ">
+                                            Estamos para ti de lunes a sábado de 8:00 a 20:00</div>
+                                        <a href="tel:{{numberPhoneContactUs}}"
+                                            class="link bold s-24">{{numberPhoneContactUs}}</a>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16" *ngIf="urlReporteCasosParam">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/icon-restore.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Estado de Casos</div>
+                                        </div>
+                                        <div class="">
+                                            <p class="s-16">Revisa los estados de tus solicitudes. <a
+                                                    [href]="urlReporteCasosParam" class="link bold s-16"
+                                                    target="_blank">Ver reporte</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-16">
+                                    <div class="">
+                                        <div class="card-title">
+                                            <div class="icon-img ">
+                                                <img src="../../../../../../assets/v2/icons/book.svg" alt="">
+                                            </div>
+                                            <div class="s-18 bold">Legales</div>
+                                        </div>
+                                        <div class="">
+                                            <p class="s-16" *ngIf="(privacyPolicyUrl && termsOfServiceUrl )   && countryCode!='BO'">
+                                                <span  class="s-16" >Aquí puedes acceder a nuestra </span>
+                                                <a  [href]="this.privacyPolicyUrl" class="link bold s-16" target="_blank"> Política de Privacidad</a> 
+                                                <!--, <a [href]="cookiesPolicyUrl" class="link bold s-16" target="_blank">Política de Cookies</a>-->
+                                                <span> y </span>  
+                                                <a  [href]="termsOfServiceUrl" class="link bold s-16" target="_blank"> Términos de Servicio</a>.
+                                            </p>
+                                            <p class="s-16" *ngIf="(!privacyPolicyUrl && termsOfServiceUrl )   && countryCode!='BO'">
+                                                <span>Aquí puedes acceder a nuestros </span>
+                                                <a  [href]="termsOfServiceUrl" class="link bold s-16" target="_blank"> Términos de Servicio</a>.
+                                            </p>
+                                            <p class="s-16" *ngIf="(privacyPolicyUrl && !termsOfServiceUrl )   && countryCode!='BO'">
+                                                <span  class="s-16" > Aquí puedes acceder a nuestra </span>
+                                                <a  [href]="this.privacyPolicyUrl" class="link bold s-16" target="_blank"> Política de Privacidad</a>.
+                                                <!--, <a [href]="cookiesPolicyUrl" class="link bold s-16" target="_blank">Política de Cookies</a>-->
+                                            </p>
+                                            <p class="s-16" *ngIf="this.termsOfServiceUrl && countryCode=='BO'">Aquí puedes acceder a nuestros <a
+                                                    [href]="termsOfServiceUrl" class="link bold s-16"
+                                                    target="_blank">Términos de Servicio</a>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="card mb-16">
+                                    <div class="">
+                                            <div class="card-title">
+                                                <div class="icon-img ">
+                                                    <img src="../../../../../../assets/v3/icons/icon-ask-bold.svg" alt="">
+                                                </div>
+                                                <div class="s-18 bold">Preguntas Frecuentes</div>
+                                            </div>
+                                            <div class="">
+                                                <p class="s-16">
+                                                    <span class="s-16" >¿Necesitas ayuda? Encuentra </span> 
+                                                    <a  href="#/preguntas-frecuentes" class="link bold bold s-16" >aquí</a>  
+                                                    <span class="s-16" > las respuestas a todas tus dudas.</span>  
+                                                </p>
+                                            </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

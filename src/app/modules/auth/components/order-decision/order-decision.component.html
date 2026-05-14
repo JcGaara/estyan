@@ -1,0 +1,42 @@
+<div class="modalTerminos ggp-v2">
+    <div class="contenedorModal">
+        <div class="contenedorModal-content text-center">
+            <div class="contenedorModal-img">
+                <div class="brand text-center">
+                     <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo.svg?v=1.1" alt="" />
+                </div>
+            </div>
+
+            <div class="contenedorModal-body">
+                <h6 class="bold center s-24">
+                    !Hola!
+                </h6>
+
+
+                <div>
+                    <div class="s-16 mb-4">
+                        ¿Deseas realizar un pedido o prefieres revisar lo que tenemos preparado para ti en el Inicio?
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <button class="btn secondary large m-b4" (click)="goHome()">Ir al inicio</button>
+                        </div>
+                        <div class="col-6">
+
+                            <a [routerLink]="['/external', this.applicationCodes.Pedidos]"   target="_blank" class="btn-place-order" (click)="goOrders($event)">
+                                {{'header.placeOrder' | translate}}
+                            </a>
+                            
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>

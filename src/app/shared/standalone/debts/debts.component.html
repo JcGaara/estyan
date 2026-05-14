@@ -1,0 +1,170 @@
+<section class="listado" [ngClass]="{ 'no-border': hideborder() }">
+  <div class="listado-header">
+    <p>Detalles</p>
+    @if(showReport()) {
+      <app-go-report [labelHTML]="'home.bubbles.indiceMorosidad.reportEstadoCuenta' | translate" [originComponent]="originComponentDeuda()"/>
+    }
+  </div>
+  @if (list().length) {
+    <div class="accordion accordion-flush" id="accordionFlushExample">
+      <!-- ITEM-1 -->
+      @for (item of list(); track $index) {
+        <div class="accordion-item">
+          @if(item?.typeRecord == 'payment') {
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed debts_hidden_ollapse" type="button">
+                <div class="header">
+                  <div class="header-left">
+                    <span class="book">
+                      <b class="demi">Pago realizado</b>
+                    </span>
+                    <ynb-notification
+                      text="{{item?.paymentRegisterDate | date: 'dd/MM/yy'}}"
+                      [padx]="screenWidth < 1024 ? '0' : ''"
+                      pady="0px"
+                      textColor="#606269"
+                      font="14px"
+                    />
+                  </div>
+                  <span class="header-right book" style="color: #1D6368;">{{
+                    utils.formatAmount(item?.totalPayment)
+                  }}</span>
+                </div>
+              </button>
+              <div class="line">
+                <div></div>
+              </div>
+            </h2>
+          } @else {
+            <h2
+              class="accordion-header"
+              [style]="'background-color:' + this.setBgHead(item?.debtEnd)"
+            >
+              <button
+                (click)="action.emit(item)"
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                [attr.data-bs-target]="'#flush-collapse' + $index"
+                aria-expanded="false"
+                [attr.aria-controls]="'flush-collapse' + $index"
+              >
+              @if(!item.flgCancelDebt) {
+                <div class="header">
+                  <div class="header-left">
+                    <span class="book"
+                      ><b class="demi">{{ item?.orderTypeDescription }}</b>
+                      <div>- #{{ item?.salesOrderCode }}</div>
+                    </span>
+                      @switch (true) {
+                        @case (item?.debtEnd > 0 && item?.debtEnd <= 10) {
+                          <ynb-notification
+                            [text]="'Vence en ' + item?.debtEnd + ' días'"
+                            icon="triangle"
+                            [padx]="screenWidth < 1024 ? '0' : ''"
+                            pady="0px"
+                            iconColor="#6B4900"
+                            textColor="#6B4900"
+                            font="14px"
+                          />
+                        }
+                        @case (item?.debtEnd <= 10) {
+                          <ynb-notification
+                            [text]="'Venció ' + item?.debtEnd * -1 + ' días'"
+                            icon="triangle"
+                            [padx]="screenWidth < 1024 ? '0' : ''"
+                            pady="0px"
+                            iconColor="#B02B25"
+                            textColor="#B02B25"
+                            font="14px"
+                          />
+                        }
+                        @default {
+                          <ynb-notification
+                            [text]="'Vence en ' + item?.debtEnd + ' días'"
+                            [padx]="screenWidth < 1024 ? '0' : ''"
+                            pady="0px"
+                            textColor="#606269"
+                            font="14px"
+                          />
+                        }
+                      }
+                    </div>
+                    <span class="header-right book">{{utils.formatAmount(item?.personalDebt)}}</span>
+                  </div>
+                }@else {
+                <div class="header">
+                  <div class="header-left">
+                    <span class="book">
+                      <b class="demi">{{ item?.orderTypeDescription }}</b>
+                    </span>
+                    <div>#{{ item?.salesOrderCode }}</div>
+                  </div>
+                  <span class="header-right book" style="color: #1D6368;">Pagado</span>
+                </div>
+                }
+              </button>
+              <div class="line">
+                <div></div>
+              </div>
+            </h2>
+          }
+          <div
+            [id]="'flush-collapse' + $index"
+            class="accordion-collapse collapse"
+            data-bs-parent="#accordionFlushExample"
+          >
+            <div class="accordion-body">
+              <div>
+                <span class="label book">Deuda original:</span>
+                <span class="value book">{{
+                  utils.formatAmount(item?.personalDebtOriginalAmount)
+                }}</span>
+              </div>
+              @if(screenWidth < 1024) {
+                <div>
+                  <span class="label book">Número de pedido:</span>
+                  <span class="value book">#{{ item?.salesOrderCode }}</span>
+                </div>              
+              }
+              <div>
+                <span class="label book">Inicio de deuda:</span>
+                <span class="value book"
+                  >{{ item?.salesOrderCreationDate | date: "dd/MM/yy" }} ({{
+                    transformSalesOrderCampaign(item?.salesOrderCampaign ?? "")
+                  }})</span
+                >
+              </div>
+
+              <div class="details">
+                <h3 class="demi">Detalles</h3>
+                @for (payment of dataDebts()?.payments; track $index) {
+                  <div class="fila">
+                    <div>
+                      <app-icon [name]="'check'" [color]="'#1D6368'" class="fila_icon"/>
+                      <span class="book">Pago realizado <time class="fila_subtitle">({{payment?.paymentRegisterDate | date: "dd/MM/yy"}})</time></span>
+                    </div>
+                    <span class="details_amount book success">{{
+                      utils.formatAmount(payment?.applicationPaymentAmount * -1)
+                    }}</span>
+                  </div>
+                }
+                <div class="fila">
+                  <div>
+                    <app-icon [name]="'icon-alert'" [color]="'#B02B25'" class="fila_icon"/>
+                    <span class="book">Intereses y Gastos <span class="fila_subtitle">(Por mora)</span></span>
+                  </div>
+                  <span class="details_amount book danger">{{utils.formatAmount(dataDebts()?.interestExpenses)}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <section class="listado-nodata">
+      <span class="listado-nodata-title1">Actualmente <span class="listado-nodata-title2">no tienes deudas</span></span>
+    </section>
+  }
+</section>

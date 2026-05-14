@@ -1,0 +1,396 @@
+// Styles for anuncios component 
+
+.anuncios-carousel{
+    position: relative;
+}
+
+.anuncios-carousel-slide{
+  height: 136px;
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+
+.anuncio-wrap {
+  width: 300px;
+  height: 136px;
+  background: var(--Primary-Neutral-Neutral-10, white);
+  overflow: hidden;
+  border-radius: 8px;
+  outline: 1px solid var(--Primary-Neutral-Neutral-30, #D2D2D4);
+  outline-offset: -1px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.anuncio-wrap .wrap{
+    padding: 12px 16px;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.head {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.text-head {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.order-title {  
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.2%;
+}
+
+.track.personal .order-title{
+  color:#DC582A
+}
+
+.track.yanbal .order-title{
+color:#2EB0B4;
+}
+
+
+.track.yanbal .order-status{
+  color:#2EB0B4;
+}
+
+.track.varios .order-title{
+color:#000;
+}
+
+.state-title .resumen{
+color:#DC582A;
+}
+
+.pedido {
+  font-weight: 400;
+}
+
+.cns-name-delivery-type {
+  font-weight: 600;
+}
+
+.icons-chevron {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chevron-right {
+  width: 9px;
+  height: 17px;
+  position: absolute;
+  left: 7.5px;
+  top: 3.5px;
+  background: var(--Brand-Yanbal, #DC582A);
+  border: 1px solid var(--Brand-Yanbal, #DC582A);
+}
+
+.steps {
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.step {
+  width: 11px;
+  height: 11px;
+  position: relative;
+  background-color: #D2D2D4;
+  border-radius: 100%;
+
+}
+
+
+ .step.active {
+  background-color: #1C1F28;
+}
+
+.check-circle-filled {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  background: var(--Brand-Yanbal, #DC582A);
+}
+
+.line {
+  flex: 1;
+  height: 2px;
+  background: var(--Primary-Neutral-Neutral-30, #D2D2D4);
+  border-radius: 24px;
+}
+
+.line.active {
+  background-color: #1C1F28;
+}
+
+
+.state-date {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.state-title {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  color: var(--Brand-Yanbal-Black, #1C1F28);
+  gap:4px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  margin-bottom: 4px;
+}
+
+.state-title .icon{
+  width: 22px !important;
+  height: 22px !important;
+  
+  background-size: 22px;
+  background-position: center center;
+}
+
+.track.personal .icon svg path {
+  fill: #DC582A;
+  
+}
+
+.track .order-status{
+ padding-top: 4px;
+ line-height: 14px;
+}
+
+.track.personal .order-status{
+  color:#DC582A;
+}
+
+
+.track.yanbal .icon svg path {
+  fill: #2EB0B4;
+ 
+}
+
+.track .track-info.order-alert {
+  background-color: #FBCFCD;
+}
+
+.track .track-info.order-alert .icon svg path {
+  fill: #B02B25; 
+}
+
+.track.yanbal .track-info .icons-chevron svg path {
+  fill: #2EB0B4;
+  stroke: #2EB0B4;
+ 
+}
+
+
+.track .track-info.order-alert .icons-chevron svg path {
+  fill: #1C1F28;
+  stroke: #1c1f28;
+ 
+}
+
+
+
+
+
+.track.personal.facturado .state-title .icon{
+  
+  mask: url("../../../../../assets/v3/icons/icon-invoice.svg") no-repeat center / contain;
+  -webkit-mask: url("../../../../../assets/v3/icons/icon-invoice.svg") no-repeat center / contain;
+  background-color: #DC582A; /* Aquí controlas el color */
+}
+
+
+
+
+.track.yanbal.facturado .state-title .icon{
+
+  mask: url("../../../../../assets/v3/icons/icon-invoice.svg") no-repeat center / contain;
+  -webkit-mask: url("../../../../../assets/v3/icons/icon-invoice.svg") no-repeat center / contain;
+  background-color: #2EB0B4; /* Aquí controlas el color */
+
+}
+
+
+
+.track.personal .icons-chevron svg path {
+  
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ddmmaaaa,
+.hhmmam {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--Brand-Yanbal-Black, #1C1F28);
+  
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  text-transform: lowercase;
+}
+
+.divider {
+  width: 4px;
+  height: 4px;
+  background: var(--Brand-Yanbal-Black, #1C1F28);
+  border-radius: 9999px;
+}
+
+.anuncios-carousel-link{
+    height: 144px;
+}
+
+
+/*Anuncios*/
+
+
+.anuncios-bg {
+    background-image: url('../../../../../assets/v3/images/bg-anuncios.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.track-info{
+  background-color: #F4F6F6;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.winning-start{
+  background-color: #B9DDFE;
+  border: 1px solid #B9DDFE !important;
+  outline: 1px solid #B9DDFE !important;
+  position: relative;
+  
+}
+
+.winning-start .wrap{
+  padding: 16px;
+}
+
+.winning-start .tag{
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: 1px solid #1C1F28;
+}
+
+.winning-start .products-wrap{
+  display: flex;
+  gap: 8px
+}
+
+.winning-start .products-wrap .product-item{
+   background-color: #fff;
+   border-radius: 8px;
+   width: 84px;
+   height: 76px;
+   overflow: hidden;
+   position: relative;
+   text-align: center;
+}
+
+
+.winning-start .products-wrap .product-image{
+  width: 51px;
+  height: 56px;
+  overflow: hidden;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content:end;
+}
+.winning-start .products-wrap .product-image img{
+  max-width: 100%;
+  width: 36px;
+  margin-bottom: 0;
+}
+
+.winning-start .products-wrap .product-item .status{
+  
+  position: absolute;
+  top: 3px;
+  right: 3px;
+
+
+
+}
+.winning-start .products-wrap .product-item .product-message,
+.winning-start .products-wrap .product-item .product-message span{
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 400;
+  color:#D2D2D4;
+  
+}
+
+.winning-start .products-wrap .product-item .product-message.win,
+.winning-start .products-wrap .product-item .product-message.win span{
+color:#DC582A;
+}
+
+.winning-start .link{
+  background-color: #1C1F28;
+  color: #FFFFFF;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 26px;
+  letter-spacing: 0.2%;
+}
+
+.ws-title {  
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.2%;
+  font-weight: 600;
+}
+
+.icons-chevron-ws {
+  width: 16px;
+  height: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media only screen and (max-width: 1023px) {
+ 
+  #anuncios {
+    padding: 24px;
+}
+}

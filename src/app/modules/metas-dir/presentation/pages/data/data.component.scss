@@ -1,0 +1,31 @@
+.wrapper {
+    // width: 760px;
+    margin: auto;
+    padding: 20px;
+    flex-direction: column;
+    display: flex;
+    gap: 20px;
+    h2 {
+        background: white;
+        color: gray;
+        border-radius: 10px;
+        padding: 10px 6px;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border-bottom: 2px solid gray;
+    }
+    h4 {
+        display: block;
+        width: 100%;
+        flex: 1;
+    }
+    .indicadores {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+.clearfix {
+    clear: both;
+}   

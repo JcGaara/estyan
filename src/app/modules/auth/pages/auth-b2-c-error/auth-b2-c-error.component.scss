@@ -1,0 +1,57 @@
+.error-title {
+  font-family: Maison-Neue-Book;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+.error-info{
+  font-family: Maison-Neue-Book;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.error-detail{
+  font-family: Maison-Neue-Book;
+  font-size: 18px;
+}
+
+.error-page {
+  background-color: #F3F3F3;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+
+
+  .error-description {
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+    color: #555;
+    line-height: 2rem;
+  }
+
+
+
+  .error-html-content {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 24px;
+
+  }
+
+  .error-html-content p a {
+    text-decoration: underline;
+
+  }
+
+  .error-link {
+    font-size: 1.2rem;
+    text-decoration: underline;
+  }
+
+
+
+}

@@ -1,0 +1,114 @@
+<header>
+    <div class="top-bar">
+        <div class="container">
+            <div class="brand text-center">
+                 <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo.svg?v=1.1" alt="" />
+            </div>
+        </div>
+    </div>
+</header>
+<div class="content">
+    <div class="container yanbal-container ">
+        <div class="row">
+            <div class="col-md-4 offset-md-4">
+                <div class="login-container">
+                    <div class="mb-16">
+                        <div *ngIf="isShowlinkMX" class="d-flex justify-content-center gap-1 align-items-center mb-32">
+                            <a id="login-mx" href="https://maya.yanbal.com/#/id" class="link">
+                            <span>{{"login.labelNotificationMX" | translate }}</span>    
+                             <img loading="lazy" src="../../../../../assets/v2/icons/mexico.svg" alt="" class="flag" />
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div *ngIf="authError" class="alert alert-danger d-flex align-items-center" role="alert">
+                        <button type="button" data-bs-dismiss="alert" aria-label="Close"><i
+                                class="icon-cancel"></i></button>
+                        <div
+                            [innerHtml]="(authErrorMessage | translate:{signupUrl:this.signupUrl,changePasswordUrl:this.changePasswordUrl})">
+                        </div>
+                    </div>
+                    
+                    <h1 class="mb-8 bold">
+                        {{ 'login.title' | translate }}
+                    </h1>
+                    <p class="mb-32">
+                     
+                     
+                        {{ 'login.description' | translate }}
+                    </p>
+                    <form #loginform="ngForm" (ngSubmit)="submit(loginform)" autocomplete="off">
+                        <div class="form-field mb-32" [ngClass]="{'error': authError }" *ngIf="userType==='staff'">
+                            <app-select-images name="countryCode" required [_value]="countryCode"
+                                [(ngModel)]="countryCode" ngModel (onChange)="selectCountry($event)" [options]="options"
+                                (click)="onClickInput()" />
+                        </div>
+
+                        <div class="form-field mb-32" [ngClass]="{'error': authError }">
+                            <input #myInputUserName type="text" class="form-control" id="codigo" name="userCode"
+                                required minlength="1" [disabled]="loginDisable" maxlength="50" ngModel
+                                [(ngModel)]="userCode" (click)="onClickInput()" (input)="onInputChange()"
+                                (keydown)="validateInput($event)" (paste)="blockPaste($event)"
+                                (drop)="blockDrop($event)" />
+                            <label class="placehold" for="codigo" i18n>{{"login.userCode" | translate}}</label>
+                        </div>
+                        <div class="form-field mb-32 toggle-pwd " [ngClass]="{'error': authError }">
+                            <input [type]="hidePwd ? 'password' : 'text'" class="form-control" id="password"
+                                name="password" required minlength="1" maxlength="50" ngModel [(ngModel)]="password"
+                                [disabled]="loginDisable" (click)="onClickInput()" />
+                            <label class="placehold" for="password">{{"login.password" | translate}}</label>
+
+                            <div *ngIf="!authError then  pwdToggle else clearPwdIcon"></div>
+                            <ng-template #pwdToggle> <i [ngClass]="{'icon-eye-press':hidePwd,'icon-eye':!hidePwd}"
+                                    (click)="showPassword()"></i></ng-template>
+                            <ng-template #clearPwdIcon> <i class="icon-cancel"></i></ng-template>
+                        </div>
+
+                        <div class="mb-16" *ngIf="forgotPasswordUrl">
+                            <div class="d-flex justify-content-between align-items-center mb-16">
+                                <a [href]="forgotPasswordUrl" target="_blank" class="link">{{"login.linkForgotPassword"
+                                    |
+                                    translate}}</a>
+
+                            </div>
+                        </div>
+
+                        
+                        <button id="login-button" type="submit" class="btn primary medium m-b4 submit"
+                            [ngClass]="{'disabled': !loginform.valid || loginDisable }"
+                            [disabled]="!loginform.valid || loginDisable">
+                            <span class="spinner-grow spinner-grow-sm" aria-hidden="false" *ngIf="submitted"></span> {{
+                            "login.labelSubmit" | translate }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>
+
+<div *ngIf="authService.stateIntro == true && false">
+    <app-introduccion></app-introduccion>
+</div>
+
+<div *ngIf="authService.stateModalTyC == true">
+    <app-tyc></app-tyc>
+</div>
+
+<div *ngIf="authService.stateOrderDecisionMOdal == true">
+    <app-order-decision></app-order-decision>
+</div>
+
+
+<div  class="loader-component" *ngIf="is_login_staff_new">
+    <div class="loader-overlay">
+        <div class="text-center">
+            <div class="loader">
+                <div class="spinner mb-24"></div>
+            </div>
+            <div class="text-center orange s-20 bold">Validando datos..</div>
+        </div>
+    </div>
+</div>

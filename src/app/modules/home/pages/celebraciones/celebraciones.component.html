@@ -1,0 +1,554 @@
+<div class="content-area ggp-v2 activas mobile" [ngClass]="{'sticky': isStickyActive}">
+
+    <div class="header-v2 pt-3" [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="back-link" (click)="onBack()">
+                    <span>
+                        <img src="../../../../../assets/v3/icons/chevron-left.svg">
+                    </span>
+                    <span>Regresar</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+
+            <div class="scroll-trigger"></div>
+            <div *ngIf="!isStickyCelebration">
+                <!-- Banner de Celebraciones -->
+                <div class="celebraciones-banner mt-5">
+                    <div class="d-flex justify-content-between">
+                        <div class="banner-text">
+                            <h1 class="banner-title ">Celebraciones</h1>
+                            <p class="banner-subtitle" *ngIf="dataReminders.length >0">
+                                ¡Tienes {{dataReminders.length}} Consultoras con eventos a celebrar esta campaña!
+                            </p>
+                            <p class="banner-subtitle"
+                                *ngIf="dataReminders.length ==0 ">
+                                No tiene eventos a celebrar esta semana.
+                            </p>
+                        </div>
+                        <div class="banner-illustration">
+                            <div class="celebration-icons">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Timestamp de actualización -->
+                <div class="update-timestamp" *ngIf="this.lastUpdateService.showLastUpdate">
+                  Actualizado hoy a las {{getCurrentTime()}}
+                </div>
+            </div>
+            <div *ngIf="isStickyCelebration" class="mt-5 py-4 content-empty">
+            </div>
+
+            <div *ngIf="isStickyCelebration" class="sticky-celebration ">
+                <div class="container">
+                <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center pt-1">
+                        <span class="page-title s-16 bold">Celebraciones</span>
+                    </div>
+                    <div class="d-flex align-items-center pt-2 flex-column text-right w-100 mb-2 update-sticky" *ngIf="this.lastUpdateService.showLastUpdate">
+                        <div class="w-100">Actualizado</div>
+                        <div class="w-100">hoy a las {{getCurrentTime()}}</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+
+            <div class="gp-card-list-content">
+                <div class="sectionCarousel">
+                    <div class="bold" [hidden]="this.homeService.dataReminders.length > 0">
+                        {{ "home.cards.notFound" | translate }}
+                    </div>
+
+                    <!-- Celebraciones actuales/futuras -->
+                    <div *ngFor="let item of this.dataReminders; trackBy: trackByFn">
+                        <div class="card-consultant  pre" [ngClass]="{'purple-today': item.isCelebrate}">
+                            <div class="content w-100">
+                                <div *ngIf="item.message.cardType==7" class="overflow-hidden">
+                                    <div>
+                                        <div class="flex-vb">
+                                            <div class="text-today" *ngIf="item.isCelebrate">
+                                                Hoy
+                                            </div>
+                                            <div class="date s-14">{{getBirth(item.message.birthday)}}</div>
+                                        </div>
+                                        <div class="cardText d-flex justify-content-between">
+                                            <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                triggers="click" [autoClose]="'inside'">
+                                                {{this.homeService.getFullName(item)}}</p>
+                                            <div class="badge-container">
+                                                <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                    class="badge {{item.status.color.toLowerCase()}} ">{{item.status.titleCode}}</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex-vb my-2 padding-celebration">
+                                            <img loading="lazy" src="../../../../../assets/v2/icons/union.svg" alt="">
+                                            <div class="date s-14">{{ 'home.cards.celebrations.birthdayLabel' |
+                                                translate }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="item.message.cardType==8" class="overflow-hidden">
+                                    <div>
+                                        <div class="flex-vb">
+                                            <div class="text-today" *ngIf="item.isCelebrate">
+                                                Hoy
+                                            </div>
+                                            <div class="date s-14">{{getBirth(item.message.dateAscended)}}</div>
+                                        </div>
+                                        <div class="cardText d-flex justify-content-between">
+                                            <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                triggers="click" [autoClose]="'inside'">
+                                                {{this.homeService.getFullName(item)}}</p>
+                                                <div class="badge-container">
+                                                    <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                    class="badge {{item.status.color.toLowerCase()}}">{{item.status.titleCode}}</span>
+                                                </div>
+                                        </div>
+                                        <div class="flex-vb my-2">
+                                            <img loading="lazy" src="../../../../../assets/v2/icons/statistics.svg"
+                                                alt="">
+                                            <div class="date s-14">{{ 'home.cards.celebrations.statisticsLabel' |
+                                                translate: {titleCode: item.status.titleCode } }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="this.authService.getUserCode()!=item.code">
+                                <div class="row" *ngIf="item.wasContacted == false">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-v2 medium terciary icon whatsapp bold"
+                                            (click)="sendEventContactarWhatsApp($event, item)"> WhatsApp</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn-v2 medium terciary icon phone bold"
+                                            (click)="sendEventContactarCall($event, item)">Llamar</a>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="item.wasContacted == true">
+                                    <div class="col-12">
+                                        <a href="#" class="btn-v2 secondary-contact medium ng-star-inserted"
+                                            (click)="sendEventVolverContactar($event, item)">
+
+                                            <img src="../../../../../assets/v3/icons/check-filled-black.svg"
+                                                alt="Volver a contactar">
+                                            Volver a contactar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gp-card-list-content not-found" *ngIf="!isLoading && dataReminders.length == 0 && dataRemindersPast.length > 0">
+                        <div class="sectionCarousel">
+
+                            <div>
+                                <div
+                                    class="d-flex flex-column align-items-center justify-content-center w-100 h-100 bg-white p-5">
+                                    <img src="../../../../../assets/v3/icons/icon-indicador-activas.png" height="70" width="70"
+                                        alt="Celebraciones">
+                                    <h2>No hay celebraciones esta semana</h2>
+                                    <p>Continúa realizando otras actividades con tu grupo personal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Separador para celebraciones pasadas -->
+                    <div class="past-celebrations-separator" *ngIf="dataReminders.length > 0 || dataRemindersPast.length > 0">
+                        <h3 class="past-title me-2">Celebraciones pasadas</h3>
+                        <div class="separator"></div>
+                    </div>
+
+                    <!-- Celebraciones pasadas -->
+                    <div *ngFor="let item of this.dataRemindersPast; trackBy: trackByFn">
+                        <div class="card-consultant past" [ngClass]="{'purple-today': item.isCelebrate}">
+                            <div class="content w-100">
+                                <div *ngIf="item.message.cardType==7" class="overflow-hidden">
+                                    <div>
+                                        <div class="flex-vb">
+                                            <div class="text-today" *ngIf="item.isCelebrate">
+                                                Hoy
+                                            </div>
+                                            <div class="date s-14">{{getBirth(item.message.birthday)}}</div>
+                                        </div>
+                                        <div class="cardText d-flex justify-content-between">
+                                            <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                triggers="click" [autoClose]="'inside'">
+                                                {{this.homeService.getFullName(item)}}</p>
+                                            
+                                                <div class="badge-container">
+                                                <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                class="badge {{item.status.color.toLowerCase()}}">{{item.status.titleCode}}</span>
+                                                </div>
+                                        </div>
+                                        <div class="flex-vb my-2 padding-celebration">
+                                            <img loading="lazy" src="../../../../../assets/v2/icons/union.svg" alt="">
+                                            <div class="date s-14">{{ 'home.cards.celebrations.birthdayLabel' |
+                                                translate }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="item.message.cardType==8" class="overflow-hidden">
+                                    <div>
+                                        <div class="flex-vb">
+                                            <div class="text-today" *ngIf="item.isCelebrate">
+                                                Hoy
+                                            </div>
+                                            <div class="date s-14">{{getBirth(item.message.dateAscended)}}</div>
+                                        </div>
+                                        <div class="cardText d-flex justify-content-between">
+                                            <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                triggers="click" [autoClose]="'inside'">
+                                                {{this.homeService.getFullName(item)}}</p>
+                                            
+                                                <div class="badge-container">
+                                                <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                class="badge {{item.status.color.toLowerCase()}}">{{item.status.titleCode}}</span>
+                                                </div>
+                                        </div>
+                                        <div class="flex-vb my-2">
+                                            <img loading="lazy" src="../../../../../assets/v2/icons/statistics.svg"
+                                                alt="">
+                                            <div class="date s-14">{{ 'home.cards.celebrations.statisticsLabel' |
+                                                translate: {titleCode: item.status.titleCode } }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="this.authService.getUserCode()!=item.code">
+                                <div class="row" *ngIf="item.wasContacted == false">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-v2 medium terciary icon whatsapp bold"
+                                            (click)="sendEventContactarWhatsApp($event, item)"> WhatsApp</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn-v2 medium terciary icon phone bold"
+                                            (click)="sendEventContactarCall($event, item)">Llamar</a>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="item.wasContacted == true">
+                                    <div class="col-12">
+                                        <a href="#" class="btn-v2 secondary-contact medium ng-star-inserted"
+                                            (click)="sendEventVolverContactar($event, item)">
+
+                                            <img src="../../../../../assets/v3/icons/check-filled-black.svg"
+                                                alt="Volver a contactar">
+                                            Volver a contactar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gp-card-list-content not-found" *ngIf="!isLoading && dataReminders.length > 0 && dataRemindersPast.length == 0">
+                        <div class="sectionCarousel">
+
+                            <div>
+                                <div
+                                    class="d-flex flex-column align-items-center justify-content-center w-100 h-100 bg-white p-5">
+                                    <img src="../../../../../assets/v3/icons/icon-indicador-activas.png" height="70" width="70"
+                                        alt="Celebraciones">
+                                    <h2>No hay celebraciones esta semana</h2>
+                                    <p>Continúa realizando otras actividades con tu grupo personal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gp-card-list-content not-found " *ngIf="!isLoading && dataReminders.length == 0 && dataRemindersPast.length == 0">
+                <div class="sectionCarousel">
+
+                    <div>
+                        <div
+                            class="d-flex flex-column align-items-center justify-content-center w-100 h-100 bg-white p-5">
+                            <img src="../../../../../assets/v3/icons/icon-indicador-activas.png" height="70" width="70"
+                                alt="Celebraciones">
+                            <h2>No hay celebraciones esta semana</h2>
+                            <p>Continúa realizando otras actividades con tu grupo personal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="content-area ggp-v2 activas desk">
+
+    <div class="header-celebration ms-4 pt-5">
+        <div class="d-flex align-items-bottom" style="height: 24px;">
+            <span (click)="goToHome()">
+                <img src="../../../../../assets/v3/icons/icon-home-filled.svg">
+            </span>
+            <span class="ms-3 me-3">
+                <img src="../../../../../assets/v3/icons/chevron-right.svg" style="height: 9px;width: 11px;"></span>
+            <div style="padding-top: 2px;font-weight: bold;" class=""> Celebraciones </div>
+        </div>
+    </div>
+
+    <div class="cards-grid mt-5  ">
+        <div class="celebration-info">
+            <div class=" d-flex justify-content-leftalign-items-top pt-3 ms-4">
+                <div class="celebration-info-content">
+                    <div>
+                        <h2 class="s-20 bold">Celebraciones</h2>
+                    </div>
+                    <div class="celebration-info-content-updated" *ngIf="this.lastUpdateService.showLastUpdate">
+                        Actualizado hoy a las {{getCurrentTime()}}
+                    </div>                    
+                    <div class="mt-3" *ngIf="dataReminders.length >0 ">
+                        <p class="celebration-info-content-text">
+                            ¡Tienes {{dataReminders.length}} Consultoras con eventos a celebrar esta campaña!
+                        </p>
+                    </div>
+                    <div class="mt-3" *ngIf="dataReminders.length ==0 ">
+                        <p class="celebration-info-content-text">
+                            No tiene eventos a celebrar esta semana.
+                        </p>
+                    </div>
+                    <div class="
+                    w-100 d-flex justify-content-center align-items-bottom celebration-info-content-illustration">
+                        <div class="celebration-info-content-illustration-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="celebration-list" *ngIf="dataReminders.length > 0">
+            <div class=" d-flex justify-content-leftalign-items-top pt-3  ">
+                <div class="celebration-info-content bg-white scroll-vertical">
+                    <div>
+                        <h2>Por celebrar</h2>
+                    </div>
+
+                    <div *ngIf="dataReminders.length > 0">
+
+                        <div *ngFor="let item of this.dataReminders; trackBy: trackByFn">
+                            <div class="card-consultant  pre" [ngClass]="{'purple-today': item.isCelebrate}">
+                                <div class="content w-100">
+                                    <div *ngIf="item.message.cardType==7" class="overflow-hidden">
+                                        <div>
+                                            <div class="flex-vb">
+                                                <div class="text-today" *ngIf="item.isCelebrate">
+                                                    Hoy
+                                                </div>
+                                                <div class="date s-14">{{getBirth(item.message.birthday)}}</div>
+                                            </div>
+                                            <div class="cardText d-flex justify-content-between">
+                                                <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                    triggers="click" [autoClose]="'inside'">
+                                                    {{this.homeService.getFullName(item)}}</p>
+                                                <div class="badge-container">
+                                                    <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                    class="badge {{item.status.color.toLowerCase()}}">{{item.status.titleCode}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-vb my-2">
+                                                <img loading="lazy" src="../../../../../assets/v2/icons/union.svg"
+                                                    alt="">
+                                                <div class="date s-14">{{ 'home.cards.celebrations.birthdayLabel' |
+                                                    translate }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="item.message.cardType==8" class="overflow-hidden">
+                                        <div>
+                                            <div class="flex-vb">
+                                                <div class="text-today" *ngIf="item.isCelebrate">
+                                                    Hoy
+                                                </div>
+                                                <div class="date s-14">{{getBirth(item.message.dateAscended)}}</div>
+                                            </div>
+                                            <div class="cardText d-flex justify-content-between">
+                                                <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                    triggers="click" [autoClose]="'inside'">
+                                                    {{this.homeService.getFullName(item)}}</p>
+                                                
+                                                <div class="badge-container">
+                                                    <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                    class="badge {{item.status.color.toLowerCase()}} ">{{item.status.titleCode}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-vb my-2">
+                                                <img loading="lazy" src="../../../../../assets/v2/icons/statistics.svg"
+                                                    alt="">
+                                                <div class="date s-14">{{ 'home.cards.celebrations.statisticsLabel' |
+                                                    translate: {titleCode: item.status.titleCode } }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="this.authService.getUserCode()!=item.code">
+                                    <div class="row" *ngIf="item.wasContacted == false">
+                                        <div class="col-6">
+                                            <a href="#" class="btn-v2 medium terciary icon whatsapp bold"
+                                                (click)="sendEventContactarWhatsApp($event, item)"> WhatsApp</a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="#" class="btn-v2 medium terciary icon phone bold"
+                                                (click)="sendEventContactarCall($event, item)">Llamar</a>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="item.wasContacted == true">
+                                        <div class="col-12">
+                                            <a href="#" class="btn-v2 secondary-contact medium ng-star-inserted"
+                                                (click)="sendEventVolverContactar($event, item)">
+
+                                                <img src="../../../../../assets/v3/icons/check-filled-black.svg"
+                                                    alt="Volver a contactar">
+                                                Volver a contactar</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="celebration-list" *ngIf="!isLoading && dataReminders.length == 0 && dataRemindersPast.length > 0">
+            <div class="d-flex justify-content-center align-items-top pt-3">
+                <div class="celebration-info-content bg-white scroll-vertical width-not-found">
+                    <div class="d-flex flex-column align-items-center justify-content-center  w-100 h-100 ">
+                        <img src="../../../../../assets/v3/icons/icon-indicador-activas.png" height="70" width="70"
+                            alt="Celebraciones">
+                        <h2>No hay celebraciones esta semana</h2>
+                        <p>Continúa realizando otras actividades con tu grupo personal</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="celebration-list-last" *ngIf="dataRemindersPast.length > 0">
+            <div class=" d-flex justify-content-leftalign-items-top pt-3 me-5 ">
+                <div class="celebration-info-content bg-white scroll-vertical">
+                    <div>
+                        <h2>Celebraciones pasadas</h2>
+                    </div>
+
+                    <div>
+                        <div *ngFor="let item of this.dataRemindersPast; trackBy: trackByFn">
+                            <div class="card-consultant past" [ngClass]="{'purple-today': item.isCelebrate}">
+                                <div class="content w-100">
+                                    <div *ngIf="item.message.cardType==7" class="overflow-hidden">
+                                        <div>
+                                            <div class="flex-vb">
+                                                <div class="text-today" *ngIf="item.isCelebrate">
+                                                    Hoy
+                                                </div>
+                                                <div class="date s-14">{{getBirth(item.message.birthday)}}</div>
+                                            </div>
+                                            <div class="cardText d-flex justify-content-between">
+                                                <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                    triggers="click" [autoClose]="'inside'">
+                                                    {{this.homeService.getFullName(item)}}</p>
+                                                
+                                                <div class="badge-container">
+                                                    <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                    class="badge {{item.status.color.toLowerCase()}}">{{item.status.titleCode}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-vb my-2">
+                                                <img loading="lazy" src="../../../../../assets/v2/icons/union.svg"
+                                                    alt="">
+                                                <div class="date s-14">{{ 'home.cards.celebrations.birthdayLabel' |
+                                                    translate }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="item.message.cardType==8" class="overflow-hidden">
+                                        <div>
+                                            <div class="flex-vb">
+                                                <div class="date s-14">{{getBirth(item.message.dateAscended)}}</div>
+                                            </div>
+                                            <div class="cardText d-flex justify-content-between">
+                                                <p class="s-18 bold" ngbTooltip="{{this.homeService.getFullName(item)}}"
+                                                    triggers="click" [autoClose]="'inside'">
+                                                    {{this.homeService.getFullName(item)}}</p>
+                                               
+                                                <div class="badge-container">
+                                                    <span *ngIf="this.authService.getUserCode()!=item.code"
+                                                    class="badge {{item.status.color.toLowerCase()}}">{{item.status.titleCode}}</span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-vb my-2">
+                                                <img loading="lazy" src="../../../../../assets/v2/icons/statistics.svg"
+                                                    alt="">
+                                                <div class="date s-14">{{ 'home.cards.celebrations.statisticsLabel' |
+                                                    translate: {titleCode: item.status.titleCode } }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div *ngIf="this.authService.getUserCode()!=item.code">
+                                    <div class="row" *ngIf="item.wasContacted == false">
+                                        <div class="col-6">
+                                            <a href="#" class="btn-v2 medium terciary icon whatsapp bold"
+                                                (click)="sendEventContactarWhatsApp($event, item)"> WhatsApp</a>
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="#" class="btn-v2 medium terciary icon phone bold"
+                                                (click)="sendEventContactarCall($event, item)">Llamar</a>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="item.wasContacted == true">
+                                        <div class="col-12">
+                                            <a href="#" class="btn-v2 secondary-contact medium ng-star-inserted"
+                                                (click)="sendEventVolverContactar($event, item)">
+
+                                                <img src="../../../../../assets/v3/icons/check-filled-black.svg"
+                                                    alt="Volver a contactar">
+                                                Volver a contactar</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="celebration-list-last" *ngIf="!isLoading && dataReminders.length > 0 && dataRemindersPast.length == 0">
+            <div class="d-flex justify-content-center align-items-top pt-3 me-5 width-not-found">
+                <div class="celebration-info-content bg-white scroll-vertical width-not-found">
+                    <div class="d-flex flex-column align-items-center justify-content-center  w-100 h-100 ">
+                        <img src="../../../../../assets/v3/icons/icon-indicador-activas.png" height="70" width="70"
+                            alt="Celebraciones">
+                        <h2>No hay celebraciones esta semana</h2>
+                        <p>Continúa realizando otras actividades con tu grupo personal</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="celebration-list-last" *ngIf="!isLoading && dataReminders.length == 0 && dataRemindersPast.length == 0">
+            <div class="d-flex justify-content-center align-items-top pt-3 me-5">
+                <div class="celebration-info-content bg-white scroll-vertical width-not-found">
+                    <div class="d-flex flex-column align-items-center justify-content-center  w-100 h-100 ">
+                        <img src="../../../../../assets/v3/icons/icon-indicador-activas.png" height="70" width="70"
+                            alt="Celebraciones">
+                        <h2>No hay celebraciones esta semana</h2>
+                        <p>Continúa realizando otras actividades con tu grupo personal</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>

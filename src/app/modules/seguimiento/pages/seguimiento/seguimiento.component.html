@@ -1,0 +1,82 @@
+@let auxListCamp = this.campaginsChunksCompleteervice.getCampaigns$ | async;
+<app-layout-sidebar [inBread]="bread" inLayout="camp" [inShowSticky]="isShowTabs() && auxListCamp?.length! > 1">
+
+  <ng-container aside>
+    <section class="info">
+      <section class="info-camp info-camp-mobi">
+        @if (!lastUpdateService.lastUpdateHora) {
+        <div class="skel-regular" style="--skel-width: 182px"></div>
+        }@else {
+        <span class="info-camp-sem">{{ homeService.campaign }} - {{ homeService.week }}</span>
+          @if(lastUpdateService.showLastUpdate) {
+            <span class="info-camp-date">{{ "grupoPersonal.updateAt" | translate }} {{ lastUpdateService.lastUpdateHora }}</span>
+          }
+        }
+      </section>
+      <section class="info-head d-flex justify-content-between align-items-center">
+        <h1 class="info-head-title">{{ "seguimiento.title" | translate }}</h1>
+        @if (detalleService.detail?.mainStart >= 70) {
+          <dreampar-mobile
+            [datosPar]="seguimientoService.seguimientoData"
+            [camp]="homeService.campaign"
+            [sale]="detalleService.detail"
+            [week]="week()"
+            [loading]="loadingDream()"
+          />
+        }
+      </section>
+      <section class="info-camp info-camp-desk">
+        @if (!lastUpdateService.lastUpdateHora) {
+        <div class="skel-bold" style="--skel-width: 100%"></div>
+        }@else {
+        <span class="info-camp-sem">{{ homeService.campaign }} - {{ homeService.week }}</span>
+        @if(lastUpdateService.showLastUpdate) {
+          <span class="info-camp-date">{{ "grupoPersonal.updateAt" | translate }} {{ lastUpdateService.lastUpdateHora }}</span>
+        }
+        }
+      </section>
+    </section>
+
+    @if (!isShowTabs()) {
+      <section class="tabs_aside">
+        <ul>
+          @for (item of auxListCamp; track $index) {
+            <li
+              [ngClass]="{ active: item.key == currentClickCampaign }"
+              (click)="ngChangeCampaign(item)"
+            >
+              <span class="tabs_aside_title">{{
+                item.displayName?.replace("C0", "C").replace("C", "Campaña ")
+              }}</span>
+              <app-icon name="chevron" class="tabs_aside_icon" />
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (detalleService.detail?.mainStart >= 70) {
+      <dreampar
+        [data]="seguimientoService.seguimientoData"
+        [camp]="homeService.campaign"
+        [sale]="detalleService.detail"
+        [week]="week()"
+        [loading]="loadingDream()"
+      />
+    }
+  </ng-container>
+
+  <ng-container main>
+    <router-outlet [routerOutletData]="sendDataConsultoraDetalle()" />
+    <!-- <app-consultora-detalle
+      [code]="this.authService.getUserCode()"
+      [rank]="this.profileService.userData.Rank"
+      [title]="this.profileService.userData.TitleCode"
+      [statusRank]="this.profileService.userData.StatusRank"
+      [from]="'seguimiento'"
+      [week]="homeService.week"
+      [isUrlCamp]="true"
+      [inShowTabs]="isShowTabs()"
+    ></app-consultora-detalle> -->
+  </ng-container>
+</app-layout-sidebar>

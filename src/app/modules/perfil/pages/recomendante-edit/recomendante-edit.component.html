@@ -1,0 +1,161 @@
+<ng-template #messageSaveCorrect>
+    <div class="toast-message">
+        <img src="../../../../../assets/v3/icons/icon-check.svg" />
+        <span class="toast-text">
+            {{ 'profile.sponsor.change.messageSaveCorrect' | translate }}
+        </span>
+        <div (click)="ngCloseMessage()" class="toast-close"> <i class="icon-close"></i> </div>
+    </div>
+</ng-template>
+<ng-template #messageSaveIncorrect>
+    <div class="toast-message">
+        <img src="../../../../../assets/v3/icons/icon-close-red.svg" />
+        <span class="toast-text">
+            {{ 'profile.sponsor.change.messageSaveIncorrect' | translate }}
+        </span>
+        <div (click)="ngCloseMessage()" class="toast-close"> <i class="icon-close"></i> </div>
+    </div>
+</ng-template>
+<!-- style="border-top: 1px solid #E8E8E9;" -->
+<div class="header-page mob">
+    <div class="container ">
+        <div class="d-flex mb-16 align-items-center" style="width: 106px;" (click)="ngBackProfile()">
+            <div class="d-flex gap-2 cursor-pointer">
+                <span class=" cap bold ">
+                    <img loading="lazy" _ngcontent-ink-c39="" alt="" src="../../../../assets/v2/icons/chevron-left.svg">
+                </span>
+                <div class="s-16  bold" style="display: contents;">Regresar</div>
+            </div>
+        </div>
+        <div>
+            <h1 class="s-24 mb-0 cap bold">{{ 'profile.sponsor.change.title' | translate }}</h1>
+        </div>
+    </div>
+</div>
+<div class="content-area ggp-v2 perfil ggp-v3 home pb-4">
+    <div class="maya-container pb-4">
+        <div class="desk">
+            <div class="bread-crumb d-flex g-12 mb-24">
+                <img src="../../../../../assets/v3/icons/icon-home-fill.svg" />
+                <img src="../../../../../assets/v3/icons/icon-small-chevron.svg" />
+                <div class="s-14 ">
+                    <a href="/#/perfil" class="black">Ver Perfil</a>
+                </div>
+                <img src="../../../../../assets/v3/icons/icon-small-chevron.svg" />
+                <div class="s-14 bold">
+                    Recomendante
+                </div>
+            </div>
+        </div>
+        <div class="edit-wrapper">
+            <div>
+                <div class="position-relative pr-top-1">
+
+                    <div class="desk">
+                        <h1 class="s-18 mb-24 cap bold">{{ 'profile.sponsor.change.title' | translate }}</h1>
+                    </div>
+                    <form [formGroup]="formData" autocomplete="off">
+                        <div class="form-field row">
+                            <div >
+                                <div class="s-18 mb-16 bold">{{ 'profile.sponsor.change.actual' | translate }}</div>
+
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-floating mb-24  ">
+                                            <input class="form-control color-disabled" id="y" formControlName="code" />
+                                            <label class="placehold" for="code">{{ 'profile.sponsor.change.code' |
+                                                translate
+                                                }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-floating mb-24  ">
+                                            <input class="form-control color-disabled" id="name"
+                                                formControlName="name" />
+                                            <label class="placehold" for="name">{{ 'profile.sponsor.change.name' |
+                                                translate
+                                                }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12" style="position: relative;">
+                                <div class="s-18 mb-16 bold">{{ 'profile.sponsor.change.new' | translate }}</div>
+                                <div class="row">
+
+                                    <div class="col-12 col-md-6">
+                                        <div class="mb-24">
+                                            <div class="form-field"
+                                                [ngClass]="{ error: isInvalidCode || isInvalidSponsor, ok: isValidCode }">
+                                                <input type="text" class="form-control" class="form-control "
+                                                    id="newCode" required formControlName="newCode" />
+                                                <label class="placehold" for="newCode" i18n>{{
+                                                    'profile.sponsor.change.code'
+                                                    |
+                                                    translate }}</label>
+                                                <div class="icon-validated">
+                                                    <img *ngIf="isInvalidCode || isInvalidSponsor"
+                                                        src="../../../../../assets/v3/icons/icon-close-red.svg" />
+                                                    <img *ngIf="isValidCode"
+                                                        src="../../../../../assets/v3/icons/icon-check.svg" />
+                                                </div>
+                                            </div>
+                                            <div class="error-text mt-1"
+                                                [ngStyle]="{ display: isInvalidCode || isInvalidSponsor ? 'block' : 'none' }">
+                                                <span *ngIf="isInvalidCode" class="error-text">
+                                                    {{ 'profile.sponsor.change.messageCodeInvalid' | translate }}
+                                                </span>
+                                                <span *ngIf="isInvalidSponsor" class="error-text">
+                                                    {{ 'profile.sponsor.change.messageSponsorInvalid' | translate }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div *ngIf="isValidatingSponsor" class="sponsor-skeleton-wrapper mb-24">
+                                            <div class="sponsor-skeleton-card">
+                                                <div class="skeleton-label"></div>
+                                                <div class="skeleton-text"></div>
+                                            </div>
+                                            <div class="skeleton-trash"></div>
+                                        </div>
+
+                                        <div class="col-12 col-md-12"
+                                            *ngIf="newSponsorName!= '' || isInvalidSponsor">
+                                            <div class="d-flex align-items-center g-12 mb-24">
+                                                <div class="flex-fill form-floating ">
+                                                    <input class="form-control color-disabled" id="name"
+                                                        formControlName="newName" />
+                                                    <label class="placehold" for="name">{{ 'profile.sponsor.change.name'
+                                                        |
+                                                        translate }}</label>
+                                                </div>
+                                                <a href="#" (click)="ngClear($event)">
+                                                    <img src="../../../../../assets/v3/icons/icon-delete.svg" />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                        <button id="login-button" (click)="ngValidateChange(messageSaveCorrect, messageSaveIncorrect)"
+                            [disabled]="this.formData.invalid || IS_LOADER || isInvalidCode || isInvalidSponsor"
+                            type="submit"
+                            [class.disabled]="formData.invalid || IS_LOADER || isInvalidCode || isInvalidSponsor"
+                            class="btn-v2 primary btn-primary medium submit">
+                            <span *ngIf="IS_LOADER" class="spinner-grow spinner-grow-sm" aria-hidden="false"></span>
+                            {{ isValidCode ? ('profile.sponsor.change.textButtonSave' | translate) :
+                            ('profile.sponsor.change.textButtonValidate' | translate) }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<app-toasts aria-live="polite" aria-atomic="true"></app-toasts>

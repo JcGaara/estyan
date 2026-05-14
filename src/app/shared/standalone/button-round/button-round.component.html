@@ -1,0 +1,18 @@
+<button [class]="type()" [type]="typeBtn()" [ngClass]="{ 'no-text': iconOne() }" [style.--padX]="padX()" [style.--padY]="padY()" [style.--textSize]="textSize()"
+  (click)="accion.emit()" [class.load]="loading()" [class.pointer]="inPointerNone()" [disabled]="inDisabled()">
+
+  @if (loading()) {
+  <app-icon [name]="'spinner-lg'" [loading]="true" [size]="20"/>
+  } @else {
+  @if (icon()) {
+  <img [src]="icon()" alt="" />
+  } @else if(iconName()){
+  <app-icon [name]="iconName()" />
+  }
+
+  @if (text()) {
+  <span class="text">{{ text() }}</span>
+  }
+  }
+
+</button>

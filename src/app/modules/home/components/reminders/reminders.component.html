@@ -1,0 +1,41 @@
+<div id="reminders"  *ngIf="homeService.dataReminders.length>0">
+<div  class="card radius-16 remiders" *ngIf="homeService.dataReminders.length>0">
+    
+    <h5 class="mb-16 s-16 bold">{{ 'home.reminders.title' | translate }}</h5>
+    <div>
+        <div class="card reminder mb-16" [hidden]="item.wasContacted"
+            *ngFor="let item of homeService.dataReminders">
+            
+            <div class="flex-swv" >
+                <div *ngIf="item.message.cardType==7" class="overflow-hidden">
+                    
+                    <div class="cap bold mb-8 text-truncate w-100" >{{ item.name?.toLowerCase() }}</div>
+                    <div class="flex-vb">
+                         <img loading="lazy" src="../../../../../assets/v2/icons/union.svg"  alt="">
+                        <div class="date s-12">{{getBirth(item.message.birthday)}}</div>
+                    </div>
+
+                </div>
+                <div *ngIf="item.message.cardType==8" class="overflow-hidden">
+                    <div class="cap bold mb-8 text-truncate w-100" >{{ item.name?.toLowerCase() }}</div>
+                    <div class="flex-vb">
+                         <img loading="lazy" src="../../../../../assets/v2/icons/statistics.svg"  alt="">
+                        <div class="date s-12">{{ 'home.reminders.statisticsLabel' | translate: {previousTitleCode:
+                            item.status.previousStatusTitleCode, titleCode: item.status.titleCode } }}</div>
+                    </div>
+                </div>
+                <div>
+                <app-icono-reminders [titleCode]="item.status.titleCode" [status]="item.status.statusTitleRank"
+                    [rank]="item.status.titleRank" [wasContacted]="item.wasContacted" [code]="item.code"
+                    [phone]="item.phone" [gender]="item.gender" [firstName]="item.firstName"   [name]="item.name?.toLowerCase()" [knownAs]="item.knownAs"
+                    [cardType]="item.message.cardType" (contacted)="onContacted()"></app-icono-reminders>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+
+</div>
+ 
+</div>

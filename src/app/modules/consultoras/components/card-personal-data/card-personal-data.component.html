@@ -1,0 +1,62 @@
+<div class="data">
+  <div class="data-back" (click)="onBack.emit()">
+    <div class="data-back-img">
+      <img src="assets/v2/icons/icon-chevron-left.svg" alt="back" />
+    </div>
+    <p class="data-back-text">{{ "backLink.title" | translate }}</p>
+  </div>
+  <section class="data-head">
+    <section class="data-head-camp">
+      @if (!inLastUpdate()) {
+      <div class="skel-bold" style="--skel-width: 129px;"></div>
+      } @else {
+      <span class="data-head-camp-sem">{{ homeService.campaign }} - {{ homeService.week }}</span>
+      @if(inShowLastUpdate()) {
+        <span class="data-head-camp-date">{{ "grupoPersonal.updateAt" | translate }} {{ inLastUpdate() }}</span>
+      }
+      }
+    </section>
+    <section class="data-head-info">
+      <section class="data-head-info-avatar">
+        @if (this.inDataDetailShort()?.titleCode) {
+        @let auxAvatar = this.inDataDetailShort()?.titleCode.toLowerCase() + '-' +
+        (this.inDataDetailShort()?.gender==='1'?'male':'female') + '.svg';
+        <app-avatar [inTitle]="this.inDataDetailShort()?.titleCode" [inAvatar]="auxAvatar"
+          [inColor]="inIsIncorporable() ? 'morado' : this.inDataDetailShort()?.color" />
+        }@else {
+          <div class="skel-bold-circle" style="--skel-height: 52px;"></div>
+        }
+        <section class="data-head-info-avatar-data">
+          @if (getNameValue()) {
+          <p class="data-head-info-avatar-data-name">{{getNameValue()}}</p>
+          }
+          @else {
+          <div class="skel-bold" style="--skel-width: 71px; margin: 6px 0px;"></div>
+          }
+          @if(getCodeValue()) {
+            <p class="data-head-info-avatar-data-code">{{ "home.bubbles.datosPersonales.code" | translate }}:
+              {{getCodeValue()}}</p>
+          }@else {
+            <div class="skel-bold" style="--skel-width: 87px; margin: 6px 0px;"></div>
+          }
+        </section>
+      </section>
+      <section class="data-head-info-cta">
+        <section class="data-head-info-cta-btns">
+          <ynb-button-round [text]="'WhatsApp'" [icon]="'assets/v3/icons/whatsapp.svg'" [full]="true"
+            (accion)="btnSendWhatsApp()"></ynb-button-round>
+          <ynb-button-round [text]="'LLamar'" [icon]="'assets/v3/icons/call.svg'" [full]="true"
+            (accion)="btnSendCall()"></ynb-button-round>
+        </section>
+        @if (inDataDetail()?.rangePlacement > 1 && !inIsIncorporable()) {
+        <section class="data-head-info-cta-link">
+          <app-download-link [inLabel]="'Descargar estructura'" (onDownload)="btnModalDownload()" />
+        </section>
+        }
+      </section>
+    </section>
+  </section>
+  <section class="data-main">
+    <ynb-personal-data [mobile]="inDataDetailShort().mobile" [inData]="inIsIncorporable() ? inDataDetailShort() : inDataDetail()" />
+  </section>
+</div>

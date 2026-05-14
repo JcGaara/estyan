@@ -1,0 +1,65 @@
+.badge {
+    width: 57px !important;
+    padding: 2px 12px 2px 12px !important;
+    > .role{
+        font-size: 12px !important;
+    }
+}
+
+.msg{
+    align-items: center !important;
+}
+.ggp-v3.content-area .header {
+    padding: 48px 96px;
+    border-radius: 0px 0px 60px 60px !important;
+}
+
+.ggp-v3 .accordion .accordion-item:not(:first-of-type) {
+    border:0;
+}
+
+
+.ggp-v3.content-area .body {
+    margin-top: -25px;
+    
+}
+
+.ggp-v3 .accordion .card:last-child {
+    margin-bottom: 32px !important;
+}
+
+
+.ggp-v3 .accordion .card p{
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.ggp-v2 .accordion-body {
+    padding: 24px 0 0 0px;
+}
+
+
+.ggp-v3 .not-found{
+    display: table;
+    text-align: center;
+    margin: auto;
+    width: 240px;
+    padding-top: 32px;
+}
+
+.card{
+    padding: 16px;
+}
+
+.card button{
+    padding: 0 !important;
+}
+
+@media only screen and (max-width: 1023px) {
+
+    .ggp-v3.content-area .header {
+        padding: 32px 0 51px 0;
+        border-radius: 0px 0px 60px 60px !important;
+    }
+
+}

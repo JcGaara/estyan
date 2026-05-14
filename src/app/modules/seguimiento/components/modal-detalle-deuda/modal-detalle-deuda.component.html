@@ -1,0 +1,102 @@
+<div class="modal-detalle-deuda">
+  <div class="modal-header  ggp-v2">
+
+    <div class="flex-sw mb2-4">
+      <div>
+
+        <div class="flex-vc">
+          <img *ngIf="item?.orderTypeCode!='PCF' && item?.orderTypeCode!='PCFE'" width="20" src="../../../../../assets/v2/icons/icon-bag.svg" />
+          <img *ngIf="item?.orderTypeCode=='PCF' || item?.orderTypeCode=='PCFE'" width="20" src="../../../../../assets/v2/icons/icon-truck.svg" />
+          <span class="bold s-16">{{item?.orderTypeDescription}}</span>
+        </div>
+
+      </div>
+      <div class="s-16">
+        #{{item?.salesOrderCode}}
+      </div>
+    </div>
+    <div>
+      <div *ngIf="!item?.flgCancelDebt" class="s-20 bold">{{this.amountFormat(item?.currencySymbol??"",(item?.personalDebt ?? 0))}}
+      </div>
+      <div *ngIf="item?.flgCancelDebt" class="s-20 bold">
+        <div class="flex-vl">
+          <img width="24" src="../../../../../assets/v2/icons/icon-check.svg" />
+          <span>Pagado</span>
+        </div>
+      </div>
+    </div>
+    <div class="mb-8">
+      <hr />
+    </div>
+    <div class="flex-sw s-16 mb2-4">
+      <div class="s-16">Deuda en: </div>
+      <div  class="s-16"> {{item?.salesOrderCreationDate | date:"dd/MM/yyyy"}} -
+        {{transformSalesOrderCampaign(item?.salesOrderCampaign??"")}}</div>
+    </div>
+    <div class="flex-sw s-16 mb2-4">
+      <div  class="s-16">Monto original: </div>
+      <div  class="s-16">{{amountFormat(item?.currencySymbol??"",item?.personalDebtOriginalAmount??0)}}</div>
+    </div>
+    <div *ngIf="(item?.debtEnd ?? 0) > 0" class="flex-sw s-16 ">
+      <div class="s-16">Vence en: </div>
+      <div class="s-16">{{item?.debtEnd ?? 0}} días</div>
+    </div>
+    <div *ngIf="item?.debtEnd == 0" class="flex-sw s-16 ">
+      <div class="s-16">Vence: </div>
+      <div class="s-16">Hoy</div>
+    </div>
+    <div *ngIf="(item?.debtEnd ?? 0) < -1" class="flex-sw s-16 ">
+      <div>
+        <div class="flex-vc g-4  s-16 crimson-40" >
+          
+          <span  class="s-16"> Vencido:</span>
+        </div>
+      </div>
+      <div  class="s-16">{{(item?.debtEnd ?? 0) * -1 }} días</div>
+    </div>
+    <div *ngIf="(item?.debtEnd ?? 0) == -1" class="flex-sw s-16 ">
+      <div>
+        <div class="flex-vc g-4  s-16 crimson-40" >
+          
+          <span  class="s-16"> Vencido:</span>
+        </div>
+      </div>
+      <div  class="s-16">{{(item?.debtEnd ?? 0) * -1 }} día</div>
+    </div>
+  </div>
+  <div class="modal-body ggp-v2">
+    <div class="flex-sw mb-16">
+      <div class="flex-vc g-8">
+        <img width="24px" src="../../../../../assets/v2/icons/icon-cart.svg" />
+        <span  class="s-16">Capital</span>
+      </div>
+      <div class="s-16">
+        {{amountFormat(item?.currencySymbol ?? "",this.detalleService.debtsDetail?.capital ?? 0 )}}
+      </div>
+    </div>
+
+    <div *ngFor="let payment of this.detalleService.debtsDetail?.payments ?? [] index as i">
+      <div class="flex-sw mb-16" >
+        <div class="flex-vc g-8">
+          <img width="24px" src="../../../../../assets/v2/icons/icon-check.svg" />
+          <span class="s-16">Pago ({{payment?.paymentRegisterDate | date:"dd/MM/yyyy" }})</span>
+          
+        </div>
+        <div class="s-16">
+          {{amountFormat(item?.currencySymbol??"",payment?.applicationPaymentAmount??0)}}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-sw">
+      <div class="flex-vc g-8">
+        <img width="24px" src="../../../../../assets/v2/icons/icon-alert-crimson-40.svg" />
+        <span  class="s-16">Intereses y gastos</span>
+      </div>
+      <div class="s-16">
+        {{amountFormat(item?.currencySymbol ?? "",this.detalleService.debtsDetail?.interestExpenses ?? 0 )}}
+      </div>
+    </div>
+
+  </div>
+</div>

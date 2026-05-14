@@ -1,0 +1,30 @@
+<div class="modal-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+</div>
+<div class="modal-body">
+    <h6 class="text-center mb-24">{{'seguimiento.termsModal.title' | translate }}</h6>
+    <p class="mb-8 s-16">{{'seguimiento.termsModal.subTitle' | translate }}</p>
+
+
+    <div class="calc-rate flex-vc mb-16">
+        <div>
+            <div class="s-12">
+                {{'seguimiento.termsModal.formula.dividend' | translate }}
+            </div>
+            <hr>
+            <div class="s-12">
+                {{'seguimiento.termsModal.formula.divider' | translate }}
+            </div>
+        </div>
+        <div>
+            {{'seguimiento.termsModal.formula.result' | translate }}
+        </div>
+
+    </div>
+
+
+    <p class="mb-24">
+        {{'seguimiento.termsModal.footerTitle' | translate }}
+    </p>
+
+</div>

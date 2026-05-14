@@ -1,0 +1,78 @@
+<div class="sectionCarousel">
+    <div class="bold" *ngIf="!isLoading && data.length == 0">
+        {{ "home.cards.notFound" | translate }}
+    </div>
+    <div class="bold" *ngIf="isLoading">
+         {{ "home.cards.loading" | translate }}
+    </div>
+    <div class="card-consultant {{item.status.color.toLowerCase()}}" *ngFor="let item of data; trackBy: trackByFn">
+
+        <div class="flex-sw" (click)="DetalleConsultora($event, item)">
+            <div class="content w-100">
+                <div class="cardText d-flex justify-content-between mb-8">
+                    <p class="s-18 bold" ngbTooltip="{{HomeService.getFullName(item) }}" triggers="click"
+                        [autoClose]="'inside'">{{HomeService.getFullName(item) }}</p>
+                    <span  *ngIf="this.authService.getUserCode()!=item.code" class="badge  {{item.status.color.toLowerCase()}} ">{{item.status.titleCode}}</span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="s-14 mb-1">{{ 'home.cards.inactives.inactiveCampaignLabel' | translate }}
+                            {{item.message.inactiveCamp}}</p>
+                        <p *ngIf=" item.isShowCrediStatus>0 && item.alertCreditStatusTitle" class="s-14 mb-16">{{
+                            'home.cards.inactives.creditStatus' | translate }}
+                            : <span class="bold">{{item.creditStatus}}</span></p>
+                    </div>
+                    <div class="actions pe-2">
+                        <div class="show-more"  *ngIf="this.authService.getUserCode()!=item.code">
+                            <img loading="lazy" class="contenedorModal-imgSvg"
+                                src="../../../../../assets/v2/icons/chevron-right.svg" alt />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: left;" *ngIf="item.aletType == 'INFORMATIVO' || item.alertCreditStatusTitle">
+            <div *ngIf="item.aletType == 'INFORMATIVO' && !item.alertCreditStatusTitle "
+                class="alert info iconalert mb-20">
+                {{ 'home.cards.inactives.alert.informative' | translate }} {{item.status.statusTitleCode}}
+            </div>
+            <div *ngIf="item.alertCreditStatusTitle"
+                class="alert info {{(item.alertCreditStatusTitle==NOT_ALERT_ORDER?'close close-background':'iconalert')}} mb-20">
+                <div>
+                    <span class="bold">{{item.alertCreditStatusTitle}}
+                    </span><span>{{item.alertCreditStatusBody}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="this.authService.getUserCode()!=item.code">
+
+            <div class="actions-contact" *ngIf="item.wasContacted == false ">
+                <div class="share">
+
+                    <a href="#" 
+                        class="btn-v2 large terciary icon whatsapp bold"
+                        (click)="sendEventContactarWhatsApp($event, item)"><span>WhatsApp</span></a>
+                </div>
+                <div >
+                    <a href="#" class="btn-v2 large terciary icon phone inline circle"
+                        (click)="sendEventContactarCall($event, item)">
+                       
+                    </a>
+                </div>
+                <div >
+                    <a href="#" class="btn-v2 large terciary icon copy inline circle" 
+                        (click)="sendEventContactarCopy($event, item)"></a>
+                </div>
+            </div>
+ 
+
+            <div *ngIf="item.wasContacted == true ">
+                <a href="#" class="btn-v2 large terciary icon check" (click)="sendEventVolverContactar($event, item)">
+                    Volver a
+                    Contactar</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,211 @@
+
+
+
+:host ::ng-deep {
+
+    .indicadores-card .owl-theme .owl-dots .owl-dot.active span, .ggp-v3  .indicadores-card .owl-theme .owl-dots .owl-dot:hover span {
+        background: var(--Brand-Yanbal, #FFB049);
+    }
+    
+    .indicadores-card .owl-theme .owl-dots .owl-dot.active span, .ggp-v3   .indicadores-card .owl-theme .owl-dots .owl-dot:hover span {
+        width: 40px;
+        height: 4px;
+        background: var(--Brand-Yanbal, #FFB049);
+        border-radius: 24px;
+        border: 1px solid var(--Brand-Yanbal, #FFB049);
+    }
+/*
+    .indicadores-card .owl-theme .owl-dots .owl-dot.active span, .indicadores-card .owl-theme .owl-dots .owl-dot:hover span {
+        background: var(--Brand-Yanbal, #FFB049);
+        width: 40px;
+        height: 4px;
+        border: 1px solid var(--Brand-Yanbal, #FFB049);
+    
+    }*/
+
+
+    .desktop-mode-width {
+        max-width: 100% !important;
+    }
+
+    .indicadores-card {
+        background-image: url('../../../../../assets/v3/images/bg-indicadores.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 24px;
+        border-radius: 16px;
+        position:relative;
+        .color-white {
+            color: white;
+        }
+
+        .indicadores-card-label-info {
+            font-size: 12px;
+            background-color: #FBCFCD;
+            border-radius: 8px;
+            padding-left: 12px;
+            padding-right: 4px;
+        }
+
+        .indicadores-card-label-info small{
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .indicadores-card-item {
+            padding: 8px 12px 4px 12px;
+            display: grid;
+            grid-template-columns: 35px 1fr 16px;
+            gap:8px;
+            margin-bottom: 8px;
+           position: relative;
+           transition: all 0.3s ease-in-out;
+           transform-origin: center;
+        }
+        @media(hover: hover){
+        .indicadores-card-item:hover{
+            transform: scale(1.03) translateY(-0.20rem);
+        }
+        }
+        .indicadores-card-item.alert {
+            stroke-width: 1.5;
+            // border: 1.5px solid rgba(176, 43, 37, 1);
+        }
+
+
+        .indicadores-card-item.alert .value.bold {
+            background: var(--color-error-bg);
+            border-radius: 4px;
+            color: var(--color-error-text);
+            padding: 0 4px;
+            display: table;
+        }
+
+        .mobile-mode {
+            
+
+            .indicadores-card-item {
+                background: white;
+                border-radius: 8px;
+                
+            }
+        }
+
+        .desktop-mode {
+            .indicadores-card-item {
+                background: white;
+                border-radius: 8px;
+               
+            }
+        }
+
+
+        .indicadores-card-item-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-size: 35px 35px;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .indicadores-card-item:hover .indicadores-card-item-icon{
+        transform: scale(1.1);
+        }
+
+        .icon-chevron-right-orange{
+        transition: all 0.3s ease-in-out;
+        }
+        .indicadores-card-item:hover .icon-chevron-right-orange{
+            transform: translateX(0.25rem);
+        }
+
+
+
+        .item-icon-money {
+            background-image: url('../../../../../assets/v3/icons/icon-indicador-money.png');
+        }
+
+
+        .item-icon-venta-total {
+            background-image: url('../../../../../assets/v3/icons/icon-venta-total.png');
+        }
+
+        .item-icon-activas {
+            background-image: url('/cards/activas.png');
+        }
+
+        .item-icon-primer-pedido {
+            background-image: url('../../../../../assets/v3/icons/icon-primer-pedido.png');
+        }
+
+
+        .item-icon-morosidad {
+            background-image: url('../../../../../assets/v3/icons/icon-indice-morosidad.png');
+        }
+
+
+
+        .item-icon-credito-yambal {
+            background-image: url('../../../../../assets/v3/icons/icon-credito-yambal.png');
+        }
+
+        .item-icon-cuadrante {
+            background-image: url('../../../../../assets/v3/icons/icon-cuadrante-v2.png');
+        }
+
+        .item-icon-deuda-total {
+            background-image: url('../../../../../assets/v3/icons/icon-deuda-total.png');
+        }
+    }
+
+
+    @media only screen and (max-width: 1023px) {
+        .indicadores-card .wrap-carrousel{
+            margin-left: 0;
+            margin-right: 0;
+            margin-top:0;
+            padding-left: 0;
+            padding-right: 0;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .indicadores-card .wrap-carrousel .owl-carousel .owl-stage-outer
+        {
+            overflow: hidden;
+            padding: 5px 5px 0 5px;
+            margin-left: -5px;
+            margin-right: -5px;
+            
+        }
+
+        .indicadores-card  .wrap-carrousel .owl-dots {
+            padding-top: 12px;
+        }
+
+        .indicadores-card    .indicadores-card-item {
+            margin-bottom: 0;
+        }
+    
+    
+      }
+
+    .tooltip-content{
+        color:#fff;
+        padding: 8px 0;
+    }
+
+    .indicadores-card-label-info .badge{
+        cursor: pointer;
+        margin: 8px;
+}
+
+    .tooltip-inner{
+        transform: translate(-40%, 0);
+        opacity: 1;
+    }
+
+    
+}

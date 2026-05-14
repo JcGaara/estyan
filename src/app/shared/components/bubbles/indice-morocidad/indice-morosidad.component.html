@@ -1,0 +1,308 @@
+<div class="mb-24">
+  <app-bubble-group-template
+    [Titulo]="'home.bubbles.indiceMorosidad.title' | translate"
+    [title]="'home.bubbles.indiceMorosidad.title' | translate"
+    SubTitulo=""
+    (onToggle)="toggle($event)"
+    [showHeaderOld]="false"
+    (onOpen)="open()"
+    [titleIcon]="'morosidad'"
+    [TagComponent]="this.tagComponent"
+  >
+    <ng-container headerRigth>
+      @if (showBadge()) {
+        <ynb-badge [text]="(imPercentage | number: '1.2-2') + '%'" [theme]="imBadge"></ynb-badge>
+      } @else {
+        <span class="demi modal-im" (click)="OpenModalIsIM($event)">{{"home.bubbles.indiceMorosidad.link" | translate}}</span>
+      }
+    </ng-container>
+
+    <ng-container body>
+      <section class="morosidad">
+        <section class="morosidad-divider"></section>
+        <section [ngClass]="{ notCAMP: campaign.flagCampaign != 'current' }">
+          @if (campaign.flagCampaign != "current") {
+            <img class="morosidad-img" src="/images/morosidad.png" alt="" />
+          }
+          <div
+            class="wrapper cobro"
+            [ngClass]="{ 'd-line': campaign.flagCampaign != 'current' }"
+          >
+            <!-- IM RIESGO -->
+            <div
+              class="im_mobile"
+              [ngClass]="{ 'd-line': campaign.flagCampaign != 'current' }"
+            >
+              <div>
+                <div class="label book">
+                  {{ "home.bubbles.indiceMorosidad."+imLabel | translate }}
+                </div>
+                <span class="{{imLabel}} demi">{{ imPercentage | number: "1.2-2" }}%</span>
+              </div>
+              <div class="isIM modal-im demi" (click)="OpenModalIsIM($event)">
+                {{  "home.bubbles.indiceMorosidad.link" | translate }}
+              </div>
+            </div>
+            <!-- DEUDA GP -->
+            @if (campaign.flagCampaign == "current") {
+              <div class="deuda_gp">
+                <div class="label book">
+                  {{ "home.bubbles.indiceMorosidad.labelDeuda" | translate }}:
+                </div>
+                <span class="deuda_gp_monto demi">{{
+                  utils.formatAmount(
+                    detalleService.debtsPayments?.grupal?.totalDebtGp
+                  )
+                }}</span>
+              </div>
+              <!-- DEUDORAS -->
+              <div class="deudoras">
+                <button class="demi" (click)="eventClickVerDeudoras()">
+                  Contactar deudoras ({{ cards()?.debtorsExpireWeekQty }})
+                </button>
+              </div>
+            }
+          </div>
+          @if (campaign.flagCampaign == "current") {
+            @if (this.week() == 'S1') {
+              @switch (true) {
+                @case (imPercentage < maxImSano) {
+                  <ynb-notification
+                    theme="success"
+                    font="14px"
+                    icon="check"
+                    iconColor="#1D6368"
+                    [text]="
+                      '<b>Felicitaciones</b><br>' +
+                      'tienes un estado de IM Saludable'
+                    "
+                  ></ynb-notification>
+                }
+                @case (imPercentage >= minImAlto && imPercentage <= maxImAlto && getMinimumToPayForHealthyIM() > 0) {
+                  <ynb-notification
+                    theme="info"
+                    icon="circle"
+                    font="14px"
+                    iconColor="#0155A3"
+                    [text]="
+                      'Tu grupo necesita pagar ' +
+                      utils.formatAmount(getMinimumToPayForHealthyIM()) +
+                      ' para lograr un IM Saludable.'
+                    "
+                  ></ynb-notification>
+                }
+                @case (imPercentage > minImNoCobro && getMinimumToPayForControlledIM() > 0) {
+                  <ynb-notification
+                    theme="info"
+                    font="14px"
+                    icon="circle"
+                    iconColor="#0155A3"
+                    [text]="
+                      'Tu GP necesita pagar ' +
+                      utils.formatAmount(getMinimumToPayForControlledIM()) +
+                      ' para lograr un IM ' + minImNoCobro +'%.'
+                    "
+                  ></ynb-notification>
+                }
+              }
+            } @else {
+              @switch (true) {
+                @case (imPercentage < maxImSano) {
+                  <ynb-notification
+                    theme="success"
+                    icon="check"
+                    font="14px"
+                    iconColor="#1D6368"
+                    [text]="
+                      '<b>Felicitaciones</b><br>' +
+                      'tienes un estado de IM Saludable'
+                    "
+                  ></ynb-notification>
+                }
+                @case (imPercentage >= minImAlto && imPercentage <= maxImAlto && getMinimumToPayForHealthyIM() > 0) {
+                  <ynb-notification
+                    theme="warning"
+                    icon="triangle"
+                    font="14px"
+                    iconColor="#F96F07"
+                    [text]="
+                      'Tu grupo necesita pagar ' +
+                      utils.formatAmount(getMinimumToPayForHealthyIM()) +
+                      ' para lograr un IM Saludable.'
+                    "
+                  ></ynb-notification>
+                }
+                @case (imPercentage > minImNoCobro && getMinimumToPayForControlledIM() > 0) {
+                  <ynb-notification
+                    theme="danger"
+                    icon="triangle"
+                    font="14px"
+                    iconColor="#B02B25"
+                    [text]="
+                      'Tu GP necesita pagar ' +
+                      utils.formatAmount(getMinimumToPayForControlledIM()) +
+                      ' para lograr un IM ' + minImNoCobro +'%.'
+                    "
+                  ></ynb-notification>
+                }
+              }
+            }
+
+            <div class="deudoras_mobile">
+              <button class="demi" (click)="eventClickVerDeudoras()">
+                Contactar deudoras ({{ cards()?.debtorsExpireWeekQty }})
+              </button>
+            </div>
+
+            @if(showReport()) {
+            <section class="morosidad-report">
+              <p class="morosidad-report-title" [innerHTML]="'home.bubbles.indiceMorosidad.mejoraTuIm' | translate"></p>
+              <app-go-report [labelHTML]="'home.bubbles.indiceMorosidad.reportCalculadora' | translate" [originComponent]="originComponentIm()" (onShowReport)="inOnShowReport.set($event)"/>
+            </section>
+
+            <section class="morosidad-report">
+              <p class="morosidad-report-title">{{'home.bubbles.indiceMorosidad.revisaEstadoDeuda' | translate}}</p>
+              <app-go-report [labelHTML]="'home.bubbles.indiceMorosidad.reportEstadoDeuda' | translate" [originComponent]="originComponentDeuda2()" (onShowReport)="inOnShowReport.set($event)"/>
+            </section>
+            }
+          }
+        </section>
+        <!-- FOOTER -->
+        @if (campaign.flagCampaign == "current") {
+          <section class="content_deuda">
+            <div class="wrapper deuda">
+              <div class="part-">
+                <div class="mi-deuda">
+                  <div class="label book">Mi deuda:</div>
+                  <span class="m-md-2 m-0 demi">{{
+                    utils.formatAmount(totalDebtFormatted, true, true)
+                  }}</span>
+                </div>
+                @if(personalVencidas().length) {
+                  <ynb-badge
+                    theme="danger_border"
+                    [text]="`${personalVencidas().length} ${personalVencidas().length > 1 ? 'cuotas vencidas' : 'cuota vencida'} `"
+                  ></ynb-badge>
+                }
+              </div>
+              <div class="content-icon">
+              <app-icon
+                class="morosidad-chevron"
+                name="chevron-circle"
+                [size]="28"
+                (click)="viewDebts()"
+              />
+              </div>
+            </div>
+          </section>
+        }
+      </section>
+
+      <!-- OLD -->
+      <!-- <div class="card-im mb-16">
+        <div class="card-im-header">
+          <div class="s-12">
+            {{ "home.bubbles.indiceMorosidad." + this.imLabel | translate }}
+          </div>
+          <div class="mb-12">
+            <span class="s-20 bold" [class]="rangeColor"
+              >{{
+                this.detalleService?.detail?.im * 100
+                  | number: "1.2-2" : this.getLocaleID()
+              }}%</span
+            >
+          </div>
+          <img
+            loading="lazy"
+            *ngIf="this.imLabel == 'riesgoso'"
+            src="../../../../../assets/v2/images/im-riesgoso.png"
+          />
+          <img
+            loading="lazy"
+            *ngIf="this.imLabel == 'saludable'"
+            src="../../../../../assets/v2/images/im-saludable.png"
+          />
+          <img
+            loading="lazy"
+            *ngIf="this.imLabel == 'noCobro'"
+            src="../../../../../assets/v2/images/im-no-cobro.png"
+          />
+        </div>
+        <div
+          class="alert success iconcheck"
+          *ngIf="
+            this.imLabel == 'saludable' &&
+            this.campaign.flagCampaign == 'current'
+          "
+        >
+          <span>
+            {{
+              "home?.bubbles?.indiceMorosidad?.mensajeImSaludable" | translate
+            }}
+          </span>
+        </div>
+      </div>
+
+      <div
+        class="alert danger iconclose mb-16"
+        *ngIf="
+          this.campaign?.flagCampaign == 'current' &&
+          this.imLabel == 'noCobro' &&
+          this.detalleService?.detail?.minimumToPayForControlledIM > 0
+        "
+      >
+        <span>
+          {{
+            "home?.bubbles?.indiceMorosidad?.mensajeImRiesgoso"
+              | translate
+                : {
+                    simboloMoneda: this.detalleService?.detail?.currencySymbol,
+                    monto:
+                      this.detalleService?.detail?.minimumToPayForControlledIM
+                      | number: "1.2-2" : this.getLocaleID(),
+                  }
+          }}
+        </span>
+      </div>
+
+      <div
+        class="alert info iconalert mb-16"
+        *ngIf="
+          this.campaign.flagCampaign == 'current' &&
+          this.imLabel == 'riesgoso' &&
+          this.detalleService?.detail?.minimumToPayForHealthyIM > 0
+        "
+      >
+        <span>
+          {{
+            "home.bubbles.indiceMorosidad.mensajeImDeRiesgosoASaludable"
+              | translate
+                : {
+                    simboloMoneda: this.detalleService?.detail?.currencySymbol,
+                    monto:
+                      this.detalleService?.detail?.minimumToPayForHealthyIM
+                      | number: "1.2-2" : this.getLocaleID(),
+                  }
+          }}
+        </span>
+      </div>
+
+      <app-go-report
+        labelHTML="<strong>Mejora tu IM con la calculadora</strong> y mantente saludable sin arriesgar tu ganancia."
+        labelLink="Ver calculadora"
+        [originComponent]="element.nativeElement.tagName"
+      ></app-go-report>
+
+      <div>
+        <a
+          *ngIf="this.campaign.flagCampaign == 'current'"
+          routerLink="/#/consultoras/calculo-im"
+          class="btn-v2 secondary medium"
+          (click)="openModalIndice($event)"
+        >
+          {{ "seguimiento.indiceDeMorosidad.textoBotonCalculoIM" | translate }}
+        </a>
+      </div> -->
+    </ng-container>
+  </app-bubble-group-template>
+</div>

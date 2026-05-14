@@ -1,0 +1,81 @@
+nav a{
+    text-decoration: none;
+    padding: 16px 24px;
+    display: block;
+    border-bottom: 1px solid #E8E8E9;;
+    background-color: #fff;
+}
+
+
+
+nav a span{
+vertical-align: text-bottom;
+}
+
+.accordion-button.collapsed .new-icon {
+    width: 24px;
+    height: 19.249px;
+    flex-shrink: 0;
+    margin-right: 15px;
+    margin-top: -9px;
+    display: inline-block;
+}
+
+.accordion-button.collapsed .new-icon.filled-icon {
+    display: none;
+}
+
+.accordion-button .nav-item-content {
+    text-decoration: none;
+    font-family: Maison-Neue-Demi;
+    padding: 16px 24px;
+    display: block;
+    border-bottom: 0;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.accordion-button .nav-item-content  span{
+    font-family: Maison-Neue-Demi;
+    vertical-align: text-bottom;
+    font-family: Maison-Neue-Demi;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+}
+
+li.accordion > div {
+    border: 0 !important;
+}
+
+li.accordion button {
+    border-bottom: 0;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-body span {
+    font-family: 'Maison-Neue-Book' !important;
+    margin-left: 40px;
+}
+
+.accordion-button::after {
+    margin: 20px;
+}
+
+.accordion-body .nav-item-content {
+    margin-left: 40px;
+}
+
+nav .accordion-body a {
+    margin-left: 40px !important;
+}
+
+@media (max-width: 1023px) {
+    .accordion-button  .new-icon.filled-icon {
+        display: inline-block;
+    }
+    .accordion-button .new-icon {
+        display: none;
+    }
+}

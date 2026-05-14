@@ -1,0 +1,10 @@
+<ng-container *ngIf="(manualVisible$ | async)">
+  <div class="loader-component">
+    <div class="loader-overlay">
+      <div class="loader">
+        <div class="spinner mb-24"></div>
+        <div class="text-center s-20 bold">{{ (percentage$ | async) || 0 }}%</div>
+      </div>
+    </div>
+  </div>
+</ng-container>

@@ -1,0 +1,78 @@
+@property --orange-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dc582a;
+}
+
+@property --spacing-unit {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 24px;
+}
+
+// card
+@property --bg-color-card-gray {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8f7f4;
+}
+
+@property --bg-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8f7f4;
+}
+
+@property --borde-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d2d2d4;
+}
+
+// END card
+
+.tabs_camp {
+  display: flex;
+  justify-content: space-between;
+  background-color: #E3E0D5;
+  padding: 8px 24px;
+
+  &-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    margin: 0px;
+    opacity: 0;
+  }
+
+  &-items {
+    display: flex;
+    gap: 12px;
+
+    &-item {
+      cursor: pointer;
+      width: 40px;
+      text-align: center;
+      background-color: #fff;
+      color: #1C1F28;
+      font-size: 14px;
+      line-height: 20px;
+      padding: 4px 8px;
+      border-radius: 8px;
+
+      &.active {
+        background-color: #1C1F28;
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .tabs_camp {
+    &-title {
+      opacity: 1;
+    }
+  }
+}

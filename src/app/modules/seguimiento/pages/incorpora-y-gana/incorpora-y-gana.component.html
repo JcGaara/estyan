@@ -1,0 +1,251 @@
+<div class="content-area ggp-v2 view-incorpora-y-gana" [ngClass]="{'sticky': isStickyActive}">
+  <div class="scroll-trigger"></div>
+  <div class="header" [ngClass]="{'sticky-active': isStickyActive}">
+      <div class="container">
+        <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+             <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+        </div>
+          <div class="flex-sw mb-16 sticky-active-hide">
+              <h1 class="s-24 mb-0">{{ "incorporaYGana.title" | translate }} </h1>
+              <span class="badge color_Sem">{{this.homeService.campaign}} - {{this.homeService.week}}</span>
+          </div>
+          <div class="stick-content">
+              <div>
+                  <div class="page-title s-16 bold">
+                      {{ "incorporaYGana.title" | translate }}
+                  </div>
+              </div>
+              <div class="mb-16 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                  <div > {{ 'grupoPersonal.updateAt' | translate }} </div>
+                  <div> {{ this.lastUpdateService.lastUpdate}}</div>
+              </div>
+          </div>
+          
+      </div>
+  </div>
+  <div class="body">
+      <div class="container">
+        <div class="card-info mb-24">
+          <div class="sub-title s-14" [innerHTML]="'incorporaYGana.subTitle' | translate"></div>
+          <div>
+            <a routerLink="/mi-campanha-actual/incorpora-y-gana/boletin" routerLinkActive="active" ariaCurrentWhenActive="page" class="btn-card-header s-14">{{ "incorporaYGana.btnLabel" | translate }}  <img loading="lazy" src="../../../../../assets/v2/icons/chevron-right.svg"/></a>
+          </div>
+           <img loading="lazy" class="card-info-picture" src="../../../../../assets/v2/images/incorpora-y-gana-image.svg"/>
+        </div>
+
+        <div class="card-participantes mb-12" *ngIf="this.incorporaYGanaService.incorporaYGanaList.length > 0">
+            <div class="s-16 bold mb-8">{{ "incorporaYGana.ganancia.participantes" | translate }}</div>
+            <div class="lista mb-18">
+                <div *ngFor="let participante of this.incorporaYGanaService.incorporaYGanaList">
+                    <div carouselSlide [id]="participante.code">
+                        <div class="item" (click)="selectItemParticipante(participante)" [ngClass]="{'selected': participante.code == incorporaYGanaService.participanteSelected.code}">
+                            <div class="avatar">
+                                 <img loading="lazy" src="../../../../../assets/v2/images/avatars/participante-{{participante.gender == '1' ? 'male' : 'female'}}.svg"/>
+                            </div>
+                            <div class="name cap">{{participante.finalName.toLowerCase()}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Ganancia: Se muestra cuando SI hay lista de participantes - INICIO -->
+        <div class="card  internal card-ganancia card-dates mb-12" *ngIf="incorporaYGanaService.participanteSelected.code != ''">
+            <div class="title text-truncate">
+                <div class="s-16 bold mb-8 text-truncate col-9" [innerHTML]="'incorporaYGana.ganancia.title2' | translate:{name: incorporaYGanaService.participanteSelected.firstNameLast}"></div>
+                <div class="s-16 bold mb-8">{{this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol)}} {{incorporaYGanaService.participanteSelected.profitAmount}}</div>
+            </div>
+            <div class="sub-title mb-12">{{ "incorporaYGana.ganancia.titleCode" | translate:{code: incorporaYGanaService.participanteSelected.code} }}</div>
+
+            <div class="msg msg-success mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_003'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/check.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.success' | translate"></span>
+            </div>
+
+            <div class="msg msg-success mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_006'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/check.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.success2' | translate"></span>
+            </div>
+
+            <div class="msg msg-danger mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_004'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/close.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.danger' | translate"></span>
+            </div>
+
+            <div class="msg msg-alert mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_005'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/alert.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.alert' | translate"></span>
+            </div>
+
+            <div class="msg msg-alert mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_007'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/alert.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.alert2' | translate"></span>
+            </div>
+
+            <div class="msg msg-info mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_001'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/info.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.info' | translate"></span>
+            </div>
+
+            <div class="msg msg-info mb-16" *ngIf="incorporaYGanaService.participanteSelected.messageCode == 'MSG_IG_002'">
+                 <img loading="lazy" src="../../../../assets/v2/icons/info.svg"> <span [innerHTML]="'incorporaYGana.ganancia.messages.info2' | translate"></span>
+            </div>
+
+            <div class="card  card-tabla-ganancia">
+                
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col">{{ "incorporaYGana.ganancia.tabla.columnas.nroCampania" | translate}}</th>
+                            <th scope="col" class="col-separate p-0"><div class="line"></div></th>
+                            <th scope="col" class="col">{{ "incorporaYGana.ganancia.tabla.columnas.montoPedido" | translate : {monto: this.parameters.PublicSalesTargetPPED, moneda: this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol)} }}</th>
+                            <th scope="col" class="col-separate p-0"><div class="line"></div></th>
+                            <th scope="col" class="col">{{ "incorporaYGana.ganancia.tabla.columnas.diasAPagar" | translate}}</th>
+                            <th scope="col" class="col-separate p-0"><div class="line"></div></th>
+                            <th scope="col">{{ "incorporaYGana.ganancia.tabla.columnas.recibes" | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let ganancia of incorporaYGanaService.participanteSelected.campaigns.slice(0, 1) index as i">
+                            <ng-container *ngIf="ganancia.period != null">
+                                <tr *ngFor="let ganancia of incorporaYGanaService.participanteSelected.campaigns; index as i">
+                                    <td class="celda-texto">{{ ganancia.period != null ? ('C' + ganancia.period.slice(-2)).replace('C0','C') : '-' }}</td>
+                                    <td class="p-0"></td>
+                                    <td>
+                                         <img loading="lazy" src="../../../../assets/v2/icons/check.svg" *ngIf="ganancia.flagAmount == true">
+                                         <img loading="lazy" src="../../../../assets/v2/icons/close.svg" *ngIf="ganancia.flagAmount == false">
+                                        <div class="celda-texto" *ngIf="ganancia.flagAmount == null">{{ ganancia.amount > 0 ? '' + this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol) + " " +(ganancia.amount | number:'1.0-0':this.authService.getLocaleID()) : '-' }}</div>
+                                    </td>
+                                    <td class="p-0"></td>
+                                    <td>
+                                         <img loading="lazy" src="../../../../assets/v2/icons/check.svg" *ngIf="ganancia.flagDaysPayable == true">
+                                         <img loading="lazy" src="../../../../assets/v2/icons/close.svg" *ngIf="ganancia.flagDaysPayable == false || (ganancia.flagDaysPayable == null && ganancia.flagAmount == false)">
+                                        <div class="celda-texto" *ngIf="ganancia.flagDaysPayable == null && ganancia.flagAmount != false">{{ ganancia.daysPayable > 0 ? ganancia.daysPayable : '-' }}</div>
+                                    </td>
+                                    <td class="p-0"></td>
+                                    <td>
+                                         <img loading="lazy" src="../../../../assets/v2/icons/check.svg" *ngIf="ganancia.flagProfit == true">
+                                         <img loading="lazy" src="../../../../assets/v2/icons/close.svg" *ngIf="ganancia.flagProfit == null && (ganancia.flagAmount == false || ganancia.flagDaysPayable == false)">
+                                        <div class="celda-texto" *ngIf="ganancia.flagProfit == false || (ganancia.flagProfit == null && (ganancia.flagAmount != false && ganancia.flagDaysPayable != false))">{{ ganancia.profitAmount > 0 ? '' + this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol) + " " + ganancia.profitAmount : '-' }}</div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <ng-container *ngIf="ganancia.period == null">
+                                <tr *ngFor="let ganancia of gananciasEmpty; index as i">
+                                    <td>{{ ganancia.nroCampana }}</td>
+                                    <td class="p-0"></td>
+                                    <td>{{ ganancia.montoPedido }}</td>
+                                    <td class="p-0"></td>
+                                    <td>{{ ganancia.diasAPagar }}</td>
+                                    <td class="p-0"></td>
+                                    <td>{{ ganancia.recibes }}</td>
+                                </tr>
+                            </ng-container>
+                        </ng-container>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="msg msg-gray mt-2 mb-16 product" 
+                *ngIf="incorporaYGanaService.participanteSelected.winningStartupPrize.code != '' && incorporaYGanaService.participanteSelected.winningStartupPrize.code != null">
+                    <div class="circular--portrait">
+                         <img loading="lazy" src="{{homeService.getImageProductLink(parameters.countryCode,parameters.year,parameters.campaign,incorporaYGanaService.participanteSelected.winningStartupPrize.code)}}"> 
+                    </div>
+
+                    <span *ngIf="incorporaYGanaService.participanteSelected.winningStartupPrize.amount!=null && incorporaYGanaService.participanteSelected.winningStartupPrize.amount!=0"
+                    [innerHTML]="'incorporaYGana.ganancia.messages.gray' | translate : { 
+                        nombre: incorporaYGanaService.participanteSelected.finalName.toLowerCase(), 
+                        moneda: this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol), 
+                        monto: incorporaYGanaService.participanteSelected.winningStartupPrize.amount, 
+                        producto: incorporaYGanaService.participanteSelected.winningStartupPrize.name, 
+                        nroPedido: 'incorporaYGana.ganancia.nroPedido.' + incorporaYGanaService.participanteSelected.winningStartupPrize.rank | translate } ">
+                    </span>
+
+                    <span *ngIf="incorporaYGanaService.participanteSelected.winningStartupPrize.amount==null || incorporaYGanaService.participanteSelected.winningStartupPrize.amount==0"
+                    [innerHTML]="'incorporaYGana.ganancia.messages.gray2' | translate : { 
+                        nombre: incorporaYGanaService.participanteSelected.finalName.toLowerCase(), 
+                        moneda: this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol), 
+                        producto: incorporaYGanaService.participanteSelected.winningStartupPrize.name, 
+                        nroPedido: 'incorporaYGana.ganancia.nroPedido.' + incorporaYGanaService.participanteSelected.winningStartupPrize.rank | translate } ">
+                    </span>
+            </div>
+
+
+            <br>
+            <div class="card internal card-fecha-proximo-pago mb-12" *ngIf="incorporaYGanaService.participanteSelected.paidCampaign != null">
+           
+                <div>
+                    <span class="title">{{ "incorporaYGana.ganancia.proximaFechaPago" | translate}}</span><br>
+                    <span class="sub-title">{{paidCampaign}}</span>
+                   
+                </div>
+                <div class="card-footer bg-blue msg msg-info">
+                    <span [innerHTML]="'incorporaYGana.ganancia.noOlvidesPagar' | translate : { monto: parameters.ganamasN1, moneda: this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol) }">                        
+                    </span>
+                </div>
+            </div>
+
+        </div>
+        <!-- Card Ganancia: Se muestra cuando SI hay lista de participantes - FIN -->
+
+        <!-- Card Ganancia: Se muestra cuando NO hay lista de participantes - INICIO -->
+        <div class="card  card-realiza-tu-primera-incorporacion text-center mb-12" *ngIf="incorporaYGanaService.participanteSelected.code == ''">
+             <img loading="lazy" src="../../../../../assets/v2/images/incorpora-y-gana-realiza-tu-primera-incorporacion-image.svg" class="mb-12 mt-30"/>
+            <div class="s-16 bold mb-8">{{ "incorporaYGana.realizaPrimeraIncorporacion.title" | translate }}</div>
+            <p class="mb-30">{{ "incorporaYGana.realizaPrimeraIncorporacion.p" | translate }}</p>
+
+        </div>
+
+        <div class="card  card-ganancia card-dates mb-12" *ngIf="incorporaYGanaService.participanteSelected.code == ''">
+            <div class="s-16 bold mb-8">{{ "incorporaYGana.ganancia.title" | translate }}</div>
+            <div class="card  card-tabla-ganancia mb-12">
+                
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col">{{ "incorporaYGana.ganancia.tabla.columnas.nroCampania" | translate}}</th>
+                            <th scope="col" class="col-separate p-0"><div class="line"></div></th>
+                            <th scope="col" class="col">{{ "incorporaYGana.ganancia.tabla.columnas.montoPedido" | translate : {monto: this.parameters.PublicSalesTargetPPED, moneda: this.getValidateCurrentSymbol(incorporaYGanaService.participanteSelected.currencySymbol)} }}</th>
+                            <th scope="col" class="col-separate p-0"><div class="line"></div></th>
+                            <th scope="col" class="col">{{ "incorporaYGana.ganancia.tabla.columnas.diasAPagar" | translate}}</th>
+                            <th scope="col" class="col-separate p-0"><div class="line"></div></th>
+                            <th scope="col">{{ "incorporaYGana.ganancia.tabla.columnas.recibes" | translate}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let ganancia of gananciasEmpty; index as i">
+                            <td>{{ ganancia.nroCampana }}</td>
+                            <td class="p-0"></td>
+                            <td>{{ ganancia.montoPedido }}</td>
+                            <td class="p-0"></td>
+                            <td>{{ ganancia.diasAPagar }}</td>
+                            <td class="p-0"></td>
+                            <td>{{ ganancia.recibes }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div> 
+            <div class="card  card-fecha-proximo-pago mb-12">
+                <span class="title">{{ "incorporaYGana.ganancia.proximaFechaPago" | translate}}</span><br>
+                <span class="sub-title">-</span>
+            </div>
+        </div>
+
+        <!-- Card Ganancia: Se muestra cuando NO hay lista de participantes - FIN -->
+
+        <div class="card  card-incorporacion card-dates mb-30">
+            <div class="s-16 bold mb-8">{{ "incorporaYGana.incorporacion.title" | translate }}</div>
+            <div class="flex-sw">
+                <div class="card  card-fecha-incorporacion mb-12">
+                    <span class="title">{{ "incorporaYGana.incorporacion.fechaIncorporacion" | translate}}</span><br>
+                    <span class="sub-title" *ngIf="incorporaYGanaService.participanteSelected.incoporateDate != null && incorporaYGanaService.participanteSelected.incoporateDate != ''">{{incorporaYGanaService.participanteSelected.incoporateDate | date:"d/MM/yyyy"}}</span>
+                    <span class="sub-title" *ngIf="incorporaYGanaService.participanteSelected.incoporateDate == null || incorporaYGanaService.participanteSelected.incoporateDate == ''">-</span><br>
+                    <span class="sub-title2">{{incorporaYGanaService.participanteSelected.incoporateDate != null && incorporaYGanaService.participanteSelected.incoporateDate != '' ? 'C' + incorporaYGanaService.participanteSelected.incorporateCampaign + ' S' + incorporaYGanaService.participanteSelected.incorporateWeek : '-'}}</span>
+                </div>
+                <div class="card  card-fecha-primer-pedido mb-12">
+                    <span class="title">{{ "incorporaYGana.incorporacion.fechaPrimerPedidor" | translate}}</span><br>
+                    <span class="sub-title" *ngIf="incorporaYGanaService.participanteSelected.firstOrderDate != null && incorporaYGanaService.participanteSelected.firstOrderDate != ''">{{incorporaYGanaService.participanteSelected.firstOrderDate | date:"d/MM/yyyy"}}</span>
+                    <span class="sub-title" *ngIf="incorporaYGanaService.participanteSelected.firstOrderDate == null || incorporaYGanaService.participanteSelected.firstOrderDate == ''">-</span><br>
+                    <span class="sub-title2">{{incorporaYGanaService.participanteSelected.firstOrderDate != null && incorporaYGanaService.participanteSelected.firstOrderDate != '' ? 'C' + incorporaYGanaService.participanteSelected.firstOrderCampaign + ' S' + incorporaYGanaService.participanteSelected.firstOrderWeek : '-'}}</span>
+                </div>
+            </div>
+        </div>
+      </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="content-area ggp-v2 ggp-v3 legales">
+    <div class="header">
+        <div class="container">
+            <h1 class="bold">{{ 'legals.title' | translate }}</h1>
+        </div>
+    </div>
+        <div class="body">
+            <div class="container">
+
+                <div class="card-title mb-12" *ngIf="listaLegales.length>0">
+                    <div class="s-18 bold">Legales</div>
+                </div>
+
+                <ng-container *ngFor="let item of listaLegales">
+                    <div  class="card mb-12">
+                        <a  href="{{item.valueString}}" target="_blank">
+                            <div class="d-flex g-12 align-items-center">
+                                <img src="../../../../../../assets/v3/icons/icon-file.svg" alt="">
+                                <span class="s-16">{{item.description}}</span>
+                            </div>
+                        
+                        </a>
+                    </div>
+                </ng-container>
+
+
+
+
+                <div class="card-title mb-12" *ngIf="listaComerciales.length>0">
+                    <div class="s-18 bold">Comerciales</div>
+                </div>
+
+                <ng-container *ngFor="let item of listaComerciales">
+                    <div  class="card mb-12">
+                        <a  href="{{item.valueString}}" target="_blank">
+                            <div class="d-flex g-12 align-items-center">
+                                <img src="../../../../../../assets/v3/icons/icon-file.svg" alt="">
+                                <span class="s-16">{{item.description}}</span>
+                            </div>
+                        
+                        </a>
+                    </div>
+                </ng-container>
+
+              
+
+                
+
+            </div>
+        </div>
+</div>

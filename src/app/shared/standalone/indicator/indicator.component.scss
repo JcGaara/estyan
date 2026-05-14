@@ -1,0 +1,62 @@
+.indicador {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &.success &-info{
+    &-value {
+      margin-bottom: 4px;
+    }
+    // padding-top: 12px;
+    // padding-bottom: 12px;
+  }
+
+  &.notmeta {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  &.noclick {
+    pointer-events: none;
+  }
+
+  &-info {
+    &-value {
+      display: block;
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 3px;
+
+      &:first-child {
+        font-weight: 600;
+      }
+    }
+  }
+
+  &-icon {
+    color: #DC582A;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .indicador {
+    padding: 14px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .indicador {
+    padding: 12px 16px;
+
+    &-info {
+      &-value {
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+  }
+}

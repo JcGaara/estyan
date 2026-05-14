@@ -1,0 +1,243 @@
+<div [ngClass]="isUrlCamp ? 'content_camp' : 'content_detail'">
+  <div class="tabs-anchor">
+    <div #sentinel></div>
+  </div>
+  @if (isCampaignInStorage) {
+    <!-- TABS -->
+    @if (inShowTabs) {
+      @if(campanings.length) {
+        @if(campanings.length > 1) {
+        <section class="tabs" [class.sticky]="isSticky()" [class.full]="isFullWidth()">
+          <p class="tabs-title">{{"seguimiento.title" | translate}}</p>
+          <section class="tabs-items">
+            @for (camp of campanings; track camp.key) {
+            <span class="tabs-items-item"
+              [ngClass]="{active: camp.key == currentClickCampaign, disabled: camp.key !== currentClickCampaign}"
+              (click)="ngChangeCampaign(camp)">
+              {{ camp.displayName?.replace("C0", "C") }}
+            </span>
+            }
+          </section>
+        </section>
+        }
+      
+      }@else {
+      <ynb-skeleton-campaing [type]="'tabs'" />
+      }
+    }
+  
+  <!-- CARDS -->
+   <!-- INACTIVAS -->
+    @if (showCampanaInactivas) {
+    <app-campania-inactivas
+      class="mb-24"
+      [cantidadInactivas]="detalleService.detail?.inactiveCampCnt"
+      [periodoInactivo]="detalleService.detail.lastOrderCampaign"
+    />
+    }
+    <!-- VENTA GP -->
+    @if (showVentaGrupoPersonal) {
+      @if (loadingVentas()) {
+        <ynb-skeleton-campaing [type]="'ventas'" [viewCamp]="isUrlCamp" />
+      } @else {
+        <ynb-card-meta
+          [rank]="rank"
+          [profile]="profileService.userData"
+          [dataGoal]="detailGoal()"
+          [titleCode]="detail.titleCode"
+          [currentCampaign]="currentClickCampaign"
+          [dataGP]="isConsultant"
+          [week]="week"
+          [inIsCampNow]="
+            detalleService.selectedCampaign
+              ? detalleService.selectedCampaign?.flagCampaign === 'current'
+              : false
+          "
+          (actionCard)="OpenModalEditMeta()"
+        />
+      }
+    }
+  
+    <!-- INDICADORES -->
+    @if (showActivaGrupoPersonal) {
+      @if (loadingActivas()) {
+        <ynb-skeleton-campaing [type]="'activas'" />
+      } @else {
+        <ynb-card-indicators
+          [inDataDetail]="detalleService.detail"
+          [inDataMeta]="detailGoal()"
+          [inIsUrlCamp]="isUrlCamp"
+          [inSelectedCamp]="detalleService.selectedCampaign"
+          [inRankCamp]="detalleService.detail?.mainStart"
+        />
+      }
+    }
+  
+    <!-- GANAMÁS -->
+    <app-premios-del-ganamas
+      (click)="clickDataLayer($event)"
+      [inIsViewCamp]="isUrlCamp"
+      [inRankCamp]="detalleService.detail?.mainStart"
+      [inCode]="code"
+      [inShowAlertSemana]="!!detailGoal()?.showPersonalSaleAlert"
+      [inCurrencySimbol]="detalleService.detail?.currencySymbol"
+      [inSalesPersonal]="this.detalleService.detail?.pv"
+      [inInfoCardHome]="infoCardsHomePage"
+      [inCampaings]="campanings"
+      [inSelectedCamp]="detalleService.selectedCampaign"
+      [inLastUpdateChangeSeg]="isLastUpdateChangeSeg()"
+    />
+    <!-- CUADRANTE -->
+    @if (showCuadrante) {
+      @if (loadingCuadrante()) {
+        <ynb-skeleton-campaing [type]="'cuadrante'" />
+      } @else {
+        <app-quadrant
+          (click)="clickDataLayer($event)"
+          [detail]="detalleService?.detail"
+          [quadrant]="detalleService?.detail?.quadrant"
+          [inSelectedCamp]="detalleService.selectedCampaign"
+          [projectionCamp]="detailGoal()"
+          (onBonoQuadTotal)="bonoQuadranteGanacia.set($event)"
+        ></app-quadrant>
+      }
+    }
+  
+    <!-- MOROSIDAD Y DEUDA -->
+    @if (showIndiceMorosidad) {
+      @if (loadingMorosidad()) {
+        <ynb-skeleton-campaing [type]="'morosidad'" />
+      } @else {
+        <app-indice-morosidad
+          [inSelectedCamp]="detalleService.selectedCampaign"
+          [inRankCamp]="detalleService.detail?.mainStart"
+          [week]="week"
+          [cards]="this.homeService.dataHome?.cards"
+          class="im indice-de-morosidad mb-24"
+          [rank]="rank"
+          [im]="detalleService?.detail?.im"
+          [inDetail]="detalleService?.detail"
+          [inDebtsPay]="detalleService.debtsPayments"
+          [campaign]="detalleService?.selectedCampaign"
+          [projectionCamp]="detailGoal()"
+        ></app-indice-morosidad>
+      }
+    } @else {
+      @if (showDeudaActual) {
+        @if (loadingDeuda()) {
+          <ynb-skeleton-campaing [type]="'deuda'" [viewCamp]="isUrlCamp" />
+        } @else {
+          <app-deuda-actual
+            [rank]="rank"
+            [consultantCode]="this.code"
+            [inDebtsPay]="detalleService.debtsPayments"
+            [inIsUrlCamp]="isUrlCamp"
+        ></app-deuda-actual>
+        }
+      }
+    }
+    <!-- CREDITO -->
+    @if (showCreditoYanbal) {
+      <app-credito
+        [inIsViewCamp]="isUrlCamp"
+        [inCurrencySimbol]="detalleService.detail?.currencySymbol"
+        [inSelectedCamp]="detalleService.selectedCampaign"
+        [inData]="detalleService.detail"
+        [isCantRequestCreditFortTG]="isCantRequestCreditFortTG"
+        [inRankCamp]="detalleService.detail?.mainStart"
+      ></app-credito>
+    }
+  
+    <!-- GANANCIA -->
+    @if (!authService.isAssistant) {
+      @if (loadingGanancia()) {
+        <ynb-skeleton-campaing [type]="'ganancia'" />
+      } @else {
+        @if (showGanancia) {
+          <app-ganancia
+            class="mb-24"
+            [projectionCampPrevius]="projectionCampPrevius()"
+            [inSelectedCamp]="detalleService.selectedCampaign"
+            [inSelectedCampAll]="campanings"
+            [inCurrencySimbol]="detalleService.detail?.currencySymbol"
+            [inCode]="code"
+            [inRankCamp]="detalleService.detail?.mainStart"
+            [detail]="detalleService.detail"
+            [inBonoQuadrante]="bonoQuadranteGanacia()"
+          ></app-ganancia>
+        }
+      }
+    }
+  
+    <!-- PRODUCTIVAS -->
+    @if (showCardProductive) {
+      <ynb-card-productive
+        [inCode]="this.code.toString()"
+        [inCampaings]="campanings"
+        [inSelectedCamp]="detalleService.selectedCampaign"
+      />
+    }
+  } @else {
+    <ynb-skeleton-campaing [type]="'all'" [viewCamp]="isUrlCamp" />
+  }
+</div>
+
+<div *ngIf="isCampaignInStorage">
+  @if(showImpulsa) {
+  <div class="card mensaje-impulsa-status text-center mb-12">
+    <img
+      loading="lazy"
+      src="../../../../../assets/v2/images/incorpora-y-gana-realiza-tu-primera-incorporacion-image.svg"
+      class="mb-12 mt-16"
+    />
+    <div class="s-16 bold mb-8">¡No te rindas!</div>
+    <p class="mb-12">
+      Lamentamos decirte que tu Aspirante no cumplió con los requisitos del
+      nivel en esta campaña.
+    </p>
+    <p class="mb-16">
+      ¡Sigue motivándola para la siguiente campaña y logre sus objetivos!
+    </p>
+  </div>
+  }
+
+  @if(showSeguimientoGeneral) {
+  <app-seguimiento-general
+    class="mb-24"
+    [rank]="rank"
+    [statusRank]="statusRank"
+    [campaign]="detalleService.selectedCampaign"
+  ></app-seguimiento-general>
+  }
+
+  @if(showKitDeBienvenida) {
+  <div class="kit-bienvenida mb-24">
+    <div ngbAccordion>
+      <div ngbAccordionItem class="card" [collapsed]="true">
+        <h2 ngbAccordionHeader>
+          <button ngbAccordionButton>
+            <div class="flex-sw flex-1 s-16 bold">
+              <div class="row flex-1">
+                <div class="col-6 flex-sw s-16 bold">Kit de Bienvenida</div>
+
+                <div class="col-6 s-16 bold text-right">SI</div>
+              </div>
+            </div>
+          </button>
+        </h2>
+        <div ngbAccordionCollapse>
+          <div ngbAccordionBody>
+            <ng-template>
+              <div class="card">
+                <div class="s-12 gray mb-8">Kit de Bienvenida</div>
+                <div class="s-18 bold mb-8">Kit de Ecuador</div>
+                <div class="s-12 gray">Valorizado en $100</div>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>

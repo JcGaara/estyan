@@ -1,0 +1,38 @@
+<div class="modal-detalle-premios-ganamas ggp-v3 "   [ngClass]="{'width-small': this.data.length==1,'width-medium': this.data.length==2}">
+    <div class="modal-header ggp-v2">
+        <div class="flex-sw">
+        <h4>{{level}} - {{campaign?.replace("C0", "C")}}</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+        </div>
+       
+        
+    </div>
+    <div class="modal-body ggp-v2">
+        <div class="wrap-carrousel-full">
+        <div class="premios-ganamas-carrousel" #premiosganamascarrousel>
+            <owl-carousel-o #carouselRef [options]="optionsPremios" [ngClass]="{'carousel-hide-dots' : (this.data.length <= 1 && !isDesktop) || (this.data.length <= 4 && isDesktop) }">
+              <ng-template carouselSlide [width]="300" *ngFor="let awardProduct of this.data; index as i" [id]="i.toString()"  >
+                <div class="premio-ganamas" >
+                  <figure>
+                     <img [src]="homeService.currentcampaign ? this.productURL(awardProduct) : ''" (error)="handleImageError($event)"
+                      alt="image premio ganamas">
+                  </figure>
+                  <div class="content">
+                    <div class="tag-status mb-8"  *ngIf="!authService.isAndinoCountry()">
+                      <div class="tag-text">{{"home.ganamas."+awardProduct.awardType | translate}}</div>
+                      </div>
+                    <p class="bold title mb-8" [innerHTML]="awardProduct.productName"></p>
+                    <p class="description" [innerHTML]="awardProduct.productDescription"></p>
+                   
+                  </div>
+                
+
+                </div>
+              </ng-template>
+            </owl-carousel-o>
+          </div>
+        </div>
+
+        
+    </div>
+</div>

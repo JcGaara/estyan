@@ -1,0 +1,9 @@
+<section class="bread">
+  <img class="bread-home" src="assets/v3/icons/icon-home-filled.svg" alt="Home" (click)="onUrl.emit(0)">
+  @for(item of inBread(); track $index) {
+  <section class="bread-item">
+    <img class="bread-item-img" src="assets/v3/icons/chevron-right.svg">
+    <h3 class="bread-item-value" (click)="onUrl.emit(item.pos)"> {{item.label}} </h3>
+  </section>
+  }
+</section>

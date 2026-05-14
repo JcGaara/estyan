@@ -1,0 +1,43 @@
+<div class="ggp-v2 modal-header header-image">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+     <img loading="lazy" src="../../../../../assets/v2/images/dude.svg" />
+</div>
+<div class="modal-body">
+
+    <ng-container *ngIf="!isUserDir()">
+        <h6 class="text-center mb-24 bold">{{'seguimiento.mrmModal.title' | translate}}</h6>
+        <div class="mb-24" [innerHTML]="'seguimiento.mrmModal.subTitle' | translate: {nextStatus: data.nextStatus, growthGoal: growthGoalFormatted, mrmAmount: mrmAmountFormatted, mrm: data.mrm}">
+        </div>
+    </ng-container>
+    
+    <ng-container *ngIf="isUserDir()">
+
+        <h6 class="text-center mb-24 bold">{{'seguimiento.termsModal.title' | translate }}</h6>
+        <p class="mb-8 s-16">{{'seguimiento.termsModal.subTitle' | translate }}</p>
+
+        <div class="calc-rate flex-vc mb-16">
+            <div>
+                <div class="s-12">
+                    {{'seguimiento.termsModal.formula.dividend' | translate }}
+                </div>
+                <hr>
+                <div class="s-12">
+                    {{'seguimiento.termsModal.formula.divider' | translate }}
+                </div>
+            </div>
+            <div>
+                {{'seguimiento.termsModal.formula.result' | translate }}
+            </div>
+
+        </div>
+
+        <p class="mb-24">
+            {{'seguimiento.termsModal.footerTitle' | translate }}
+        </p>
+    </ng-container>
+
+    <div class="ggp-v2">
+        <a href="#" class="btn-v2 primary medium" (click)="closeModal($event)">Entendido</a>
+    </div>
+
+</div>

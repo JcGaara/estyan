@@ -1,0 +1,113 @@
+.my_accord {
+  .accordion-item {
+    border: 1px solid #D2D2D4;
+    border-radius: 16px;
+    overflow: hidden;
+
+    .accordion-header {
+      background-color: #fff;
+      padding: 12px 32px;
+
+      &.isGanancia {
+        padding: 16px 32px;
+        background-color: #E0EEFE;
+        background-image: url('/cards/3D-cashwad-ganancia.png');
+        background-repeat: no-repeat;
+        background-position: right -13px top -30px;
+        background-size: 26%;
+      }
+
+      .accordion-button {
+        background-color: transparent;
+
+        &.noChevron {
+          pointer-events: none;
+        }
+
+        &.noChevron::after {
+          display: none;
+        }
+
+        &::after {
+          align-self: center;
+          width: 16px;
+          height: 16px;
+          background-size: 16px;
+        }
+      }
+    }
+
+    .accordion-collapse {
+      .accordion-body {
+        padding: 0px;
+      }
+    }
+  }
+
+  &-header {
+    width: 100%;
+
+    &-titles {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      &-left {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &-img {
+          width: 32px;
+          height: 32px;
+        }
+
+        &-title {
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 24px;
+        }
+
+        &-titleValue {
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 24px;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .my_accord {
+    .accordion-item {
+      .accordion-header {
+        padding: 18px 24px;
+
+        &.isGanancia {
+          padding: 18px 24px;
+          background-position: right 12px top 16px;
+          background-size: 140px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .my_accord {
+    .accordion-item {
+      .accordion-header {
+        padding: 18px 16px;
+
+        &.isGanancia {
+          padding: 18px 24px;
+          padding-right: 16px;
+          background-position: right 8px top 25px;
+          background-size: 167px;
+        }
+      }
+    }
+  }
+}

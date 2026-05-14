@@ -1,0 +1,85 @@
+<app-layout-sidebar [inBread]="bread" [inLayout]="'detail'">
+  <ng-container aside>
+    <app-card-personal-data 
+      (onBack)="btnBack()"
+      [inDataDetail]="this.detalleService.detail"
+      [inDataDetailShort]="this.detalleFenixService.detail" 
+      [inCardName]="cardName" 
+      [inLastUpdate]="lastUpdateService.lastUpdateHora" 
+      [inShowLastUpdate]="lastUpdateService.showLastUpdate"
+      [inContentPage]="content_page" 
+      [inContentPageName]="content_page_with_name"
+      [inIsIncorporable]="true"
+    />
+  </ng-container>
+  <ng-container main>
+    <div class="body">
+      <div class="container">
+        <div class="datos-personales mb-24">
+          <app-bubble-group-template [Titulo]="'home.bubbles.datosPersonales.title' | translate" (onOpen)="open()"
+            [Collapsed]="false">
+            <ng-container value>
+
+            </ng-container>
+            <ng-container body>
+
+              <div class="row mb-12">
+                <div class="col-6">
+                  <div class="card">
+                    <div class="">
+                      <div class="s-12 mb-8">{{'home.bubbles.datosPersonales.birthday' | translate}}
+                      </div>
+                      <div class="s-16 bold">{{Birthday}}</div>
+
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card">
+                    <div class="">
+                      <div class="s-12 mb-8">{{'home.bubbles.datosPersonales.code' | translate}}</div>
+                      <div class="s-16 bold">{{this.detalleFenixService.detail.code}}</div>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="card mb-12">
+                <div class="flex-sw">
+                  <div>
+                    <div class="s-12 mb-8">{{'home.bubbles.datosPersonales.sponsor' | translate}}</div>
+                    <div class="s-16 bold mb-8">{{sponsorName}}</div>
+                    <div class="s-12">{{'home.bubbles.datosPersonales.code' | translate}} :
+                      {{sponsorCode}}</div>
+                  </div>
+                  <div class="flex-vr">
+                    <a href="#" (click)="sendEventContactarWhatsAppSponsor($event)">
+                      <img loading="lazy" src="../../../../../assets/v2/icons/whatsappGreen.svg" alt="">
+                    </a>
+
+                  </div>
+                </div>
+              </div>
+              <div class="card mb-12">
+                <div class="">
+                  <div>
+                    <div class="s-12 mb-8">{{'home.bubbles.datosPersonales.address' | translate}}</div>
+                    <div class="s-18 bold mb-8">{{address}}</div>
+                    <div class="map">
+                      <img loading="lazy" src="../../../../../assets/v2/images/map.svg"
+                        (click)="openGoogleMap($event)" alt="" style="width: 100%; cursor: pointer;">
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+
+            </ng-container>
+          </app-bubble-group-template>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</app-layout-sidebar>

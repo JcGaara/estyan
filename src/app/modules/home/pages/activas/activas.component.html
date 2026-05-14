@@ -1,0 +1,42 @@
+<div class="content-area ggp-v2 activas" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header " [ngClass]="{'sticky-active': isStickyActive}">
+        <div class="container">
+            <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+                 <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+            </div>
+            <div class="flex-sw page-title">
+                <h1 class="s-24 mb-16">{{'home.cards.repeating.title' | translate }}</h1>                
+            </div>
+            <div class="stick-content">
+                <div>
+                    <div class="page-title s-16 bold">
+                        {{'home.cards.repeating.title' | translate }}
+                    </div>
+                </div>
+                <div class=" mb-2 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+                    <div > {{ 'grupoPersonal.updateAt' | translate }} </div>
+                    <div> {{ this.lastUpdateService.lastUpdate}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div class="card-info">
+                <p class="s-14" *ngIf="this.homeService.repeaters.length>0" [innerHTML]=" 'home.cards.repeating.descriptionTitle' | translate : {length: this.homeService.repeatersAll.length} " >
+                </p>
+                <p class="s-14"  *ngIf="this.homeService.repeaters.length==0">{{"home.cards.repeating1.description" |translate}}</p>
+                 <img loading="lazy" class="card-info-picture" src="../../../../../assets/v2/images/info-activas.svg"/>
+            </div>
+            <app-search-field-cards [cardType]="CardTypes.ACTIVE"></app-search-field-cards>
+            <div class="gp-card-list-content">
+                <app-repitentes [data]="homeService.repeaters" [isLoading]="homeService.dataRepitentesLoading$ | async"></app-repitentes>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

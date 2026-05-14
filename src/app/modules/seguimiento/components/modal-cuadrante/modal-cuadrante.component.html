@@ -1,0 +1,41 @@
+
+<div class="modal-header header-image ggp-v2">
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+   <img loading="lazy" src="../../../../../assets/v2/images/dude.svg"/>
+</div>
+<div class="modal-body ggp-v2">
+
+  
+
+  <h4 class="text-center mb-24">{{'seguimiento.quadrantModal.title' | translate }}</h4>
+    <div class="cuadrantes mb-24">
+       <div class="cuadrante">
+          <span class="badge yellow mb-16">{{'seguimiento.quadrantModal.C.title' | translate }}</span>
+  
+          <div class="s-12" [innerHTML]="'seguimiento.quadrantModal.C.description'| translate"></div>
+
+          
+       </div>
+       <div  class="cuadrante">         
+        <span class="badge green mb-16">{{'seguimiento.quadrantModal.A.title' | translate }}</span> 
+        <div class="s-12 descripcion" [innerHTML]="'seguimiento.quadrantModal.A.description'| translate"></div>
+        <div class="titulo-x">Venta</div>
+      </div>
+        <div  class="cuadrante">
+        <span class="badge red mb-16">{{'seguimiento.quadrantModal.D.title' | translate }}</span>
+        <div class="s-12" [innerHTML]="'seguimiento.quadrantModal.D.description'| translate"></div>
+      </div>
+        <div  class="cuadrante">
+        <span class="badge orange mb-16">{{'seguimiento.quadrantModal.B.title' | translate }}</span> 
+        <div class="s-12" [innerHTML]="'seguimiento.quadrantModal.B.description'| translate"></div>
+        <div class="titulo-y">PPED</div>
+      </div>
+    </div>
+
+
+  <div class="ggp-v2">
+      <a href="#" class="btn-v2 primary medium"  (click)="closeModal($event)">Entendido</a>
+  </div>
+  
+</div>
+

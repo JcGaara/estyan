@@ -1,0 +1,69 @@
+<div class="login-wrap">
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="brand text-center">
+                     <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo.svg?v=1.1" alt="" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="content">
+        <div class="banner mob mb-32">
+             <img loading="lazy" src="../../../../../assets/v2/images/country-selector-banner.png" />
+            
+        </div>
+        <div class="banner desk mb-32">
+             <img loading="lazy" src="https://www.yanbal.com/_ui/responsive/theme-yanbal/images/images-prov/banner-country-selector.jpg" />
+        </div>
+        <div class="container yanbal-container ">
+            <div class="text-center mb-32">
+                <h1 class="mb-8 bold">
+                    Bienvenido
+                </h1>
+                <p>Por favor selecciona tu país</p>
+            </div>
+            <div>
+                <div class="flags-list">
+                    <div >
+                        <div class="flags text-left">
+                            <div class="flag" *ngFor="let country of firstColumn">
+                                <a [id]="'extranet_' + country.text.toLowerCase()" [class]="country.value"
+                                    *ngIf="!country.urlLogin.startsWith('http')"
+                                    [routerLink]="country.urlLogin">
+                                     <img loading="lazy" [src]="'../../assets/v2/icons/' + country.flag + '.svg'" alt="{{country.text}}">
+                                    {{ country.text }}
+                                </a>
+                                <a [id]="'extranet_' + country.text.toLowerCase()" [class]="country.value"
+                                    *ngIf="country.urlLogin.startsWith('http')"
+                                    [href]="country.urlLogin" target="_blank" rel="noopener noreferrer">
+                                    <img [src]="'../../assets/v2/icons/' + country.flag + '.svg'" alt="{{country.text}}">
+                                    {{ country.text }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div >
+                        <div class="flags text-left">
+                            <div class="flag" *ngFor="let country of secondColumn">
+                                <a [id]="'extranet_' + country.text.toLowerCase()" [class]="country.value"
+                                    *ngIf="!country.urlLogin.startsWith('http')"
+                                    [routerLink]="country.urlLogin">
+                                     <img loading="lazy" [src]="'../../assets/v2/icons/' + country.flag + '.svg'" alt="{{country.text}}">
+                                    {{ country.text }}
+                                </a>
+                                <a [id]="'extranet_' + country.text.toLowerCase()" [class]="country.value"
+                                    *ngIf="country.urlLogin.startsWith('http')"
+                                    [href]="country.urlLogin" target="_blank" rel="noopener noreferrer">
+                                    <img loading="lazy" [src]="'../../assets/v2/icons/' + country.flag + '.svg'" alt="{{country.text}}">
+                                    {{ country.text }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <app-footer></app-footer>
+    </div>
+</div>

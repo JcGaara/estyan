@@ -1,0 +1,31 @@
+<div class="modal-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+</div>
+
+
+<div class="modal-body ggp-v2" *ngIf="['EC','PE','CO','BO','MX','GT'].includes(this.getCountryCode())"  >
+    <h6 class="text-center mb-24 bold">
+        {{ "sanciones.sancionesModal.title" | translate }}
+    </h6>
+    <div class="mb-24" [innerHTML]="'sanciones.sancionesModal.description' | translate">
+    </div>
+    <div class="card mb-16">
+        <div class="flex-sw mb-24 bb-1" style="border-bottom: 1px solid var(--grey-dark-30, #BABBBE);">
+            <div class="bold">
+                {{ "sanciones.sancionesModal.titleSancion" | translate }}
+            </div>
+            <div class="bold">
+                {{ "sanciones.sancionesModal.titleDiasVencidos" | translate }}
+            </div>
+        </div>
+        <div *ngFor="let cargo of cargos" class="flex-sw mb-24">
+            <div>{{cargo.sancion}}</div>
+            <div style="white-space: nowrap;">{{cargo.diasVencidos}}</div>
+        </div>
+    </div> 
+    <div class="ggp-v2">
+        <a href="#" class="btn-v2 primary medium"  (click)="closeModal($event)">
+            {{ "sanciones.sancionesModal.buttonEntendido" | translate }}
+        </a>
+    </div>    
+</div>

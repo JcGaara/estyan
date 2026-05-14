@@ -1,0 +1,73 @@
+<!-- Skeleton loader -->
+<div class="home-header skeleton-v2" *ngIf="!completeIsHeader && !isStickyActive">
+    
+    <div class="skeleton-head">
+        <div class="skeleton-head-small gradien-400"></div>
+        <div class="skeleton-head-medium gradien-400"></div>
+    </div>
+    <div class="skeleton-head-bar gradien-100"></div>
+</div>
+
+<!-- Main header content -->
+<div class="home-header" *ngIf="completeIsHeader">
+     
+    <!-- Regular day layout (non-weekend) -->
+    <div class="header-container"  *ngIf="!isWeekend ">
+        <div class="header-main-content">
+            <!-- Greeting section -->
+            <div class="greeting-section">
+                <h2 class="greeting-text cap">{{ "home.greeting" | translate }} {{userName.toLowerCase()}}!</h2>
+            </div>
+
+            <!-- Campaign info section -->
+            <div class="campaign-section " [class.calendar-debt]="hasDebtPending">
+
+                <div class="campaign-badge" (click)="openCalendar()">
+                    <span class="campaign-text"> {{campaign.replace("C0", "C")}} - {{week}}</span>
+                    <img src="../../../../../assets/v3/icons/icon-calendar.svg" alt="Calendario" class="campaign-icon" >
+                    <img src="../../../../../assets/v3/icons/icon-calendar-orange.svg" alt="Calendario" class="campaign-icon-orange" >
+                </div>
+            </div>
+        </div>
+
+        <!-- Update timestamp -->
+        <div class="update-timestamp" *ngIf="this.lastUpdateService.showLastUpdate">
+            <span class="timestamp-text">{{ 'grupoPersonal.updateAt' | translate }} {{ lastUpdate}}</span>
+        </div>
+    </div>
+    <!-- Weekend layout -->
+     <div class="scroll-trigger"></div>
+    <div class="weekend-mode" [ngClass]="{'sticky-active': isStickyActive && isWeekend}" *ngIf="isWeekend  " (click)="openCalendar()">
+        <div class="weekend-mode-wrap  d-flex justify-content-between align-items-center">
+            <!-- Greeting and countdown info -->
+            <div class="weekend-info d-flex flex-column text-start">
+                <h2 class="text-start bold mb-0 s-16 cap" *ngIf="!isStickyActive">{{ "home.greeting" | translate }} {{ userName.toLowerCase() }}!</h2>
+                <p class="countdown-label">Fin de campaña {{ stringToNumber(campaign.replace("C","")) }} en</p>
+            </div>
+
+            <!-- Countdown timer -->
+            <div class="countdown-section d-flex flex-column mt-0"   >
+                <!-- Days countdown -->
+                <div class="countdown-timer" *ngIf="!isLastHoursMode()">
+                    <span class="countdown-number">{{ getFormattedCountdownNumber(countdownInfo.days || 0) }}</span>
+                    <span class="countdown-unit">días</span>
+                    <img src="../../../../../assets/v3/icons/chevron-right.svg" alt="Ver más" class="countdown-icon" >
+                </div>
+
+                <!-- Hours countdown -->
+                <div class="countdown-timer" *ngIf="isLastHoursMode()">
+                    <span class="countdown-number">{{ getFormattedCountdownNumber(countdownInfo.hours || 0) }}</span>
+                    <span class="countdown-separator">:</span>
+                    <span class="countdown-number">{{ getFormattedCountdownNumber(countdownInfo.minutes || 0) }}</span>
+                    <span class="countdown-separator">:</span>
+                    <span class="countdown-number">{{ getFormattedCountdownNumber(countdownInfo.seconds || 0) }}</span>
+                    <img src="../../../../../assets/v3/icons/chevron-right.svg" alt="Ver más" class="countdown-icon" >
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Update timestamp for weekend -->
+    <div class="update-timestamp weekend-timestamp" *ngIf="this.lastUpdateService.showLastUpdate && isStickyActive && ( isWeekend || isLastHoursMode())">
+        <span class="timestamp-text">{{ 'grupoPersonal.updateAt' | translate }} {{ lastUpdate }}</span>
+    </div>
+</div>

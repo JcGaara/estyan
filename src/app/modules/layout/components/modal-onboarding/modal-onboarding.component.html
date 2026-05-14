@@ -1,0 +1,63 @@
+<div class="ggp-v2 modal-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+</div>
+<div class="modal-body ggp-v2">
+    <ng-container *ngIf="showCarousel">
+        <div class="mb-24">
+            <div class="chip" *ngIf="totalSlides > 1">{{ progressText }}</div>
+            <owl-carousel-o #carouselRef class="onboarding-carousel" [options]="customOptions"
+                (changed)="getData($event)">
+                <ng-container *ngFor="let item of this.parametersService.onboarding; index as i">
+                    <ng-template carouselSlide [id]="i.toString()">
+                        <div class="onboarding-slide">
+                            <div class="onboarding-content" [class.text-center]="!hasParagraph(item.titulo)">
+                                <div [innerHTML]="item.titulo"></div>
+                            </div>
+                            <div [class.desk]="item.urlImagenMobile" class="text-center" *ngIf="item.urlImagen">
+                                <img [src]="item.urlImagen" alt="Onboarding" />
+                            </div>
+                            <div class="mob text-center" *ngIf="item.urlImagenMobile">
+                                <img [src]="item.urlImagenMobile" alt="Onboarding" />
+                            </div>
+                        </div>
+                    </ng-template>
+                </ng-container>
+            </owl-carousel-o>
+        </div>
+
+        <!-- Botones de navegación cuando hay más de un slide -->
+        <div class="row onboarding-buttons" *ngIf="totalSlides > 1">
+            <div class="col-6">
+                <button class="btn-v2 secondary medium m-b4" [class.disabled]="isFirstSlide" [disabled]="isFirstSlide"
+                    (click)="goToPrevious()">
+                    Anterior
+                </button>
+            </div>
+            <div class="col-6">
+                <a *ngIf="isLastSlide && currentItemUrlAccionable" class="btn-v2 primary medium m-b4"
+                    [href]="currentItemUrlAccionable" [target]="getUrlTarget(currentItemUrlAccionable)"
+                    (click)="goToNext()">
+                    {{ isLastSlide ? 'Finalizar' : 'Siguiente' }}
+                </a>
+                <button *ngIf="!isLastSlide || !currentItemUrlAccionable" class="btn-v2 primary medium m-b4"
+                    (click)="goToNext()">
+                    {{ isLastSlide ? 'Finalizar' : 'Siguiente' }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Botón único cuando hay solo un slide -->
+        <div class="row" *ngIf="totalSlides === 1">
+            <div class="col-12 text-center">
+                <a *ngIf="currentItemUrlAccionable" class="btn-v2 primary medium m-b4" [href]="currentItemUrlAccionable"
+                    [target]="getUrlTarget(currentItemUrlAccionable)" (click)="acceptModal($event)">
+                    Entendido
+                </a>
+                <button *ngIf="!currentItemUrlAccionable" class="btn-v2 primary medium m-b4"
+                    (click)="acceptModal($event)">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </ng-container>
+</div>

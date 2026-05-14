@@ -1,0 +1,131 @@
+
+
+<div class="content-area ggp-v2 perfil ggp-v3 home pb-4">
+    <div class=" maya-container pb-4">
+        <div class="bread-crumb d-flex g-12 mb-24" >
+            <img src="../../../../../assets/v3/icons/icon-home-fill.svg"/>
+            <img src="../../../../../assets/v3/icons/icon-small-chevron.svg"/>
+            <div class="s-14 ">
+              <a href="/#/perfil" class="black" >Ver Perfil</a>
+            </div>
+            <img src="../../../../../assets/v3/icons/icon-small-chevron.svg"/>
+            <div class="s-14 bold">
+                Datos Personales
+              </div>
+      
+      
+          </div>
+        <div class="card-v3">
+            <div class="mb-4">
+                <h1 class="s-24 mb-0 cap bold">Editar Datos Personales</h1>
+            </div>
+            <div class="position-relative">
+
+                <form  [formGroup]="formData" autocomplete="off" (ngSubmit)="onSubmit()">
+                    <div [ngStyle]="{ display: (namePreferred?.errors?.['lettersInvalidate'] && namePreferred?.invalid ) ? 'block' : 'none' }"  class="alert alert-danger d-flex align-items-center mb-16" role="alert">
+                        <button type="button" data-bs-dismiss="alert" aria-label="Close">
+                            <i class="icon-cancel"></i>
+                        </button>
+                        <div>
+                            Solo se permiten letras, tildes, la letra "ñ" y un máximo de 16 caracteres.
+                        </div>
+                    </div>                    
+                    <div class="form-field mb-3 mt-1">
+                        <input class="form-control"  id="namePreferred" formControlName="namePreferred" maxlength="16" />
+                        <label class="placehold" for="namePreferred">Nombre preferido</label>
+                        <div class="mt-1" id="namePreferredError">Máx. 16 caracteres</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12 col-md-4">
+                            <div class="form-floating mb-3  ">
+                                <input class="form-control color-disabled" id="name" formControlName="name" />
+                                <label class="placehold" for="name">Nombre</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="form-floating mb-3  ">
+                                <input class="form-control color-disabled" id="lastName" formControlName="lastName" />
+                                <label class="placehold" for="lastName">Apellido</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="form-floating mb-3  ">
+                                <input class="form-control color-disabled" id="dateBirth" formControlName="dateBirth" />
+                                <label class="placehold" for="dateBirth">Fecha de nacimiento</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">    
+                            <div class="form-floating mb-3  ">
+                                <input class="form-control color-disabled" id="gender" formControlName="gender" />
+                                <label class="placehold" for="gender">Género</label>
+                            </div>
+        
+                            <div class="form-floating mb-3  ">
+                                <input class="form-control color-disabled" id="typeDocument" formControlName="typeDocument" />
+                                <label class="placehold" for="typeDocument">Tipo de documento</label>
+                            </div>
+
+                        </div>
+                        <div class="col-12 col-md-4">
+
+                            <div class="form-floating mb-2">
+                                <input class="form-control" id="email" type="email" maxlength="60" 
+                                       formControlName="email" inputmode="email" style="line-height:20px !important"
+                                       (input)="email?.markAsTouched(); onInputChangeEmail()" 
+                                       [ngClass]="{'error-border':email?.touched && email?.invalid}"/>
+                                <label class="placehold" for="email">{{'profile.personalinformation.email.titulo' | translate}}</label>
+                                <div class="error-text" *ngIf="isDuplicateEmail">
+                                    <span *ngIf="isDuplicateEmail" class="error-text">
+                                        {{'profile.personalinformation.email.errorMessages.duplicate' | translate}}
+                                    </span>
+                                </div>
+                                <div class="error-text"
+                                    [ngStyle]="{ visibility: ((email?.touched && email?.invalid)) ? 'visible' : 'hidden' }">
+                                    <span *ngIf="email?.errors?.['required'] " class="error-text">
+                                        {{'profile.personalinformation.email.errorMessages.email' | translate}}
+                                    </span>
+                                    <span *ngIf="email?.errors?.['maxLength'] " class="error-text">
+                                        {{'profile.personalinformation.email.errorMessages.digit' | translate}}
+                                    </span>
+                                    <span *ngIf="email?.errors?.['email'] || email?.errors?.['pattern']" class="error-text">
+                                        {{'profile.personalinformation.email.errorMessages.invalid' | translate}}
+                                    </span>
+                                </div>
+                                <div class="icon-container-closed icon-control-position icon-control-position-email"
+                                    *ngIf="email?.touched && email?.invalid">
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input class="form-control color-disabled" id="numberDocument" formControlName="numberDocument" />
+                                    <label class="placehold" for="numberDocument">Numero de documento</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="alert info iconinfo mb-24" >
+                            <div 
+                                [innerHTML]="('profile.personalinformation.editLink' | translate:{phoneNumber:phoneNumber})">
+                            </div>
+                        </div>
+                    
+                      </div>
+
+
+                    <button (click)="ngConfirmModal()" 
+                    [disabled]="isLoader || namePreferred?.invalid || email?.invalid || !(this.isChangeData_NamePreferred || this.isChangeData_Email) || isDuplicateEmail" id="login-button" type="submit" 
+                    [class.disabled]="isLoader || namePreferred?.invalid || email?.invalid || !(this.isChangeData_NamePreferred || this.isChangeData_Email) || isDuplicateEmail"
+                    class="btn-v2 primary btn-primary medium  submit">
+                    
+                        <span *ngIf="isLoader" class="spinner-grow spinner-grow-sm" aria-hidden="false"></span> Guardar cambios
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-dialog [isOpen]="openModal" [config]="dialogConfirmModel" (closedEvent)="ngClosedModal($event)" (confirmEvent)="ngConfirmModal()">
+</app-dialog>

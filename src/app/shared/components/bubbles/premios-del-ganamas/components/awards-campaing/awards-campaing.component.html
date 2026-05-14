@@ -1,0 +1,77 @@
+<section class="awards_camp" [style.--contentWidth]="contentWidth()">
+  @if(inAwardsSort().length) {
+  @if(showCarousel()) {
+  <div class="awards_camp-wrapper">
+    <owl-carousel-o #owl [options]="optionsMateriales" class="awards_camp-cards carousel_awards">
+      @for (item of inAwardsSort(); track $index) {
+      <ng-template carouselSlide style="width: 100%;">
+        <section class="awards_camp-cards-card">
+          @if(item.auxShowBadge) {
+          <ynb-badge class="awards_camp-cards-card-badge" [text]="item.auxStatusCalendarDes!"
+            [theme]="item.auxBadgeTheme!"></ynb-badge>
+          }
+          <img class="awards_camp-cards-card-img" [src]="item.auxLinkImg" alt="Producto">
+          <section class="awards_camp-cards-card-main">
+            <section class="awards_camp-cards-card-main-info">
+              <p class="awards_camp-cards-card-main-info-title">{{item.auxLevelTitle}}</p>
+              <p class="awards_camp-cards-card-main-info-name">{{item.productDescription}}</p>
+              @if(item.auxIsJ6) {
+              <section class="awards_camp-cards-card-main-info-item">
+                @for (calendarJ6 of item.auxCalendarJ6; track $index) {
+                <p class="awards_camp-cards-card-main-info-item-value"
+                  [style.font-weight]="calendarJ6.isBold ? '600' : '400'">{{calendarJ6.message}}</p>
+                }
+              </section>
+              } @else {
+              <section class="awards_camp-cards-card-main-info-item">
+                @for (calendar of item.awardCalendar; track $index) {
+                <p class="awards_camp-cards-card-main-info-item-value"
+                  [style.font-weight]="calendar.isBold ? '600' : '400'">{{calendar.message}}</p>
+                }
+              </section>
+              }
+            </section>
+            @if (item.auxTypeMsg) {
+            <section class="awards_camp-cards-card-main-alert">
+              @if(item.auxTypeMsg === CONS_TYPE_MSG_AWARD.PENDING) {
+              <ynb-notification theme="warning_award"
+                [text]="'home.bubbles.ganamas.alertsAwards.pending' | translate : {camp: item.auxNameCurrentCamp}"
+                [font]="'14px'" />
+              } @else if(item.auxTypeMsg === CONS_TYPE_MSG_AWARD.PENDING_AMOUNT) {
+              <ynb-notification theme="warning_award"
+                [text]="'home.bubbles.ganamas.alertsAwards.pendingAmount' | translate : {camp: item.auxNameCurrentCamp, amount: item.auxAmountByNivelFormat}"
+                [font]="'14px'" />
+              } @else if(item.auxTypeMsg === CONS_TYPE_MSG_AWARD.QUALIFIED) {
+              <ynb-notification theme="info_award" [text]="'home.bubbles.ganamas.alertsAwards.qualified' | translate"
+                [font]="'14px'" />
+              } @else if(item.auxTypeMsg === CONS_TYPE_MSG_AWARD.WON) {
+              <ynb-notification theme="success_award"
+                [text]="'home.bubbles.ganamas.alertsAwards.won' | translate : {camp: item.auxNameCurrentCamp}"
+                [font]="'14px'" />
+              }
+            </section>
+            }
+          </section>
+        </section>
+      </ng-template>
+      }
+      @if(showCardGeneric()) {
+      <ng-template carouselSlide style="width: 100%;">
+        <section class="awards_camp-cards-card awards_camp-cards-cardgen">
+          <section class="awards_camp-cards-cardgen-img">
+            <img src="cards/award-golden.png" alt="ganamas">
+          </section>
+          <section class="awards_camp-cards-cardgen-titles">
+            <p class="awards_camp-cards-cardgen-titles-title">{{'home.bubbles.ganamas.cardGenericTitle' | translate}}
+            </p>
+            <p class="awards_camp-cards-cardgen-titles-subtitle">{{'home.bubbles.ganamas.cardGenericSubTitle' |
+              translate}}</p>
+          </section>
+        </section>
+      </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
+  }
+  }
+</section>

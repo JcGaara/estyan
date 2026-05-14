@@ -1,0 +1,23 @@
+<div class="ggp-v2 modal-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+</div>
+<div class="modal-body ggp-v2">
+    <ng-container>
+    <h1 class="mb-24  s-20 bold text-center">{{'modalLogout.title' | translate }}</h1>
+    <div class="mb-24  s-16  text-center">
+            {{'modalLogout.description' | translate }}
+    </div>
+    <div class="row mb-24">
+        <div class="col-6">
+            <button class="btn-v2 secondary medium m-b4" (click)="closeModal($event)">
+                {{'modalLogout.btnClose' | translate }}
+            </button>
+        </div>
+        <div class="col-6">
+            <button  class="btn-v2 primary medium m-b4" (click)="acceptModal($event)">
+                    {{'modalLogout.btnNext' | translate }}
+            </button>
+        </div>
+    </div> 
+    </ng-container>
+</div>

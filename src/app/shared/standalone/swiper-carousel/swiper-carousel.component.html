@@ -1,0 +1,28 @@
+<div class="swiper-wrapper">
+  <!-- <button
+    class="nav-btn prev"
+    (click)="prev()"
+    [disabled]="isBeginning"
+  >
+    ‹
+  </button> -->
+  <app-icon class="swiper-btns prev" name="chevron-circle2" [size]="44" (click)="prev()"></app-icon>
+
+  <swiper-container
+    #swiperEl
+    class="swiper-container"
+    pagination="true"
+    navigation="false"
+  >
+    <ng-content></ng-content>
+  </swiper-container>
+
+  <app-icon class="swiper-btns next" name="chevron-circle2" [size]="44" (click)="next()"></app-icon>
+  <!-- <button
+    class="nav-btn next"
+    (click)="next()"
+    [disabled]="isEnd"
+  >
+    ›
+  </button> -->
+</div>

@@ -1,0 +1,1774 @@
+{"maintenance":{
+    "error-page":{
+        "012": {
+          "title" : "MAYA está en mantenimiento",
+          "description" : "Estamos actualizando nuestra web para ofrecerte un mejor servicio.<br>Regresa pronto para disfrutar de nuestras mejoras.<br>¡Gracias por tu paciencia!",
+          "description2" : "",
+          "imageUrl":"assets/v2/images/error-page/mantenimiento.png"
+        },
+        "005":{
+          "title" : "Acceso denegado",
+          "description" : "Lo sentimos, no tienes permisos para acceder a esta página",
+          "description2" : "<p class='error-link'>puedes volver a la <a class='error-link' href='#'>página anterior</a></p>",
+          "imageUrl":"assets/v2/images/error-page/acceso-denegado.png"
+        },
+        "998":{
+          "title" : "Página no encontrada",
+          "description" : "Lo sentimos no pudimos encontrar la página que buscas. Puede que haya sido eliminada o movida.",
+          "description2" : "<p>puedes volver a la <a href='#'>página anterior</a></p>",
+          "imageUrl":"assets/v2/images/error-page/pagina-no-encontrada.png"
+
+        },
+        "016": {
+          "title" : "MAYA está en mantenimiento",
+          "description" : "Estamos mejorando nuestra web para ofrecerte un mejor servicio. <span class='bold'>Si deseas puedes realizar tu pedido.</span>",
+          "description2" : "",
+          "urlGoToOrder" : "https://j6.yanbalcolombia.com/Portaldenegocio",
+          "urlIcorporacion" : "https://j6.yanbalcolombia.com/paginaweb/openenrollment",
+          "imageUrl":"assets/v2/images/error-page/mantenimiento.png"
+        }
+    }
+  },
+  "login": {
+    "title": "Iniciar Sesión",
+    "description": "Inicia sesión para empezar a gestionar tu negocio de la forma más eficiente.",
+    "countryCode": "Seleccione su pais",
+    "userCode": "Código",
+    "password": "Contraseña",
+    "linkForgotPassword": "¿Olvidaste tu contraseña?",
+    "labelSubmit": "Iniciar sesión",
+    "labelNotificationMX": "Sólo si eres usuario de México, ingresa aquí",
+    "errors":{  
+    "000": "Usuario y contraseña no coinciden, por favor, vuelve a intentarlo",  
+    "001":"No se pudo validar el dispositivo cliente",
+    "003":"Muchas gracias por tu interés en la herramienta. Muy pronto estará disponible.",
+    "004":"",
+    "005":"Número de intentos excedido. Comunícate con el Call Center.",
+    "006":"La aplicación no está disponible para ti. Comunícate con el Call Center.",
+    "007":"La aplicación no está disponible para ti. Comunícate con el Call Center.",
+    "008":"",
+    "009":"Directora no ha aceptado los términos y condiciones.",
+    "010":"Se necesita cambiar de contraseña. Ingresa <a class='link' href='{{changePasswordUrl}}' target='_blank'>aquí</a> para cambiarla.",
+    "011":"Cuenta bloqueada por sanción.",
+    "998":"",
+    "999":"Ocurrió un error al procesar la petición.",
+    "0000":"",
+    "012":"En estos momentos nos encontramos en mantenimiento. Por favor regresa más tarde.",
+    "013":"Tu perfil se encuentra restringido.",
+    "014":"No cuenta con paises asignados.",    
+    "016": "<strong>En estos momentos nos encontramos en mantenimiento.</strong> <ul style='margin-top: 8px;'><li>Para pasar pedidos ingresa <a href='https://j6.yanbalcolombia.com/Portaldenegocio' style='color: #d63384;'>aquí</a></li><li>Para incorporar ingresa <a href='https://j6.yanbalcolombia.com/paginaweb/openenrollment' style='color: #d63384;'>aquí</a></li></ul>"
+
+  }
+  },
+  "loginStaff": {
+    "title": "Sesión de Staff",
+    "description": "Hola {{username}}, indícanos a que FFVV deseas visualizar",
+    "countryCode": "Seleccione su pais",
+    "userCode": "Código",
+    "labelSubmit": "Escoger perfil",
+    "back": "Volver al inicio de sesión"
+  },
+  "logOut": "Salir",
+  "switchAccount": "Cambiar cuenta",
+  "header": {
+    "placeOrder": "Realizar Pedido",
+     "toolbarRestricted": "Tu perfil se encuentra restringido.",
+     "titleCampaign": "Campaña {{campaign}}"
+  },
+  "tyc": {
+    "title": "Términos y condiciones",
+    "labelAccept": "Leí y acepto",
+    "labelReject": "No acepto"
+  },
+  "nav": {
+    "HOME":{"name":"Inicio" ,"icon":"icon-home"} ,
+    "SEGU":{"name":"Mi Campaña" ,"icon":"icon-star"},
+    "NEGO_N1":{"name":"Mi Negocio" ,"icon":"icon-star"},
+    "GPER":{ "name":"Mi Grupo Personal" ,"icon":"icon-group" },
+    "CATD":{"name":"Mi Catálogo Digital" ,"icon":"icon-message"},
+    "PEDI_N1":{"name":"Mis Pedidos" ,"icon":"icon-cart" },
+    "PEDI":{"name":"Realizar Pedidos" ,"icon":"icon-message" },
+    "MPED":{"name":"Mis Pedidos" ,"icon":"icon-message" },
+    "MPED_TRF":{"name":"Mis Pedidos" ,"icon":"icon-message" },
+    "CREDY":{"name":"CrediYanbal" ,"icon":"icon-card" },
+    "HERR":{"name":"Mis Herramientas" ,"icon":"icon-favourite" },
+    "DDIR":{"name":"Reportes" ,"icon":"icon-message" },
+    "DDIR_TRF":{"name":"Reportes" ,"icon":"icon-message" },
+    "CURS":{"name":"Mis Cursos" ,"icon":"icon-graduate" },
+    "ACRD":{"name":"Cuadrante A" ,"icon":"icon-message" },
+    "APPL":{"name":"PAR+" ,"icon":"icon-message" },
+    "CONT":{"name":"Contáctanos" ,"icon":"icon-message"},
+    "AACT":{"name":"Actualizar Datos" ,"icon":"icon-message" },
+    "INCY":{"name":"Incorporación" ,"icon":"icon-like" },
+    "INCY_TRF":{"name":"Incorporación" ,"icon":"icon-like" },
+    "INYG":{"name":"Incorpora y Gana" ,"icon":"icon-message" },
+    "PNEG":{"name":"Portal de Negocio" ,"icon":"icon-message" },
+    "APYA_N1":{"name":"Aprendizaje" ,"icon":"icon-graduate" },
+    "APWS":{"name":"Mi Tienda Virtual" ,"icon":"icon-store"},
+    "CERET":{"name":"Certificado de Retenciones" ,"icon":"icon-store"}
+  },
+
+  "updateAt": "Actualizado al {{lastUpdate}} a las {{lastUpdateHours}}",
+  "home": {
+    "greeting": "¡Hola, ",
+    "toDayMessage": "¿Qué tenemos para ti hoy",
+    "showMore": "Ver más",
+    "seeLess": "Ver menos",
+    "kpi":{
+      "im": "Índice de morosidad",
+      "profit": "Ganancia",
+      "sales": "Venta personal",
+      "salesgp": "Venta GP",
+      "actives": "Activas GP",
+      "first_order": "Primeros pedidos",
+      "yanbal_credit": "Crédito Yanbal",
+      "total_debt": "Deuda actual",
+      "quadrant": "Cuadrante",
+      "flag_alert_status": "Alerta estatus calificado"
+    },
+    "cards": {
+      "back": "Volver al inicio",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "searchPlaceHolder": "Buscar por nombre o código",
+      "notFound":"No se encontró ningún resultado para estos filtros.",
+      "inactives": {
+        "firstDescription": "Contacta a tus Consultores que tienen todo listo para pasar pedido y ayúdales a activarse",
+        "status": "Reactivar",
+        "description":"¡Puedes activar a {{inactives}} CNS que podrían pasar pedido!",
+        "whatsAppText":"Hola *{{knownAs}}* 🧡 \r\n\r\n¿Quieres celebrar Navidad con *MÁS GANANCIAS*✨?\r\n\r\nAprovecha todo lo que tenemos esta Campaña 12:\r\n\r\n✅ Los mejores regalos de Navidad para tus clientes con *Ofertas de hasta 50% de descto*.\r\n✅ Perfume Temptation, Biomilk, Perlas bronceadoras y esmaltes en *Edición Limitada*.\r\n✅ Perfumes Ccori, Pasión, Dendur y Jaque con *Oferta exclusiva*.\r\n✅ Total Block con Oferta exclusiva.\r\n✅ Una Olla a presión de 5 litros para ti.\r\n\r\n¡Descubre más aquí: https://landings.yanbal.com/reactivacionco !\r\n📲¡Escríbeme para ayudarte a alcanzar más ganancias!",
+        "inactiveCampaignLabel": "Campañas de Inactividad",
+        "creditStatus": "Estado de Crédito",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        },
+        "title": "Reactivar",
+        "descriptionTitle":"Motiva a <strong> {{length}} Consultoras </strong> a que pasen pedido y reactiven."
+      },
+      "debtors": {
+        "firstDescription": "Contacta a tus Consultores que tienen deudas en esta Campaña",
+        "status": "Deudas",
+        "description": {
+          "pre": "¡Esta semana tienes",
+          "pos": "CNS con deuda por vencer!"
+        },
+        "whatsAppText":{
+          "hello":"Hola *{{knownAs}}* 👋 \r\n\r\n🚨Importante, no olvides que tienes deuda vigente:\r\n\r\n",
+          "reward":{
+            "whatsAppText":{
+              "0":"¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nHiciste un buen trabajo la Campaña pasada! \r\nRecuerda que esta Campaña puedes ganar increíbles incentivos si alcanzas algún nivel del Ganamás 🎁 \r\n\r\n",
+              "1":"¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste al siguiente incentivo del Ganamás:\r\n {{premios}} \r\n\r\n",
+              "2":"¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste a los siguientes incentivos del Ganamás: \r\n {{premios}} \r\n\r\n"
+            },
+            "whatsAppTextAward":{
+              "0":"🔶!{{premio}} del Nivel {{level}} ya casi es tuyo! Pasa pedido esta Campaña para recibir tu incentivo.",
+              "1":"🔶!{{premio}} del Nivel {{level}} te espera! Pasa pedido desde {{symbol}} {{threshold}} a más, para seguir calificando esta Campaña."
+            }
+          },
+          "firstOrder":"🚨Importante, no olvides que tienes deuda vigente:\r\n\r\n",
+          "currentDebt":"🚨Importante, no olvides que tienes deuda vigente:\r\n\r\n",
+          "debt":"*Código Consultora:* {{code}}\r\n*Monto de deuda:* {{currencySymbol}}{{subTotal}}\r\n*Fecha de vencimiento:* {{debtEnd}}\r\n*Días de vencida:* {{diffDays}}\r\n*Capital:* {{currencySymbol}}{{capital}}\r\n*Gastos:* {{currencySymbol}}{{bills}}\r\n*Interés:* {{currencySymbol}}{{interests}}\r\n\r\n",
+          "total":"*Deuda Total: {{debtTotal}}*\r\n\r\nEn el siguiente link podrás ver los canales de pago para cancelar tu deuda: https://bit.ly/3wC2e1y \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️."
+        },
+        "whatsAppTextPre":"Hola *{{knownAs}}* 🙌 \r\n\r\nVeo que tienes una deuda vigente, recuerda que es muy importante tener tus pagos al día para pasar pedido en las siguientes campañas! \r\n\r\n",
+        "whatsAppText2":"*Código Consultora:* {{code}}\r\n*Monto de deuda:* {{currencySymbol}}{{subTotal}}\r\n*Fecha de vencimiento:* {{debtEnd}}\r\n*Días de vencida:* {{diffDays}}\r\n*Capital:* {{currencySymbol}}{{capital}}\r\n*Gastos:* {{currencySymbol}}{{bills}}\r\n*Interés:* {{currencySymbol}}{{interests}}\r\n\r\n",
+        "whatsAppTextPost":"Deuda Total: {{debtTotal}}\r\n\r\nActualizado al *{{lastUpdate}}*\r\n\r\nSi tienes alguna consulta no dudes en contactarme 🧡",
+        
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        },
+        "title": "Deudas",
+        "descriptionTitle":"Contacta a tus <b>Consultoras</b> para que cancelen su deuda lo antes posible",
+        "tab1":{
+          "title":"Vencidas"
+        },
+        "tab2":{
+          "title":"Por Vencer"
+        }
+      },
+      "debtors1": {
+        "status": "Deudas",
+        "description":"¡Esta semana tienes {{debtorsExpireWeekQty}} CNS con deuda por vencer!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors2": {
+        "status": "Deudas",
+        "description": "¡Hoy vencen las deudas de {{debtorsExpireTodayQty}} CNS!", 
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors3": {
+        "status": "Deudas",
+        "description": "¡Hoy vence la deuda de {{debtorsExpireTodayQty}} CNS!", 
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors4": {
+        "status": "Deudas",
+        "description":  "Revisa aquí todas tus CNS que tienen deuda",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "debtors5": {
+        "status": "Deudas",
+        "description": "¡Esta Campaña tienes {{debtorsExpireCampaignQty}} CNS con deuda por vencer!", 
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      }
+      ,
+      "debtors6": {
+        "status": "Deudas",
+        "description":"¡Esta Campaña tienes {{debtorsExpiredCampaignQty}} CNS con deuda vencida!", 
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "retener": {
+        "status": "Retener",
+        "detalle": {
+          "tieneRegistros": {
+            "description": {
+              "text": "Motiva a <strong>{{lblContadorConsultoras}}</strong> para que {{lblVuelvan}} a pasar pedido y {{lblDisfruten}} de más beneficios.",
+              "var1": {
+                "singular": "{{contador}} Consultora",
+                "plural": "{{contador}} Consultoras"
+              },
+              "var2": {
+                "singular": "vuelva",
+                "plural": "vuelvan"
+              },
+              "var3": {
+                "singular": "disfrute",
+                "plural": "disfruten"
+              }
+            }
+          }
+        }
+      },
+      "firstorder4": {
+        "status": "Retener",
+        "description":
+          {"singular":"¡Motiva a {{qty}} CNS a que vuelva a pasar pedido y no pierdan su incentivo!",
+          "plural":"¡Motiva a {{qty}} CNS a que vuelvan a pasar pedido y no pierdan su incentivo!"
+          },
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "firstorder5": {
+        "status": "Retener",
+        "description":"¡Felicidades por retener al 100% de tus CNS!", 
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "firstorder": {
+        "firstDescription": "Contacta a tus Consultores que tienen todo listo para pasar su Primer Pedido",
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar una incorporada en Primer Pedido!", 
+        "whatsAppText":{
+          "0":"*{{knownAs}}* 🧡, todo está listo para que empieces tu historia de éxito.\r\n\r\n⚠️Pasa tu pedido por un monto mayor a *{{currencySymbol}}{{earningPlusLevel1}}* y llévate un *TOTAL BLOCK SPF 100* totalmente *GRATIS*.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y te ayudaré a ganar más fácil con Yanbal 🙋‍♀️.",
+          "1":"*{{knownAs}}* 🧡, todo está listo para que empieces tu historia de éxito.\r\n\r\nTu crédito Yanbal está aprobado para que empieces a ganar.\r\n\r\n⚠️Pasa tu pedido por un monto mayor a *{{currencySymbol}}{{earningPlusLevel1}}* y llévate un *TOTAL BLOCK SPF 100* totalmente *GRATIS*.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y te ayudaré a ganar más fácil con Yanbal 🙋‍♀️."
+        },
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        },
+        "title":"Sin primer pedido",
+        "descriptionTitle":"Motiva a <strong> {{length}} Consultoras </strong> para que hagan su Primer Pedido con Yanbal.",
+        "message": {
+          "joinDate": "Fecha de incorporación: {{incorporateCampaign}}",
+          "1": "Crédito aprobado: {{currencySymbol}}{{creditAmount}}",
+          "2": "Sin crédito aprobado"
+        }
+      },
+      "firstorder2": {
+        "status": "Sin Primer Pedido",
+        "description":"¡Puedes concretar {{firstorder}} incorporados en Primeros Pedidos!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "firstorder3": {
+        "status": "Sin Primer Pedido",
+        "description": "¡Incopora nuevos prospectos a tu Grupo Personal!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "repeating": {
+        "firstDescription": "Estos son tus Consultores que han pasado pedido en esta Campaña",
+        "status": "Activas",
+        "description":"¡Felicita y motiva a estas {{activas}} CNS al siguiente nivel del Ganamás!",
+        "publicSalesLabel": "Venta Pública",
+        "whatsAppText": {
+          "0": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Nivel {{level}} del Ganamás! 🎉\r\n\r\nAún puedes ganar más si colocas un pedido de *{{currencySymbol}}{{aditional}}* más, podrás ganar también los incentivos del Nivel {{nextLevel}} 🎁 \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️.",
+           "1": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Nivel {{level}} del Ganamás! 🎉\r\n\r\nAún puedes ganar más si colocas un pedido de *{{currencySymbol}}{{aditional}}* más, llegarás al Nivel {{nextLevel}} y podrás elegir llevarte:\r\n {{premios}}.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️.",
+           "2": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Nivel {{level}} del Ganamás! 🎉\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️.",
+           "3": "¡Felicitaciones, *{{knownAs}}* 🧡!\r\n\r\nCon tu venta de {{currencySymbol}}{{pv}} llegaste al Pedido Mínimo! 🎉\r\n\r\nAún puedes ganar más si colocas un pedido de *{{currencySymbol}}{{aditional}}* más, podrás ganar también los incentivos del Nivel Especial 🎁 \r\n {{premios}}.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️."
+         },
+         "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        },
+        "title":"Activas",
+        "descriptionTitle":"Motiva a <strong>{{length}} Consultoras </strong> para que califiquen al siguiente nivel del Ganamás."        
+      },
+      "repeating1": {
+        "status": "Activas",
+        "description": "¡Motiva a tus CNS a que pasen pedido y no pierdan sus incentivos!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "retain":{
+        "firstDescription": "Contacta a tus Consultores que han pasado pedido la Campaña anterior y podrían estar enganchados a un incentivo del Ganamás",
+        "status": "Retener",
+        "message": "Incentivo Enganchado N{{earningLevelPlusQualifying}}",
+        "messageSpecial": "Incentivo Enganchado Nivel Especial",
+        "whatsAppText":{
+          "0":"¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nHiciste un buen trabajo la Campaña pasada! \r\nRecuerda que esta Campaña puedes ganar increíbles incentivos si alcanzas algún nivel del Ganamás 🎁 \r\n\r\nCon las ofertas y promociones que tenemos para tus clientes podrás lograrlo! Te dejo por aquí el catálogo virtual para que lo compartas con ellos {{linkCatalogo}}\r\n\r\nSi tienes alguna consulta no dudes en contactarme 🧡",
+          "1":"¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste al siguiente incentivo del Ganamás:\r\n {{premios}} \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️.",
+          "2":"¡Felicitaciones *{{knownAs}}* 🎉 !\r\n\r\nCalificaste a los siguientes incentivos del Ganamás: \r\n {{premios}} \r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️."
+        },
+        "whatsAppTextAward":{
+          "0":"🔶!{{premio}} del Nivel {{level}} ya casi es tuyo! Pasa pedido esta Campaña para recibir tu incentivo.",
+          "1":"🔶!{{premio}} del Nivel {{level}} te espera! Pasa pedido desde {{symbol}} {{threshold}} a más, para seguir calificando esta Campaña."
+        },
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "nofirstorder1" : {
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar una incorporada en Primer Pedido!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "winningstart":{
+        "status": "Inicio Ganador",
+        "firstDescription": "Contacta a tus Consultores que están participando del Inicio Ganador",
+        "message": {
+          "1": "Motívala a alcanzar el incentivo del segundo pedido ganador",
+          "2": "Motívala a alcanzar el incentivo del tercer pedido ganador"
+        },
+        "whatsAppText":
+        {
+          "0":"¡Lo lograste, *{{knownAs}}* 🧡!\r\n\r\n¡Completaste la {{nroPedidoAnterior}} Campaña de tu Inicio Ganador 🎉 ! Te llevas: *{{premiosAnterior}}*\r\n\r\nAdemás:\r\n{{products}}\r\n¡Tienes oportunidad para ganar más!\r\nSi pasas tu {{nroPedido}} pedido ganador esta Campaña, recibirás un *{{premios}}*.\r\n\r\n🚨Importante: para ganar, tu pedido de esta Campaña debe ser de un monto mayor a {{currencySymbol}}{{earningAmount}}.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️.",
+          "ganamasLevel_1": "🔶!{{producto}} del Nivel {{level}} ya casi es tuyo! Pasa pedido esta Campaña para recibir tu incentivo\r\n",
+          "ganamasLevel_2": "🔶!{{producto}} del Nivel {{level}} te espera! Pasa pedido desde {{currencySymbol}}{{threshold}} para recibir tu incentivo\r\n"
+        },
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        },
+        "title":"Inicio Ganador",
+        "descripcionTitleInicioGanadorInformativo":"Obtén <strong class='s-16'> Productos de Catálogo Gratis </strong> en tus primeras 3 campañas.",
+        "descripcionInicioGanadorInformativo":"<strong class='s-16'>¡Recuerda!</strong> Además de las ganancias de este programa, sumarás las de tu <strong>Venta Personal y Ganamás.<strong class='s-16'> <br /><br /><strong>¡Con Yanbal ganas de muchas maneras!</strong>",
+        "descripcionVentaInicioGanadorInformativo":"Realiza una venta desde <strong class='s-16'>{{currencySymbol}}{{minimalAmount}} y recibe gratis en tu {{orderNumber}} pedido:</strong>",
+        "descripcionInicioGanadorInformativoRegalo1":"<strong class='s-16'>Elige entre 4 kits</strong> de Bienvenida con tu <strong class='s-16'>primer pedido.</strong>",
+        "descripcionInicioGanadorInformativoRegalo2":"Los productos de regalo se pueden cambiar si no hay stock disponible.",
+        "descripcionInicioGanadorInformativoRegalo3":"Los productos de regalo se pueden cambiar si no hay stock disponible.",
+        "valorizadoInicioGanadorInformativo": "Valorizado en {{currencySymbol}}",
+        "descriptionTitle":"Motiva a <strong>{{length}} Consultoras </strong> a realizar su pedido y ganar con Yanbal."  
+      },
+      "winningstart1":{
+        "status": "Inicio Ganador",
+        "description": "No tienes Consultores en Inicio Ganador",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "winningstart2":{
+        "status": "Inicio Ganador",
+        "description": "¡Felicita y motiva a estas {{winningstartQty}} CNS a seguir ganando incentivos!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "nofirstorder2" : {
+        "status": "Sin Primer Pedido",
+        "description": "¡Puedes concretar {{nofirstorderQty}} incorporadas en Primeros Pedidos!",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "fenix":{
+        "status": "Incorporable",
+        "description": "¡Puedes volver a incorporar a {{fenixQty}} CNS que se dieron de baja!",
+        "firstDescription": "Contacta a estos Consultores para volver a incorporarlos en tu red",
+        "whatsAppText":"¡*{{knownAs}}* 🧡, tenemos buenas noticias para ti!\r\n\r\nSi regresas y pasas pedido esta Campaña:\r\n✨Calificas para el Programa *Inicio Ganador*, en el que recibes hasta 3 productos GRATIS.\r\n✨Además, mantienes tu código de Consultora.\r\n\r\nRevisa el Catálogo y compártelo con tus clientes, tenemos sus productos favoritos en oferta. Míralo aquí👉: {{linkCatalogo}}\r\n\r\nSi tienes alguna duda, escríbeme y hagamos de esta tu mejor Campaña🙋‍♀️.",
+        "address": "Domicilio",
+        "lastOrder": "Último pedido C{{campaign}}S{{week}} - {{year}}",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        },
+        "title":"Incorporable",
+        "descriptionTitle":"Vuelve a incorporar a <strong> {{length}} Consultoras </strong> con 13 o más campañas sin que hayan realizado pedido."
+      },
+      "improve_im": {
+        "firstDescription": "Contacta a estos Consultores para mejorar tu Índice de Morosidad",
+        "status": "Mejora tu IM",
+        "description": {
+          "pre": "¡Esta semana tienes",
+          "pos": "CNS con deuda por vencer!"
+        },
+        "whatsAppTextPre":"Hola *{{knownAs}}* 👋 \r\n\r\nVeo que tienes una deuda vigente, recuerda que es muy importante tener tus pagos al día para pasar pedido en las siguientes campañas! \r\n\r\n",
+        "whatsAppText":"*Código Consultora:* {{code}}\r\n*Monto de deuda:* {{currencySymbol}}{{subTotal}}\r\n*Fecha de vencimiento:* {{debtEnd}}\r\n*Días de vencida:* {{diffDays}}\r\n*Capital:* {{currencySymbol}}{{capital}}\r\n*Gastos:* {{currencySymbol}}{{bills}}\r\n*Interés:* {{currencySymbol}}{{interests}}\r\n\r\n",
+        "whatsAppTextPost":"Deuda Total: {{debtTotal}}\r\n\r\nActualizado al *{{lastUpdate}}*\r\n\r\nSi tienes alguna consulta no dudes en contactarme 🧡",
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "reminders":{
+        "whatsAppText":{
+          "1": "Feliz Cumpleaños *{{knownAs}}*! 🥳🎂",
+          "2": "Felicidades *{{knownAs}}* por tu ascenso a {{titleCode}}! 🎉"
+        },
+        "alert":{
+          "informative": "Ganará como ",
+          "preventive" : "Pasa a cobranza coactiva en {{daysLeftPayment}}",
+          "alarm":"Se encuentra en cobranza coactiva"
+        }
+      },
+      "celebrations": {
+        "title": "Celebraciones",
+        "descriptionTitle": "¡Tienes {{length}} consultoras con eventos a celebrar esta campaña!",
+        "birthdayLabel": "Cumpleaños",
+        "statisticsLabel": "Ascendió a {{titleCode}}",
+        "whatsAppText":{
+          "1": "Feliz Cumpleaños *{{knownAs}}*! 🥳🎂",
+          "2": "Felicidades *{{knownAs}}* por tu ascenso a {{titleCode}}! 🎉"
+        }
+      }
+    },
+    "reminders":{
+      "title": "Recordatorio",
+      "birthdayLabel": "Felicita a {{knownAs}} por su cumpleaños",
+      "promotionsLabel": "Felicita a {{knownAs}} por su ascenso a {{titleCode}}",
+      "showMore": "ver más",
+      "seeLess": "ver menos",
+      "statisticsLabel": "De {{previousTitleCode}} a {{titleCode}}"
+    },
+    "bubbles": {
+      "inactives": {
+        "titleCamp": "Campañas inactivas",
+        "titlePedido": "Último pedido",
+        "title": "Campaña inactivas",
+        "title2": "Campañas inactivas",
+        "description": "Desde {{periodoInactivo}} no paso pedidos"
+      },
+      "ventaPersonal":{
+        "title":"Venta Personal",
+        "description":{
+          "sup" :"Superior {{simboloMoneda}}{{monto}} a {{campania}}",
+          "inf" :"Inferior {{simboloMoneda}}{{monto}} a {{campania}}",
+          "equ" :"Igual a {{campania}}" 
+       }
+        
+      },
+      "seguimientoGeneral":{
+        "title":"Seguimiento General"
+
+      },
+      "indiceMorosidad":{
+        "title":"Morosidad y deuda",
+        "link":"¿Qué es el IM?",
+        "labelDeuda":"Deuda GP",
+        "riesgoso": "IM Riesgoso",
+        "saludable": "IM Saludable",
+        "noCobro": "IM No Cobro",
+        "mensajeImSaludable":"¡Lo máximo! Sigue manteniendo un IM Sano en tu negocio.",
+        "mensajeImRiesgoso": "Paga {{simboloMoneda}}{{monto}} de tu deuda para que pases a un IM máximo de Cobro de honorarios.",
+        "mensajeImNoCobro": "Paga {{simboloMoneda}}{{monto}} de tu deuda para tener un IM Saludable.",
+        "mensajeImDeRiesgosoASaludable": "Paga {{simboloMoneda}}{{monto}} de tu deuda para que pases a un IM Saludable.",
+        "textoBotonCalculoIM": "¿Cómo calculo el IM?",
+        "mejoraTuIm": "<b>Mejora tu IM</b> y protege tu ganancia.",
+        "revisaEstadoDeuda": "Revisa el estado de las deudas",
+        "reportCalculadora": "Ver calculadora",
+        "reportEstadoDeuda": "Estado de Deuda",
+        "reportEstadoCuenta": "Estado de Cuenta"
+      },
+      "activePersonalGroup": {
+        "title": "Activas GP",
+        "titleMeta": "Meta campañal",
+        "titleStatus": "Estatus",
+        "meta": "Meta",
+        "metaSucces": "¡Lo lograste!",
+        "retained":"Retenidas",
+        "reactivated":"Reactivadas",
+        "firstOrders":"Primeros pedidos",
+        "askTitle":"¡Ten en cuenta!",
+        "askContent":"Cuando realices tu pedido personal, te añadiremos a este listado ya que tu también eres parte de tu GP.",
+        "totalActivated" : "Total de Activas" ,
+        "totalActivatedAsk" : "<div class='bold mb-8'>¡Ten en cuenta!</div> Una vez que realices tu pedido personal, te añadiremos al Total de Activas, ya que eres parte del GP."
+      },
+      "quadrant": {
+        "title": "Cuadrante",
+        "title2": "Cuadrante {{quadrant}}",
+        "A":"Crecimiento",
+        "B":"Potencial",
+        "C":"Recuperación",
+        "D":"Riesgo",
+        "textoBotonCuadrante": "¿Cómo alcanzo el Cuadrante A?"
+      },
+      "currentDebt": {
+        "title": "Deuda"
+      },
+      "personalGroupSales": {
+        "title": {
+          "0": "Venta Total",
+          "1": "Venta de Grupo Personal (GP)",
+          "2": "Venta de Grupo Familiar (FP)",
+          "3": "Venta Pública Personal"
+        },
+        "personalSaleLabel": "Venta Personal",
+        "groupSaleLabel": "Venta de red",
+        "groupSaleLabelGP": "Venta GP",
+        "personalPublicSaleLabel": "Venta Pública Personal",
+        "totalCreditLabel": "Meta {{campaign}}",
+        "growGoalGanaMasLabel": "Meta",
+        "growthGoalPercentage": "{{growthGoalPercentage}}% del MRM",
+        "growGoalDiffMajorZeroLabel": "Te falta {{growGoalDiff}} para llegar a la meta.",
+        "growGoalDiffEqualsZeroLabel": "Alcanzaste tu meta de la campaña.",
+        "growGoalDiffMinorZeroLabel": "<b>¡Felicitaciones!</b> Superaste tu meta en la campaña por {{growGoalDiff}}.",
+        "textButtonLabel": {
+          "DIR": "¿Cómo se define meta?",
+          "NODIR": "¿Qué es el MRM?"
+        },
+        "modalDataConfirm": {
+          "cancel": "Ignorar cambios",
+          "save": "Guardar",
+          "text": "Realizaste algunas modificaciones. ¿Deseas guardarlos antes de salir?"
+        },
+        "modalSuccessGoal": {
+          "donwload": "Descargar",
+          "shared": "Compartir",
+          "suptitle": "Obtenido en {{camp}} del {{year}}",
+          "title": "¡Felicidades, {{name}}!",
+          "subtitle1": "Lograste tu meta de Venta de Grupo Personal",
+          "subtitle2": "Tu dedicación te ha llevado a cumplir tus objetivos."
+        }
+      },
+      "yanbalCredit": {
+        "title": "Crédito",
+        "titleGP": "Crédito GP",
+        "titleMy": "Mi crédito",
+        "creditPending": "Pendientes",
+        "creditReject": "Rechazados",
+        "creditUseLabel": "Utilizado",
+        "creditAvaliable": "Disponible",
+        "total": "Crédito total",
+        "creditStatus": "Estado de crédito",
+        "applyForCredit": "Solicitar Crédito Yanbal",
+        "alerts": {
+          "retenido": "Paga tu deuda para habilitar tu crédito.",
+          "cerrado": "Paga tu deuda y haz un pedido en efectivo para habilitar crédito.",
+          "cancelado": "Debes solicitar nuevamente tu crédito.",
+          "rechazado": "Tu crédito no fue aprobado por que se encuentra en la Central de Riesgos."
+        },
+        "ask": {
+          "title": "Composición",
+          "balanceInFavorLabel": "Saldo a favor",
+          "creditYanbalLabel": "Crédito Yanbal"
+        }
+      },
+      "ganamas": {
+        "title": "Incentivos Ganamás",
+        "titleGP": "Incentivos GP",
+        "titleMy": "Mis Incentivos",
+        "titleRetener": "Incentivos calificados (Retener)",
+        "titleActivas": "Cerca del Incentivo (Activas)",
+        "label": "incentivo",
+        "labelMay": "Incentivo",
+        "label_pl": "incentivos",
+        "noData": "0",
+        "noDataCamp": "No tienes incentivos",
+        "unicampañal": "Unicampañal",
+        "bicampañal": "Bicampañal",
+        "ganado": "Ganado",
+        "calificado": "Calificado",
+        "salesPersonal": "Venta Personal",
+        "titleModal": "Mis Ganamás",
+        "cardGenericTitle": "¡A más pedidos, más incentivos!",
+        "cardGenericSubTitle": "Realiza más pedidos y alcanza nuevos niveles",
+        "alertsCard": {
+          "salesPersonalQualified": "Realiza una venta personal y califica a un incentivo",
+          "salesPersonalLost": "Realiza una venta personal para no perder tu incentivo",
+          "salesPersonalLostPl": "Realiza una venta personal para no perder tus incentivos",
+          "salesPersonalWon": "<b>Tienes 1 incentivo de la {{camp}}</b></br>¡Haz una venta personal y consíguelo!",
+          "salesPersonalWonPl": "<b>Tienes {{num}} incentivos de la {{camp}}</b></br>¡Haz una venta personal y consíguelos!",
+          "salesPersonalQualifiedAmount": "Realiza una venta personal de <b>{{amount}}</b> para seguir calificando",
+          "salesPersonalQualifiedAmountPl": "Realiza una venta personal de <b>{{amount}}</b> para conseguir tus incentivos"
+        },
+        "cnsWonAlert": "<b>¡Felicitaciones!</b> Todas tus CNS lograron retener sus incentivos",
+        "cnsLostAlert": "<b>{{numCns}} CNS</b> perdieron sus incentivos",
+        "cnsQualifiedAlert": "calificaron a un nuevo incentivo",
+        "alertsAwards": {
+          "pending": "Haz un pedido en la <b>{{camp}}</b> y llévate tu incentivo",
+          "pendingAmount": "Haz un pedido de <b>{{amount}} en la {{camp}}</b> para seguir calificando",
+          "qualified": "¡Sigues calificando para tu incentivo!",
+          "won": "¡En la <b>{{camp}}</b> recibirás tu incentivo!"
+        },
+
+        "awardcumulative": "Incentivo Acumulable",
+        "awardNoCumulative": "Incentivo No Acumulable",
+        "awardLevel": "Nivel {{nivel}}",
+        "awardSpecialLevel": "Nivel Especial",
+        "awardStatus": {
+          "qualified": "Calificado",
+          "notQualified": "No calificado"
+        }
+      },
+      "ganancia": {
+        "title": "Ganancia estimada actual",
+        "titleNotCamp": "Ganancia",
+        "btnView": "Mostrar ganancia",
+        "btnNotView": "Ocultar",
+        "subtitle": "Composición de la ganancia",
+        "labelEscalaDscto": "Escala de {{descuento}}% dscto.",
+        "labelGp": "Grupo Personal",
+        "labelBonoQuadrant": "Bono Cuadrante A",
+        "profitJoinEarnLabel": "Incorpora y Gana",
+        "profitGrowByGrowingLabel": "Crece Haciendo Crecer",
+        "profitTrainAsDirLabel": "Fórmate como Directora",
+        "reportHonorario": "Reporte de honorarios",
+        "alerts": {
+          "currentCampaignMinorLastCampaign" : "En la {{lastCampaign}} lograste ganar {{profitLastCampaign}} <b>¡Sigue avanzando y supérate!</b>"        
+        },
+
+        "currentCampaignLabel": "Ganancia estimada en {{currentCampaign}}:",
+        "previousCampaignLabel": "Ganancia en {{currentCampaign}}:",
+        "profitDiscountScaleLabel": "Ganancia por escala de descuento {{discountScale}}",
+        "profitPersonalGroupLabel": "Ganancia Grupo Personal",
+
+        "profitProyectedGrowByGrownLabel": "Ganancia proyectada en {{projectedCampaign}} de Crece Haciendo Crecer:",
+        "profitProyectedTrainAsDirLabel": "Ganancia proyectada en {{projectedCampaign}} de Fórmate como Directora:",
+        "profitLastAlert": "Recuerda que para asegurar la ganancia proyectada, tus hijas y nietas <b>tienen que pagar completo su deuda antes del vencimiento. Además, tu debes realizar un pedido mínimo.</b>"
+      },
+      "datosPersonales":{
+        "title": "Datos Personales",
+        "birthday": "Cumpleaños",
+        "code": "Código",
+        "cod": "Cod.",
+        "sponsor": "Recomendante",
+        "address": "Dirección",
+        "whatsAppText": "Hola {{name}}",
+        "dateBirthday": "{{day}} de {{month}}"
+      },
+      "meta": {
+        "title":"Proyecta tu campaña",
+        "titleDetail":"Proyección de campaña ",
+        "retenidas":"Retenidas",
+        "reactivadas":"Reactivadas",
+        "pedidos":"Primeros Pedidos",
+        "ventaPublica":"Venta Pública",
+        "montoValidate":"Monto no válido",
+        "promedio":"promedio por Activa",
+        "ventaProyectada":"Venta proyectada",
+        "ventaLograda":"Venta lograda",
+        "ganancia":"Ganancia estimada",
+        "activas":"Activas",
+        "span":"{{ percentage }}% de activas {{camp}}",
+        "btnLogro":"Ver logro",
+        "btnReiniciar":"Reiniciar",
+        "btnGuardar":"Guardar meta",
+        "btnEntendido":"Entendido",
+        "tooltip":"Promedio de las últimas 3 campañas",
+        "tooltipGanancia":"La ganancia se calcula en base al {{percentage}}% de tu Venta Neta"
+      },      
+      "productivas": {
+        "title": "Consultoras Productivas",
+        "goal": "Meta: {{goal}}",
+        "goalReached": "Meta: {{goal}} ¡Lo lograste!",
+        "description": "Motiva a tus CNS a hacer pedidos del Nivel 2 a más.",
+        "tooltipTitle": "¡Tu puedes!",
+        "tooltipContent": "La meta es que {{percent}}% de tu Grupo personal sean productivas, llegando al N2 Ganamás o más."
+      },
+      "sections":{
+        "premiosGanamas": "Premios Ganamás",
+        "premiosGanamasPrev": "Premios Ganamás",
+        "morosidadDeuda": "Morosidad y deuda",
+        "morosidadDeudasPrev": "Morosidad y deuda",
+        "cudrante": "Cuadrante",
+        "cudrantesPrev": "Cuadrante",
+        "credito": "Crédito",
+        "creditosPrev": "Crédito",
+        "gananciaEstimada": "Ganancia estimada actual",
+        "gananciaEstimadasPrev": "Ganancia",
+        "consultorasProductivas": "Consultoras productivas",
+        "consultorasProductivassPrev": "Consultoras productivas"
+      }
+    },
+    "ganamas":{
+      "title":"Ganamás",
+      "btnVerTodo": "Ver mis Incentivos",
+      "Nivel0" : "Nivel Especial",
+      "threshold": "<span class='bold'>¡No pierdas tu incentivo! </span><span>Solo te faltan </span><span class='bold'>{{currency}}{{amount}}</span><span> para llegar al </span><span class='bold'>Nivel {{level}}.</span>",
+      "campaign": "Unicampañal",
+      "bi-campaign": "Bicampañal"
+    },
+    "materialsCampaign":{
+      "title": "Materiales de Campaña",
+      "catalogue":"Catálogo C{{campaign}}",
+      "betweenus":"Entrenos C{{campaign}}",
+      "materials":"Materiales C{{campaign}}"
+    },
+    "banner": {
+      "INCORPORA_Y_GANA":{
+        "text": "Revisa tu avance del Programa <strong>Incorpora y Gana</strong>",
+        "url": "/mi-campanha-actual/incorpora-y-gana",
+        "icon": "../../../../../assets/v2/images/dream.svg"
+      },
+      "INICIO_GANANDOR":{
+        "text": "Entérate como ganar con el Inicio Ganador",
+        "url": "/inicio/inicio-ganador-informativo"
+      },
+      "CRECE_CON_YANBAL":{
+        "text": "Enterate como <strong>Crecer con Yanbal</strong>",
+        "url": "{urlReplace}",
+        "icon": "../../../../../assets/v2/images/crece-yanbal.svg"
+      },
+      "ELIGE_CRECER":{
+        "text": "Revisa tu avance del Programa <strong>Elige Crecer</strong>",
+        "icon": "../../../../../assets/v2/images/deuda-por-vencer-image.png"
+      },
+      "enterHere": "Ingresa aquí",
+      "knowhere": "Ingresa aquí",
+      "title":"Banners"
+    },
+    "quickLinks":{
+      "titleIncorporar": "Incorporar",
+      "titleConstancia": "Constancia"
+    },
+    "orderTracker":{
+      "typePersonal": "Pedido Personal",
+      "typeDelivery": "Yanbal Delivery",
+      "resumenOrderTitle": "Tienes <strong>{{numeroPedidos}}</strong> pedidos activos",
+      "resumenOrderMessage": "Revisa el estado de tus pedidos aquí"
+    },
+    "inicioGanador":{
+      "title": "Mi Inicio Ganador",
+      "linkmessage": "Llévalos gratis",
+      "winningMessage": "¡Lo ganaste!",
+      "winningNextMessage": "Campaña {{campana}}"
+    }
+  },
+  "perfil":{
+    "title": "Mi Perfil",
+    "gender": {
+      "Female": "Femenino",
+      "Male": "Masculino"
+    }
+  },
+  "grupoPersonal":{
+    "title": "Grupo Personal",
+    "updateAt": "Actualizado",
+    "howToReadStructure":"Leyenda",
+    "notFound":"No se encontró ningún resultado para estos filtros.",
+    "viewStructure":"Mi estructura",
+    "viewReports":"Reportes",
+    "viewStructureFrom":"Descargar estructura de",
+    "searchPlaceHolder":"Buscar",
+    "vp":"Venta Personal",
+    "vg":"Venta Grupal",
+    "labelOrderBy":"Ordenar por",
+    "labelFilterBy":"Filtrar por",
+    "filters":{
+      "title":"Filtrar por:",
+      "byTitle":"Por nivel",
+      "byActivity":"Por actividad",
+      "byDebts":"Por deuda",
+      "bySale":"Por monto de venta",
+      "clearFilters":"Limpiar filtros",
+      "applyFilters":"Aplicar filtros",
+      "ganaMas":"Por Nivel de Ganamás",
+      "winningStart":"Por inicio ganador",
+      "byInactiveCampaigns": "Por campañas inactivas",
+      "byScaleDiscount": "Por escala de descuento"
+    },
+    "sorting":{
+      "title":"¿Cómo deseas ordenar?",
+      "sortLabel":"Ordenar",
+      "cancelLabel":"Cancelar",
+      "criteria": {
+        "1": "Niveles",
+        "2": "Nombre",
+        "3": "Apellido",
+        "4": "Venta Personal mayor a menor",
+        "5": "Venta Personal menor a mayor"
+      }
+    },
+
+    "modalReadStructure":{
+      "title":"¿Cómo leer mi estructura?",
+      "description":"Cada una de ellas estará con un color dependiendo de si es:",
+      "active":"Activa",
+      "inactive":"Inactiva",
+      "newConsultant":"Nueva Consultora",
+      "debtor":"Deudora",
+      "withoutFirstOrder":"Incorporada sin Primer Pedido",
+      "more":"Además",
+      "moreDescription":"Status Calificado es diferente al Status Permanente."
+    },
+    "modalViewStructure":{
+      "title":"Conoce tu estructura",
+      "labelDownload": "Descargar",
+      "content": "Descarga el PDF e imprime tu estructura. Te recomendamos usarla en tus reuniones de <strong>Gestión de Emprendedoras</strong>."
+    },
+    "modalViewStructure2":{
+      "title":"Descarga su estructura",
+      "labelDownload": "Descargar PDF",
+      "content": "Descarga el PDF e imprime su estructura para que puedas trabajar con ella durante esta Campaña."
+    },
+    "modalViewStructure3":{
+      "title":"Descargar la estructura de:",
+      "labelDownload": "Descargar",
+      "content": "Úsa este PDF en tus reuniones de <b>Gestión de Emprendedoras</b>"
+    },
+    "detail":{
+      "back": "Volver a Grupo Personal",
+      "statusQualified": "Status Calificado",
+      "userCode": "Código",
+      "birthday": "Cumpleaños",
+      "noPhone": "Sin celular",
+      "personalSalesButton": "Venta Personal",
+      "groupSalesButton": "Venta Grupal",
+      "publicSalesLabel": "Venta Pública",
+      "totalDebtLabel": "Deuda Total",
+      "inactiveCampaignLabel": "Campañas Inactivas",
+      "publicSalesGPLabel": "Venta Pública GP",
+      "activeConsultantLabel": "Consultores activos",
+      "delinquencyRateLabel": "Índice de morosidad",
+      "totalDebtGPLabel": "Deuda GP Total",
+      "deliquencyLabel": "Morosidad",
+      "reactiveLabel": "Reactivadas",
+      "retainedLabel": "Retenidas",
+      "firstOrderLabel": "Primer Pedido",
+      "IMControllatedMessage": "Recauda al menos {{imControlledFormatted}} para reducir tu IM y tener ganancias",
+      "DiffLastPvMessage": {
+        "currentPvMajorLastPv": "Superó en {{value}} a la {{abreviateLastCampaign}}",
+        "currentPvEqualsLastPv": "Igual a la {{abreviateLastCampaign}}",
+        "currentPvMinorLastPv": "Menor en {{value}} a la {{abreviateLastCampaign}}",
+        "NoSales":"Sin Venta"
+      },
+      "sponsorLabel": "Recomendante",
+      "imModal": {
+        "title": "¿Cómo calcular el índice de morosidad?",
+        "subTitle": "Se calcula dividiendo la deuda total del grupo personal de las últimas 52 semanas entre la venta neta del mismo periodo.",
+        "formula": {
+          "dividend": "Deuda total de las últimas 52 semanas",
+          "divider": "Venta neta de las últimas 52 semanas",
+          "multiplying": "x 100"
+        },
+        "subTitle2": "En Ecuador, {{maxImAlto}}% es el mínimo necesario para tener ganancias.",
+        "light": {
+          "range1": "IM Saludable: Menor a {{maxImSano}}%",
+          "range2": "IM Controlado: De {{minImContralado}}% a {{maxImControlado}}%",
+          "range3": "IM Riesgoso: De {{minImAlto}}% a {{maxImAlto}}%",
+          "range4": "IM de No Cobro: Mayor a {{minImNoCobro}}%"
+        }
+      }
+    },
+    "recomendante":{
+      "title":"Recomendante",
+      "whatsAppText": "Hola {{name}}"
+    },
+    "leyenda":{
+      "title": "Leyenda",
+      "subTitle": "<strong>Aprovecha al máximo</strong> el documento de estructura y crece con Yanbal",
+      "colores": {
+        "title": "¿Qué significa los colores?",
+        "activa": "Activa",
+        "nuevaConsultora": "Nueva Consultora",
+        "inactiva": "Inactiva",
+        "deudora": "Deudora",
+        "sinPrimerPedido": "Sin Primer Pedido"
+      },
+      "abreviaturas": {
+        "title": "¿Qué significan las abreviaturas?",
+        "cns": "Consultora",
+        "cem": "Consultora Emprendedora",
+        "cems": "Consultora Emprendedora Senior",
+        "asp": "Aspirante"
+      },
+      "grupoPersonal": {
+        "title": "¿Qué es Grupo Personal (GP)?",
+        "subTitle": "Se conforma por tus Consultoras hijas, nietas, bisnietas, etc. Es decir, son todas las activas o inactivas  que se encuentran en Yanbal gracias a tí.",
+        "alertTitle": "Recuerda que tener más personas en tu Grupo Personal siempre te beneficiará para alcanzar nuevas metas y obtener mayores ganancias."
+      }
+    }
+  },
+  "seguimiento":{
+    "title" : "Mi Campaña",
+    "back": "Volver a Mi Campaña",
+      "dreamTravel": "Viaje {{dream}}",
+      "dreamReward": "Bono",
+      "draeamTitle":"Sueño PAR+ Estrella {{star}}",
+      "publicSale": "Venta Pública Grupal",
+      "personalGroupSale": "Venta de Grupo Personal (GP)",
+      "familyGroupSale": "Venta de Grupo Familiar (GF)",
+      "activeConsultants":"Consultoras Activas",
+      "imTitle":"Índice de morosidad",
+      "debtorsLink":"ver deudas",
+      "activityTotal":"Por actividad: {{activityTotal}}",
+      "qualificationStatus":"Por status de calificación: {{ statusTotal }} ",
+      "CNS":"CNS",
+      "CEM":"CEM",
+      "CES":"CES",
+      "CEMSenior":"CEM Senior",
+      "ASP":"ASP",
+      "morosas":"Morosas",
+      "imMessage":"Recauda al menos {{ currencySymbol}}{{ minimumToPayForControlledIM }} para reducir tu IM y tener ganancias.",
+      "imMessageDir":"Recauda al menos {{ currencySymbol}}{{ minimumToPayForControlledIM }} para reducir tu IM y cobrar tus honorarios.",
+      "gananciaGP": "Ganancia GP",
+      "cuadrante": "Cuadrante",
+      "profitHigher": "Superó en {{lastGV}} a la {{lastCampaign}}",
+      "profitMinor":"Menor en  {{lastGV}}   a la {{lastCampaign}}",
+      "profitEqual" :"Igual a la {{lastCampaign}}",
+      "termsModal": {
+        "title": "¿Como se define mi meta de venta cada campaña?",
+        "subTitle": "La meta de venta es definida por tu Sueño PAR+, cada campaña se calcula el monto necesario para cumplir tu sueño.",
+        "formula": {
+          "dividend": "Monto faltante para cumplir el sueño",
+          "divider": "# de campañas que restan en el año",
+          "result": "= Meta Venta"
+        },
+        "footerTitle": "No olvides revisar en MAYA tu Reporte PAR+"
+      },
+      "mrmModal": {
+        "title": "¿Que es MRM?",
+        "subTitle": "El MRM (Monto Requerido Mínimo) es <span class='bold'>{{mrmAmount}}</span>, te ayuda a establecer metas en tú Carrera de Liderazgo.",
+        "subTitle2": "Si deseas crecer a {{nextStatus}}, uno de los requisitos es que puedas alcanzar <span class='bold'>{{mrmAmount}} en esta campaña ({{mrm}}% del MRM)</span>."
+      },
+      "indiceMorosidadModal":{
+        "title": "¿Qué significan los colores en el IM?",
+        "subTitle": "¡Toma atención! Nuestro consejo es que siempre lo mantengas en Saludable.",
+        "titleCard": "Índice de Morosidad (IM) {{campaign}}",
+        "period": "Período: {{periodo}}",
+        "overdueDebts": "Deudas vencidas",
+        "netSale": "Venta Neta",
+        "personalGroup": "Grupo Personal",
+        "imPercentage": "La división de ambos es tu porcentaje de IM",
+        "alert": "¡Plazo de Extensión! Tienes la oportunidad de pagar <strong>las deudas vencidas de tu Grupo Personal</strong> hasta el término de la {{campaign}}  y así reducir tu IM."
+      },
+      "quadrantModal": {
+        "title": "¿Cómo alcanzo el Cuadrante A?",
+        "A": {
+          "title": "A. Crecimiento",
+          "description": "<ul><li>Cumple primeros pedidos</li><li>Cumple Venta</li></ul>"
+        },
+        "B": {
+          "title": "B. Potencial",
+          "description": "<ul><li>No cumple primeros pedidos</li><li>Si cumple la venta</li></ul>"
+        },
+        "C": {
+          "title": "C. Recuperación",
+          "description": "<ul><li>Cumple primeros pedidos</li><li>No Cumple Venta</li></ul>"
+        },
+        "D": {
+          "title": "D. Riesgo",
+          "description": "<ul><li>No cumple primeros pedidos</li><li>No cumple la venta</li></ul>"
+        }
+      },
+      "ganancia": {
+          "titulo":"Ganancia",
+          "gananciaActual": "Ganancia en {{ campana }}",
+          "ocultarGanancia": "Ocultar ganancia",
+          "mostrarGanancia": "Mostrar ganancia"
+
+      },
+      "ventaGrupoPersonal":{
+        "titulo":"Venta de Grupo Personal (GP)",
+        "textoBotonMeta":"¿Cómo se define mi meta?"
+      },
+      "activasGrupoPersonal":{
+        "titulo":"Activas Grupo Personal",
+        "textoTab01": "Por actividad",
+        "textoTab02": "Por niveles"
+      },
+      "indiceDeMorosidad":{
+        "titulo":"Índice de morosidad",
+        "imRiesgoso": "IM Riesgoso",
+        "textoBotonCalculoIM": "¿Cómo calculo el IM?"
+      },
+      "DeudaGPTotal":{
+        "titulo":"Deuda GP Total",
+        "deudaPersonalCampanha": "Deuda Personal en {{campanha}}",
+        "deudaGrupalCampanha": "Deuda Grupal en {{campanha}}",
+        "textoTab01" :"Personal",
+        "textoTab02"  :"Grupal",
+        "textoBotonInteres": "¿Qué sanciones existen?",
+        "textoEstadoCuenta": "¿Quieres ver más detalle de tu <strong>Estado de cuenta</strong>? <a href='#' class='bold text-decoration-underline'>Ver Reporte</a>",        
+        "textoEstadoDeuda": "Consulta el <strong>Estado de deudas</strong>? de campañas anteriores. <a href='#' class='bold text-decoration-underline'>Ver Reporte</a>",
+        "textoEfectuarPago": "Efectuar Pago",
+        "deudas": "Deudas",
+        "mensajeDeudas": "Motiva a que tus Consultoras paguen su deuda en la campaña.",
+        "mensajeDeudasConContador": "Motiva a que {{cantidadConsultoras}} Consultoras paguen su deuda en la campaña.",
+        "verConsultoras" : "Ver Consultoras",
+        "capital" : "Capital",
+        "interesesYGastos" : "Intereses y gastos",
+        "paymentLabel" : "Pago a cuenta",
+        "personalDebtCampaing" : "Deuda personal en {{campaign}}",
+        "DebtPaid" : "Deuda pagada",
+        "DueDateDebt": "Vencimiento {{dueDateDebt}}",
+        "MontoOriginal": "Monto Original: {{originalAmount}}"
+      },
+      "creditoYanbal":{
+        "titulo":"Crédito Yanbal",
+        "textoSolicitarCredito":"Solicitar Crédito Yanbal" 
+      },
+      "quadrant":{
+        "titulo":"Cuadrante",
+        "subTitulo": "Cuadrante {{quadrant}}",
+        "A":"Crecimiento",
+        "B":"Potencial",
+        "C":"Recuperación",
+        "D":"Riesgo",
+        "textoBotonCuadrante": "¿Cómo alcanzo el Cuadrante A?"
+      },
+      "personalGroupSales": {
+        "title": {
+          "1": "Venta de Grupo Personal (GP)",
+          "2": "Venta de Grupo Familiar (GF)"
+        },
+        "personalSaleLabel": "Venta Personal",
+        "publicSaleLabel": "Venta Pública",
+        "groupSaleLabel": "Venta de red",
+        "totalCreditLabel": "Meta {{campaign}}",
+        "growGoalDiffMajorZeroLabel": "Te falta {{growGoalDiff}} para llegar a la meta.",
+        "growGoalDiffEqualsZeroLabel": "Alcanzaste tu meta de la campaña.",
+        "growGoalDiffMinorZeroLabel": "<b>¡Felicitaciones!</b> Superaste tu meta en la campaña por {{growGoalDiff}}.",
+        "textButtonLabel": {
+          "DIR": "¿Cómo defino mi meta?",
+          "NODIR": "¿Qué es el MRM?"
+        }
+      },
+      "yanbalCredit": {
+        "title": "Crédito Yanbal",
+        "creditUseLabel": "Utilizado",
+        "creditAvaliable": "Disponible",
+        "total": "Crédito total",
+        "creditStatus": "Estado de crédito",
+        "alerts": {
+          "retenido": "Debes pagar tu deuda para habilitar tu crédito.",
+          "cerrado": "Debes pagar tu deuda y hacer un pedido en efectivo para habilitar tu crédito.",
+          "cancelado": "Debes solicitar nuevamente tu crédito."
+        }
+      }
+      ,"solicitCreditStatus":{
+        "title":"!Aún no has <br/> Solicitado tu crédito!",
+        "text-info":"Solicita tu crédito y lleva tu negocio al <br> siguiente nivel. ¡Más pedidos, más <br>clientes, más ventas!",
+        "link-credit":"Solicitar Crédito de Yanbal"
+      }
+
+
+    
+
+  },
+  "incorporaYGana": {
+    "title": "Seguimiento del Incorpora y Gana",
+    "subTitle": "Entérate cómo ganar con el <strong>Incorpora y Gana</strong>",
+    "btnLabel": "Conoce aquí",
+    "realizaPrimeraIncorporacion": {
+      "title": "¡Realiza tu primera incorporación!",
+      "p": "Nosotros te ayudamos a darle seguimiento de una manera fácil y accionable."
+    },
+    "ganancia": {
+      "title": "Ganancia",
+      "title2": "Ganancia por <span class='cap bold s-16'>{{name}}</span>&nbsp;",
+      "titleCode": "Código: {{code}}",
+      "participantes": "Participantes",
+      "tabla": {
+        "columnas": {
+          "nroCampania": "Nro Campaña",
+          "montoPedido": "Monto pedido ({{moneda}}{{monto}} min)",
+          "diasAPagar": "Días para pagar",
+          "recibes": "Recibes"
+        }
+      },
+      "proximaFechaPago": "Próxima fecha de pago",
+      "noOlvidesPagar": "No olvides de pasar tu <strong>Pedido Personal</strong> por un monto mayor a <strong>{{moneda}}{{monto}}</strong> y pagarlo.",
+      "messages": {
+        "success": "<strong>¡Continúa adelante!</strong> Aún tienes una siguiente Campaña para ganar.",
+        "success2": "<strong>¡Qué nada te detenga!</strong> ¡Pronto recibiras tu pago!",
+        "info": "<strong>¡Empieza a ganar!</strong> Motiva a que pase su Primer Pedido, lo pague y gana por incorporar.",
+        "info2": "¡Estas a punto de que tu Nueva Consultora logre pasar el monto minimo para participar en el programa!",
+        "alert": "<strong>¡No dejes para el final!</strong> Recuérdale que pague su pedido lo antes posible, así aseguras tu ganancia.",
+        "alert2": "Tu Nueva Consultora ha realizado una devolución de productos.",
+        "danger": "<strong>¡No te rindas!</strong> !Sigue incorporando a Nuevas Consultoras y logra un 3 de 3.",
+        "gray": "¡<span class='name cap'>{{nombre}}</span> ganó con su <strong>{{nroPedido}} pedido</strong> del <strong>Inicio Ganador</strong> un <strong>{{producto}}</strong> valorizado en <strong>{{moneda}}{{monto}}</strong>!",
+        "gray2": "¡<span class='name cap'>{{nombre}}</span> ganó con su <strong>{{nroPedido}} pedido</strong> del <strong>Inicio Ganador</strong> un <strong>{{producto}}</strong>!"
+      },
+      "nroPedido": {
+        "0": "",
+        "1": "primer",
+        "2": "segundo",
+        "3": "tercer"
+      }
+    },
+    "incorporacion": {
+      "title": "Incorporación",
+      "fechaIncorporacion": "Fecha de incorporación",
+      "fechaPrimerPedidor": "Fecha de su primer pedido"
+    }
+  },
+  "incorporaYGanaBoletin": {
+    "title": "¿Cómo gano con el Incorpora y Gana?",
+    "subTitle": "<strong>¡Gana hasta {{moneda}}{{monto}} por cada persona que incorpores y retengas!</strong>",
+    "subTitle2": "¡Presta atención a estos 5 pasos y gana!",
+    "wizard": {
+      "1": {
+        "title": "1. Incorporas",
+        "body": "Invita a Lucía a formar parte de tu Grupo Personal.",
+        "message": "Para tener una campaña exitosa, enseña siempre a usar todas las herramientas de venta Yanbal."
+      },
+      "2": {
+        "title": "2. Ambas pasan pedido",
+        "body": "Asegúrate que Lucía y tú pasen su pedido personal por un <strong>monto igual o mayor a {{moneda}}{{monto}}</strong>.",
+        "body2": "<strong>¡Felicitaciones!</strong> Ahora ya eres una Consultora Emprendedora.",
+        "message": "Ambas pueden hacer varios pedidos durante la campaña y alcanzar los <strong>{{moneda}}{{monto}}</strong> de Venta Pública."
+      },
+      "3": {
+        "title": "3. Ambas pagan su pedido",
+        "body": "Asegúrate que Lucía y tú <strong>paguen a tiempo sus respectivos pedidos</strong> a través de los diferentes medios de pago que ofrece Yanbal.",
+        "message": "Ambas tienen máximo al cierre de la siguiente campaña de realizado su pedido para pagar.",
+        "btnLabel": "Medios de pagos"
+      },
+      "4": {
+        "title": "4. ¡Ganaste {{moneda}}{{monto}}!",
+        "body": "<strong>Recibirás el pago de tus {{moneda}}{{monto}}</strong> en tu tarjeta Yanbal después de que Lucía y tú hayan pagado su pedido.",
+        "message": "Si Lucía ha sido tu primera incorporación, pronto recibirás la <strong>Tarjeta Yanbal</strong>, donde recibirás tu pago ¡Disfrútala!",
+        "btnLabel": "Conoce cuándo te pagarán"
+      },
+      "5": {
+        "title": "5. ¡Retenla y gana {{moneda}}{{monto}}!",
+        "body": "Continúa motivando a Lucía para que <strong>pase y pague sus pedidos en las dos próximas campañas</strong>, ¡así podrás ganar {{moneda}}{{monto}} adicionales!",
+        "body2": "Terminada estas tres campañas, <strong>habrás ganado {{moneda}}{{monto}}</strong>. ",
+        "body3": "Imagínate si traes 3, 4, 5 o las que te propongas. <strong>¡Con Yanbal, no tienes límites para ganar!</strong>",
+        "message": "Al seguir incorporando podrás disfrutar de este beneficio y ascender como <strong>CEMS ¡Así podrás tener aún más ganancias!</strong>"
+      }
+    },
+    "alert": "Además de la ganancia del Incorpora y Gana, también ganas tu Venta Personal y el Ganamás. ¡Con Yanbal ganas de muchas maneras!",
+    "modalWhenPaid": {
+      "title":"Conoce cuándo te pagarán",
+      "labelOK": "Entendido",
+      "content": "<strong>Si tienes una tarjeta Yanbal</strong>, recibirás tu pago en la semana 1 de la siguiente campaña.",
+      "content2": "<strong>Si es tu primera incorporación y no tienes una tarjeta Yanbal:</strong>",
+      "content3": "Te será entregada tu tarjeta la semana 2 de la siguiente campaña.",
+      "content4": "Después, en la siguiente semana, recibirás tu pago."
+    },
+    "modalPaymentMethods": {
+      "title":"Medios de pagos Yanbal",
+      "labelOK": "Entendido",
+      "content": "Paga por página web, APP, corresponsal no bancario o ventanilla bancaria."
+    }
+  },
+  "incorporaYGanaBoletinMediosPago": {
+    "title": "Conoce los diferentes medios de pago",
+    "subTitle": "Medios de pago",
+    "cards": {
+      "1": {
+        "title1": "Ventanilla Banco y Canales no Bancarios",
+        "title2": "Costos"
+      },
+      "2": {
+        "title1": "Pagos Electrónicos",
+        "title2": "Costos"
+      },
+      "3": {
+        "title1": "Solo ventanilla banco",
+        "title2": "Costos"
+      }
+    },
+    "alert": "Recuerda que si tienes inquietud puedes comunicarte con tu Directora a nuestro <strong>Call Center al 1700 566-566</strong>"
+  },
+  "reporteDePedidos":{
+    "title":"Mis Pedidos",
+    "seeOrderList":"Ver lista de pedidos" ,
+    "seeOrderDetail":"Ver detalle de pedido",
+    "seeDeliveryTest": "Ver Prueba del pedido",
+    "deliveryDate": "Fecha de aprox. entrega",
+    "orders":"pedidos",
+    "message":"Cada pedido realizado es un paso más en el crecimiento de tu negocio <br><br>¡Gracias por confiar emprender con Yanbal",
+  
+        "currentCampaing": "Camp. Actual",
+        "lastCampaing": "Camp. Anterior",
+        "seeProofDeflivery": "Ver Prueba de Entrega"
+     
+  },
+  "sanciones":{
+    "sancionesModal":{
+      "title":"¿Qué sanciones existen?",
+      "description":"Tendrás entre <strong>21 y 28 días</strong> según tu semana de pedido para pagar tu deuda, así evitarás las siguientes Sanciones",
+      "titleSancion":"Sanciones",
+      "titleDiasVencidos":"Días vencidos",
+      "buttonEntendido":"Entendido",
+      "cargos":[
+        {
+          "sancion":"Gasto administrativo $8,000",
+          "diasVencidos":"Día 3"
+        },
+        {
+          "sancion":"Genera interés diario 0.08% hasta el pago de la deuda",
+          "diasVencidos":"Día 8"
+        },
+        {
+          "sancion":"Gasto de Administración 5% del saldo pendiente de la deuda",
+          "diasVencidos":"Día 36"
+        },
+        {
+          "sancion":"Reporte a Central de Riesgo + cierre de Crédito",
+          "diasVencidos":"Día 60"
+        }
+      ]
+    }
+  },
+  "iconoWhastApp": {
+    "male": {
+      "contacted": "Contactado",
+      "contact": "Contáctalo"
+    },
+    "female": {
+      "contacted": "Contactada",
+      "contact": "Contáctala"
+    },
+    "confirm": {
+      "title": "¿Contactar a {{knownAs}}?",
+      "acceptLabel": "Aceptar",
+      "cancelLabel": "Cancelar"
+    }
+  },
+  "weekday": {
+    "1": "Domingo",
+    "2": "Lunes",
+    "3": "Martes",
+    "4": "Miércoles",
+    "5": "Jueves",
+    "6": "Viernes",
+    "7": "Sábado"
+  },
+  "month": {
+    "1": "Enero",
+    "2": "Febrero",
+    "3": "Marzo",
+    "4": "Abril",
+    "5": "Mayo",
+    "6": "Junio",
+    "7": "Julio",
+    "8": "Agosto",
+    "9": "Septiembre",
+    "10": "Octubre",
+    "11": "Noviembre",
+    "12": "Diciembre"
+  },
+  "copyClipBoardEmail": "Correo copiado",
+  "errors": {
+    "999": "Ocurrió un error, por favor comuníquese con mesa de ayuda."
+  },
+  "modalWelcome":{
+    "title": "¡Bienvenido!",
+    "description": "A continuación te mostraremos todo lo que tenemos para ofrecerte. ¡Dale seguir y sorpréndete!",
+    "btnClose":"Omitir",
+    "btnNext":"Seguir"
+  },
+  "modalReporteBplanNodisponible":{
+    "title": "Estamos construyendo tu reporte de campaña",
+    "description": "Por favor regresa más tarde.",
+    "btnClose":"Entendido"
+  },
+  "modalReporteBplanDisponible":{
+    "title": "Tu reporte de campaña está listo",
+    "description": "Ya puedes consultar tu reporte de campaña.",
+    "btnDownload":"Descargar reporte",
+    "btnClose":"Cerrar"
+  },
+
+  "backLink":{
+    "title": "Regresar"
+  },
+  "modalInactivity":{
+    "title": "Tu sesión terminó\npor inactividad",
+    "description": "Inicia sesión nuevamente para\nseguir usando Maya",
+    "btnNext":"Iniciar sesión"
+  },
+  "modalLogout":{
+    "title": "¿Estás seguro que deseas salir?",
+    "description": "Confirmar para cerrar la sesión",
+    "btnClose":"Cancelar",
+    "btnNext":"Confirmar"
+  },
+  "debts":{
+    "status":{
+      "debtdue": "Vencido {{days}} días",
+      "debtdueyesterday": "Venció ayer",
+      "expirestoday":"Vence hoy",
+      "expiresin": "Vence en {{days}} días",
+      "dueTomorrow":"Vence Mañana"
+
+    }
+  },
+  "preguntasFrecuentes":{
+    "title": "Preguntas Frecuentes",
+    "description":"Encuentra información clara y detallada",
+    "searchPlaceHolder":"¿Qué estás buscando?",
+    "data":[
+      {
+        "section":"Grupo Personal",
+        "questions":[
+          {
+            "question" : "¿Qué significa los colores?",
+            "answer" : "<div class='flex-v mb-8'><span class='badge-circle verde'></span>Activa</div><div class='flex-v mb-8'><span class='badge-circle azul'></span>Nueva Consultora</div><div class='flex-v mb-8'><span class='badge-circle naranja'></span>Inactiva</div><div class='flex-v mb-8'><span class='badge-circle rojo'></span>Deudora</div><div class='flex-v mb-8'><span class='badge-circle white'></span>Sin Primer Pedido</div>"
+          },
+          {
+            "question" : "¿Qué significan las abreviaturas?",
+            "answer" : "<div><div class='badge-role white mr-8 mb-8'><div class='role'>CNS</div></div>Consultora</div><div><div class='badge-role white mr-8 mb-8'><div class='role'>CEM</div></div>Consultora Emprendedora</div><div><div class='badge-role white mr-8 mb-8'><div class='role'>CEMS</div></div>Consultora Emprendedora Senior</div><div><div class='badge-role white mr-8 mb-8'><div class='role'>ASP</div></div>Aspirante</div>"
+          },
+          {
+            "question" : "¿Qué es Grupo Personal (GP)?",
+            "answer" : "<p>Se conforma por tus Consultoras hijas, nietas, bisnietas, etc. Es decir, son todas las activas o inactivas  que se encuentran en Yanbal gracias a tí.</p><img loading='lazy' src='../../../../assets/v2/images/diagrama-estructura-image.svg' width='100%'><div class='msg msg-gray'><img loading='lazy' src='../../../../assets/v2/images/bolsa-money-image.svg'><div class='d-flex align-items-center'>Recuerda que tener más personas en tu Grupo Personal siempre te beneficiará para alcanzar nuevas metas y obtener mayores ganancias.</div></div>"
+          }
+        ]
+      },
+      {
+        "section":"Joyería",
+        "questions":[
+          {
+            "question" : "¿Qué materiales se usan para la elaboración de las joyas? (Perlas, piedras, cristales)",
+            "answer" : "Más del 80% de los pasadores y postes de nuestros aretes son hechos de titanio, material totalmente hipoalergénico y el porcentaje restante es bañado en metales preciosos, y cubierto con una laca protectora.<br><br>En la industria de la alta bijouterie se usan diversos componentes, entre ellos la resina, que es el material que nosotros utilizamos para elaborar nuestras Piedras de Alta Bijouterie. Estas piedras son formuladas especialmente para nuestros productos y se distinguen por sus efectos y brillos especiales.La resina es una sustancia orgánica transparente o translúcida, que se obtiene de manera artificial como materia prima a través de diversos procesos.<br><br>Adicionalmente, contamos con otros materiales como: perlas y cristales de la más alta calidad."
+          },
+          {
+            "question" : "¿Medida del largo y grosor de las cadenas y/o collares?",
+            "answer" : "Pueden encontrar toda la guía de tallas aquí: <br><br><div><table class='table table-tallas'><thead><tr><th class='ce'><b>Collar</b></th><th class='ce'><b>Largo</b></th></tr></thead><tbody><tr><td class='ce'>Gargantilla</td><td class='ce'>Aprox. 33 cm a 42 cm</td></tr><tr><td class='ce'>Corto</td><td class='ce'>Aprox. 38 cm a 46 cm</td></tr><tr><td class='ce'>Pequeño</td><td class='ce'>Aprox. 41 cm a 49 cm</td></tr><tr><td class='ce'>Mediano</td><td class='ce'>Aprox. 50cm a 60cm</td></tr><tr><td class='ce'>Largo</td><td class='ce'>Aprox. 76cm a 100cm</td></tr><tr><td class='ce'>Extra Largo</td><td class='ce'>Aprox. 107 cm</td></tr></tbody></table><div>"
+          },
+          {
+            "question" : "¿Qué es el PH?",
+            "answer" : "Es el nivel acidez o alcalinidad en la sangre. Cuando el PH es muy ácido uno suda más, usualmente se da por fumar, comer mucha carne. El ph alcalino y neutro tienen una sangre más limpia, por lo tanto el sudor es menor."
+          },
+          {
+            "question" : "¿Por qué que una joya dure más en algunas personas que en otras depende del PH de la piel?",
+            "answer" : "Porque si tienes un PH muy ácido, vas a sudar más frecuentemente, hay mayor calor corporal y el sudor al ser ácido daña los metales."
+          },
+          {
+            "question" : "¿Cuáles son los tipos de baño que se usan en ella?",
+            "answer" : "Nosotros usamos baños de metales preciosos, tales como el de Oro de 24 quilates (en tonos bronce, rosa y amarillo), el de Plata pura al 99.9%, Paladio y Rutenio."
+          },
+          {
+            "question" : "¿Cuentan con algún servicio o taller para mantenimiento y reparación de las joyas?",
+            "answer" : "En este momento no contamos con un servicio de mantenimiento para nuestras joyas. Sin embargo, aconsejamos seguir las recomendaciones para el cuidado de las joyas, como es evitar el contacto con agua, alcohol u otras sustancias que puedan afectar el baño, ademas de guardarlas por separado, es más, lo ideal es guardarlas en sus mismas cajas para evitar que se enreden, y muy importante, evitar que se caian las joyas que llevan piedras, perlas y cristales de alta bijouterie."
+          },
+          {
+            "question" : "¿Tiempo de vida útil de la joyería?",
+            "answer" : "Nuestra joyería es cubierta por una laca protectora que nos permite mantener de la mejor manera las piezas y sus baños. Más que un tiempo determinado, tus joyas se mantendrán bien si las cuidas y guardas adecuademente."
+          },
+          {
+            "question" : "¿Tips para el cuidado correcto de las joyas?",
+            "answer" : "Guardar cada pieza individualmente.<br><br>Evitar el contacto con perfumes, maquillaje, cremas abrasivas, detergentes o cualquier químico que pudiera dañar la “laca protectora” del producto.<br><br>Evitar bañarse o ducharse con las joyas.<br><br>Evitar el contacto con “agua salada”.<br><br>Limpiarla usando un paño suave y agua jabonosa y tibia.<br><br>Alternar el uso de la joyería, para que tenga una mayor durabilidad.<br><br>No exponerla a excesivo calor o humedad.<br><br>Evitar que se caian las joyas que llevan piedras, perlas y cristales de alta bijouterie."
+          },
+          {
+            "question" : "¿Las joyas son hipoalergénicas?",
+            "answer" : "Sí, nuestras joyas no generan alergias, incluso los postes de los aretes son hechos de titanio, así como los pasadores son bañados de metal precioso y laca protectora. Sin embargo, existen personas con alergias a los mismos metales preciosos y que esto ya  depende de cada persona.​"
+          },
+          {
+            "question" : "¿Cuál es la diferencia en el seguro de los aretes? (mariposa, clip, redondo de plástico)",
+            "answer" : "En Yanbal contamos con 4 tipos de aretes (Pasador/french hook, Poste, Snap-in y Pasante). La diferencia está en la preferencia de los clientes y en el look final que puede tener la joya. Los seguros que tenemos para cada arete son:<br><br>Poste: Cuenta con un seguro conocido como \"tachuela\"<br><br>Pasador/french hook: Cuentan con un cierre propio del arete.<br><br>Snap in: Cuenta con poste que se cierra con un seguro propio de la argolla.<br><br>Pasante: Cuenta en ocasiones con un seguro plástico.<br><br>No contamos con mariposa ni clip.<br><br>Adicionalmente, en Yanbal contamos con los broches mágicos, los cuales están hechos para levantar y ajustar los aretes, y asi mantenerlos en la posición correcta, evitando que se vean como caídos.​"
+          },
+          {
+            "question" : "¿Qué tipo de perlas son las que se utilizan? (de rio, naturales, sintéticas o semi sintéticas)",
+            "answer" : "​En Yanbal contamos con perlas de alta bijouterie en varias formas y colores."
+          },
+          {
+            "question" : "¿Los aretes para niñas son ortopédicos?",
+            "answer" : "Puedes revisar en cada colección y set aretes, el tipo de aretes con los que viene, ya que estos pueden ser de pasador o de poste. Los de poste vienen con el seguro regular y en una versión más pequeña a un arete de adulto para que queden perfectos y no lastimen.​"
+          },
+          {
+            "question" : "¿En que se inspiran las ideas para el diseño de la joyería?",
+            "answer" : "Inspirándonos en las <b>tendencias mundiales,</b> para así crear diseños:​<br><br>Únicos.<br><br>Versátiles​.<br><br>Innovadores.<br><br>Y de máxima calidad.​"
+          },
+          {
+            "question" : "¿En los dijes que tienen símbolos que significado tienen? (código 38423 Colla Lunay Estelar)",
+            "answer" : "​Cada campaña tenemos nuevos diseños y modelos de joyería, cuando un dije tiene un significado especial lo podrás encontrar detallado junto a la joya,por lo general contamos con dijes como: corazones (representan amor/amistad), infinitos (amor eterno), lunas (dualidad/magia), estrellas (guía), y muchos más. Joyas con significado son ideales para llevarlas siempre puestas o regalar a alguien especial."
+          },
+          {
+            "question" : "¿En los dijes que tienen una imagen, identificar quien es?",
+            "answer" : "Cuando tenemos joyas con medallas religiosas  identificamos la imagen en el texto del catálogo, lo que te ayudará a identificar a quien representa."
+          },
+          {
+            "question" : "¿Por qué cambia de color la joyería?",
+            "answer" : "Contamos con la mejor laca protectora que permite que la joya tenga más duración.​ Pero con el tiempo puedes haber un desgaste por no darle los cuidados adecuados."
+          }
+        ]
+      },
+      {
+        "section":"Maquillaje",
+        "questions":[
+          {
+            "question" : "¿La BB Cream es un producto comedogénico?",
+            "answer" : "Nuestra BB Cream es NO COMEDOGÉNICA, pues tanto la hidratante como la matificante no obstruyen en absoluto los poros, por el contrario permiten que la piel respire."
+          },
+          {
+            "question" : "¿Qué labiales no son transferibles?",
+            "answer" : "<b>Los labiales Caryon No transfer</b> que tiene acabado mate y dura hasta 12 horas.<br><br><b>Los labiales Hydra lip liquido mate</b> de larga duración, que es rsistente al agua, no se trasnfiere y al mismo tiempo no reseca tus labios<br><br><b>Y las nuevas tintas de labios Yanbal Ya.</b>"
+          },
+          {
+            "question" : "¿Que recomendaciones se podría brindar al CF en cuanto al uso del labial Hidra-Lip Labial Larga Duración, para que en efecto este pueda perdurar hasta por 12 horas?",
+            "answer" : "Se podria recomendar tener los labios sin grasa al momento de aplicar el labial, a caso poner polvos \"sueltos o compactos\" en los labios antes de aplicar el labial. Dejarlo secar antes de tomar un vaso de agua o un cafe.  evitar de humectarse los labios con la lengua o presionar muchos los labios durante el dia . Pero cada persona, segun su tipo de vida o costumbres ( lo que toma o come) , puede tener un resultado diferente de duración."
+          },
+          {
+            "question" : "¿Los labiales contienen plomo?",
+            "answer" : "Nuestras fórmulas son 100% y limpias libres de agentes tóxicos como el plomo y otros que puedan dañar la salud."
+          },
+          {
+            "question" : "¿Qué labiales son a prueba de agua?(resistentes a la saliva)",
+            "answer" : "Caryon no transfer e Hydra lip Larga duración."
+          },
+          {
+            "question" : "¿La formulación de nuestra BB Cream tuvo un cambio a raíz de la transición e inclusión de los nuevos tonos - Claro y Mediano?",
+            "answer" : "Sí, nuestra fórmula mejoró, subimos el factor de protección solar de 15 a 30, además aumentamos el poder de hidratación de 24 a 48 horas y le agregamos schinus molle para que le de un factor antipolución o anticontaminación."
+          },
+          {
+            "question" : "¿Cómo saber el tono de base ideal para mi piel?",
+            "answer" : "Debes identificar primero el tono de tu piel cálido, neutro o frío. En Yanbal vendemos tonos cálidos y neutros, por la región en la que nos encontramos. Para saber el tono de tu piel, puedes visualizar el color de las venas en tu antebrazo si tienes venas visiblemente verdes, tu tono es cálido. Si por el contrario tienes venas verdes y azules, eres neutra y si tus venas son solo azules eres fría.<br><br>Tenemos un asesor de tonos totalmente gratis en nuestra página web."
+          },
+          {
+            "question" : "¿Cómo se puede identificar y diferenciar los tonos fríos, neutros y cálidos?",
+            "answer" : "Para saber el tono de tu piel, puedes visualizar el color de las venas en tu antebrazo si tienes venas visiblemente verdes, tu tono es cálido. Si por el contrario tienes venas verdes y azules, eres neutra y si tus venas son solo azules eres fría.<br><br>Tenemos un asesor de tonos totalmente gratis en nuestra página web."
+          },
+          {
+            "question" : "¿Cómo se logra el efecto espejo en los labiales?",
+            "answer" : "Tenemos un labial específico que brinda ese efecto brillo espejo que es el <b>Hydralip en gel</b>. También tenemos el <b>Hydralip brillo labial volumen</b> para generar este efecto sobre cualquier labial."
+          },
+          {
+            "question" : "¿Hasta que temperatura es resistente un labial?",
+            "answer" : "Un labial es resistente hasta 45°C pero para usarlo correctamente se deberia esperar que regrese a la temperatura normal, es decir alrededor de 25°C. (Maxi 30°C)."
+          },
+          {
+            "question" : "¿Cuáles son los rímeles a prueba de agua?",
+            "answer" : "El <b>Uniquecil Extra XL, Uniquecil Multibenefit</b> y la máscara de pestañas de <b>Yanbal Ya!</b>"
+          },
+          {
+            "question" : "¿Desde qué edad se puede usar la línea de productos YA?",
+            "answer" : "La nueva línea de maquillaje ya! Es para todas las edades."
+          },
+          {
+            "question" : "¿De acuerdo a que condiciones se puede determinar que clase de base es la adecuada?",
+            "answer" : "De acuerdo a la necesidad especifica de la piel de nuestro cliente. Tenemos bases hidratantes para pieles normales a secas, bases matificantes para pieles mixtas a grasas. También tenemos bases para pieles maduras y bases ligeras para quienes prefieren algo más liviano. Lo importante siempre será la necesidad de la piel."
+          },
+          {
+            "question" : "¿Las bases Líquidas (Hidratante, Matificante y Elixir), ¿a partir de qué edad se recomienda su uso?",
+            "answer" : "Las bases hidratante y matificante son para todas las edades.<br><br>La base Elixir es para pieles mas maduras se habia hecho el estudio incialmente con mujeres de 46 años a más, hasta 69."
+          },
+          {
+            "question" : "¿Qué tipo de cobertura tiene las bases líquidas? (baja, media, alta)",
+            "answer" : "Cobertura Alta: Base elixir de vida.<br><br>Cobertura Media - Alta: Base líquida matificante, Base líquida hidratante.<br><br>Cobertura media modulable: Base Ultraligera."
+          },
+          {
+            "question" : "¿Qué componente tiene el labial para dar el efecto mate?",
+            "answer" : "Un labial con efecto mate contiene solventes para una evaporacion rápida y dejar una pelicula mate , y tambien una mezcla de polvos matificantes para el acabado aterciopelado."
+          },
+          {
+            "question" : "¿De que material están hechas las esponjas?",
+            "answer" : "Las esponjas son 100% hechas de poliuretano."
+          },
+          {
+            "question" : "¿Cuál es la diferencia entre tonos cálidos y tonos neutros?",
+            "answer" : "Los tonos cálidos tienen pigmentos que van más hacia los marrones, rojos, naranjas, amarillos, colores que evocan al sol y los neutros fusionan los tonos cálidos con colores frios como azules, morados, verdes."
+          }
+        ]
+      },
+      {
+        "section":"Perfumería",
+        "questions":[
+          {
+            "question" : "¿Las fragancias tienen fecha de vencimiento?",
+            "answer" : "Los perfumes no tienen una fecha de vncimiento en sí, pero es mejor siempre consumirlos en un plazo no mayor a 2 años y se recomiendan siempre conservarlos de forma adecuada, en un lugar fresco, alejado del calor y la humedad. De preferencia en su caja."
+          },
+          {
+            "question" : "¿Por qué hay fragancias que tiene más olor a alcohol?",
+            "answer" : "El ingrediente de mayor concentración es el alcohol ya que ayuda a la fijación, pero es natural poder sentir al inicio un ligero tono al alcohol."
+          },
+          {
+            "question" : "¿Las nuevas presentaciones de Loción de seda vienen con destellos?",
+            "answer" : "Sí, todas tienen destellos."
+          },
+          {
+            "question" : "¿Duración en horas según la intensidad del perfume?",
+            "answer" : "La intensidad y la duración no necesariamente están relacionadas. La intensidad es el primer impacto que percibimos al aplicarnos el perfume, la duración depende de la cantidad de esencia que tenga un perfume. A mayor esencia es más probable que la duración sea mayor. También depende del ph de cada persona y del nivel de hidratación en su piel."
+          },
+          {
+            "question" : "¿Por qué se han descontinuado algunas fragancias? (Ccori Pasión, Eau de Seda, Unique Woman)",
+            "answer" : "Así como las modas, los aromas también siguen tendencias y en Yanbal estamos en la búsqueda contínua de tendencias mundiales y estamos renovándonos constantemente buscando las mejores alternativas para estar siempre a la vanguardia y así llegar cada vez a más consumidores."
+          },
+          {
+            "question" : "¿Por qué la misma fragancia huele diferente?",
+            "answer" : "El aroma de un perfume es siempre el mismo, ahora, es posible que durante el día vaya cambiando el aroma, esto debido a que con el pasar de las mismas se van revelando las notas medias y de fondo, también le debemos sumar a que es posible que estemos sudando más durante el día o en contacto con otros olores. Por otro lado, un perfume puede oler distinto en dos personas porque también influye el ph de las mismas."
+          },
+          {
+            "question" : "¿Por qué existen fragancias que ya no perduran y su nivel de intensidad es baja?",
+            "answer" : "La perduración de un perfume esta ligado a la cantidad de esencia que este tenga. A mayor concentración mayor perduración. Otro factor es el ph, mientras más neutro o alcalino sea, más tiempo durará. Un truco super útil para prolongar la duración de un perfume es hidratar muy bien la piel primero con crema sin olor o neutra. Recordemos también que los Eau de toilette y las colonias tienen menos concentración de esencia porque son más refrescantes y ligeras."
+          },
+          {
+            "question" : "¿Por qué una fragancia hecha en Perú tiene un olor diferente e incluso perduración diferente a la que dice hecha en Colombia?",
+            "answer" : "Los perfumes son los mismo acá y en Colombia, lo que sucede es que el clima en ambos países es distinto, por lo tanto las condiciones de un perfume en un clima muy cálido pueden ser distintas. Asimismo, depende enteramente del ph de la persona que lo usa."
+          },
+          {
+            "question" : "¿Por qué las fragancias ya no tienen el mismo aroma?",
+            "answer" : "Todos los perfumes tienen el mismo aroma, debido a que seguimos estrictos procesos de fabricación y somos muy rigurosos con los estándares de produccción y calidad de los mismos."
+          },
+          {
+            "question" : "¿El tamaño y material de los empaques de las fragancias han cambiado?",
+            "answer" : "Alguno de nuestros empaques han cambiado porque para contribuir con el cuidado del medio ambiente hemos reducido el uso de materiales contaminantes."
+          }
+        ]
+      },
+      {     
+        "section":"Cuidado de la piel",
+        "questions":[
+          {
+            "question" : "¿Desde qué edad se recomienda usar el Total Block Kids?",
+            "answer" : "Se recomienda usar protector solar desde los 6 meses de edad. No hay edad límite."
+          },
+          {
+            "question" : "¿Desde que edad se puede usar el Total Block SPF 100?",
+            "answer" : "Desde los 6 meses de edad. Sin embargo, hemos lanzado la edición espeial de TB Kids, cubriendo otras necesidades como ser \"No lágrimas\", algo que es muy valorado en niños."
+          },
+          {
+            "question" : "¿Los protectores solares tienen fecha de vencimiento o PAO?",
+            "answer" : "Los protectores solares asi como todos nuestros productos tienen 2 formas de mostrar el vencimiento:<br><br>1. Si la fórmula es estable es decir con componentes que se mantienen intacto más fácilmente asi el producto no haya sido abierto, le ponemos PAO. Para que el cliente vizualice el tiempo que tiene para usarlo una vez que lo abre.<br><br>2. Si la fórmula es menos establele colocamos fecha de vencimiento, promoviendo el uso a tiempo para garantizar que los componentes de la misma estén en estado óptimo.<br><br>En solares, tenemos productos con PAO y otros con Fecha de vencimiento, según su formulación."
+          },
+          {
+            "question" : "¿Qué es SPF 100, en total block?",
+            "answer" : "El SPF es el factor de protección solar. El de nosotros es 100, porque protege contra el 100% de rayos dañinos del sol y la luz azul."
+          },
+          {
+            "question" : "¿Total block es aplicable para  adultos mayores?",
+            "answer" : "Es apto para niños, adultos y adultos mayores. Tenemos presentaciones para todo tipo de piel, normal, delicada, sensible."
+          },
+          {
+            "question" : "¿El uso del protector Solar es adecuado para menores de 6 años ?",
+            "answer" : "Puedes usar total block kids desde los 6 meses de edad. Antes de esa edad los niños no deberian exponerse al sol."
+          },
+          {
+            "question" : "En los desmaquillantes, ¿Cuál tiene mejores resultados el agua micelar o el doble fase?",
+            "answer" : "El agua micelar (libre de grasa) es ideal para eliminar todo tipo de maquillaje (pero no a prueba d eagua) perfecto para pieles mixtas y grasas y el doble fase (muy eficaz para maquillaje hasta a prueba de agua). Ambos funcionan muy bien, solo debe elegirse el adecuado según la necesidad de la piel de tu cliente."
+          },
+          {
+            "question" : "¿Desde qué edad una persona debe iniciar a utilizar cremas?",
+            "answer" : "Las cremas para cuerpo no tienen una edad específica, siempre van depender de la necesidad de la piel. Lo niños no necesitan por lo general cremas por ejemplo, pero si tuviese algun problema de resequedad por clima, podría usar nuestras cremas corporales."
+          },
+          {
+            "question" : "¿Por qué no se identifica claramente la fecha de vencimiento de un producto?",
+            "answer" : "Todos nuestros productos tienen fecha de vecimiento impresa en el empaque o PAO.<br><br>1. Si la fórmula es estable es decir con componentes que se mantienen intacto más fácilmente asi el producto no haya sido abierto, le ponemos PAO. Para que el cliente vizualice el tiempo que tiene para usarlo una vez que lo abre.<br><br>2. Si la fórmula es menos establele colocamos fecha de vencimiento, promoviendo el uso a tiempo para garantizar que los componentes de la misma estén en estado óptimo."
+          },
+          {
+            "question" : "¿Qué componente produce el efecto de brillo en la loción de seda?",
+            "answer" : "<b>Perlas Luminosas:</b> Alta concentración de pigmentos perlados que reflejan la luz y le dan a la piel un aspecto ultra brillante y luminoso."
+          },
+          {
+            "question" : "¿El Oleo corporal Sacha Inchi puede ocasionar piel grasa?",
+            "answer" : "Ojo este producto no debe aplicarse en el rostro es para el cuerpo y cumple la función de hidratar profundamente la piel. Si tienes muchas grasitud en general en el cuerpo debes evitar el uso de productos con contenido oleoso."
+          },
+          {
+            "question" : "¿Por qué ha cambiado la presentación de Body Spa uña de Gato?",
+            "answer" : "¡Nuestros productos ganadores, ahora se renuevan para seguir enamorando y logrando ventas poderosas!<br><br>Esta renovación, es un cambio positivo porque escuchamos a nuestros clientes y estamos dándoles  lo que pide y necesita. Esto se traduce en más ventas ¿Por qué?<br><br>Les ofrecemos el  Exfoliante Corporal (no solo de manos) con la fórmula de siempre pero ahora con el doble de contenido, 200 gramos, con lo que estaremos reforzando nuestra ventaja competitiva, ya que es la medida en la que ofrecen estos productos en el mercado.  Recuerda que esta fórmula está diseñado para todas las zonas del cuerpo, incluyendo las manos. Y aunque el contenido se  duplica, el precio no es el doble, es solo un 30% más, por lo tanto tendrás un ¡Mayor rendimiento y por supuesto mayor economía! Y Nuestra ya reconocida Crema de manos, ahora vendrá con el tamaño perfecto en 50grs a un mejor precio, para llevarla siempre contigo y hacer tus demostraciones a donde quiera que vayas.  Recuerda que gracias a la riqueza de su textura, con una pequeña cantidad de producto, vas a recibir todos los beneficios en la piel de la manos y por lo tanto te abrira la puerta para ofrecer los demas productos de la línea uña de gato. ¿Te imaginas sentir esta deliciosa experiencia en todo tu cuerpo?<br><br>¿Qué significa esto? que la experiencia del Spa manos, hoy se traduce en la oportunidad de ofrecer y vender un SPA CORPORAL,. Porque demuestras demuestras con 2 productos, pero terminas vendiendo 3."
+          },
+          {
+            "question" : "¿Por qué ha cambiado el aroma de Body Spa Uña de Gato?",
+            "answer" : "Hemos pasado de un aroma más sintético a uno que va más alineado al concepto del producto, un aroma que evoca a naturaleza, para que nuestros clientes perciban totalmente la sensación de la uña de gato en la piel."
+          },
+          {
+            "question" : "¿La crema Totalist Concha de Nácar se puede usar de día y noche?",
+            "answer" : "Sí se puede usar tanto de día como de noche, de hecho es lo más recomendable."
+          }
+        ]
+      },
+      {
+        "section":"Niños",
+        "questions":[
+          {
+            "question" : "¿Desde qué edad se recomienda la línea Body Spa Baby (Shampoo y colonia)?",
+            "answer" : "Desde los 6 meses. Nuestros productos son 100% seguros, solo no los recomendamos antes porque las pruebas de eficacia se hacen en bebés de 6 meses en adelante."
+          },
+          {
+            "question" : "¿Las colonias de niño/niña desde que edad es recomendable su uso?",
+            "answer" : "Desde los 6 meses. Nuestros productos son 100% seguros, solo no los recomendamos antes porque las pruebas de eficacia se hacen en bebés de 6 meses en adelante."
+          },
+          {
+            "question" : "¿A partir de qué edad un niño puede usar el shampoo Pitahaya?",
+            "answer" : "Desde los 6 meses. Nuestros productos son 100% seguros, solo no los recomendamos antes porque las pruebas de eficacia se hacen en bebés de 6 meses en adelante."
+          },
+          {
+            "question" : "¿En la línea baby todos los productos son hipoalergénicos?",
+            "answer" : "Sí todos nuestros producto de la línea Baby son hipoalergénicos."
+          },
+          {
+            "question" : "¿El shampoo Body spa Kids puede ser utilizado en recién nacidos?",
+            "answer" : "De preferencia es mejor usar la línea baby Una línea de cuidado de la piel y cabello perfecta para darle a tu bebé lo que necesita en su rutina de cuidado personal."
+          }
+        ]
+      },
+      {
+        "section":"Tratamiento",
+        "questions":[
+          {
+            "question" : "¿Tips para el cuidado de la piel?",
+            "answer" : "Buena higiene, cuidado e hidratación con productos de alta calidad, buena alimentación, mucha agua y protector solar todos los días."
+          },
+          {
+            "question" : "¿Cuál es la diferencia entre un suero y una crema hidratante?",
+            "answer" : "Un suero penetra las capas más profundas de la  piel gracias a sus texturas más ligeras, la crema hidratante hidrata las capas superiores y forma una capa protectora."
+          },
+          {
+            "question" : "¿El Body Spa Sacha Inchi Óleo Corporal Nutrición cumple con la misma formulación de años atrás, o este tuvo una reformulación?",
+            "answer" : "Se ha ajustado ligeramente la formulación manteniendo la acción nutritiva hidratante y el aroma."
+          },
+          {
+            "question" : "¿Cuál es la rutina ideal para pieles grasa?",
+            "answer" : "Igual que para todas las pieles, solo debes asegurarte de usar los productos adecuados. Limpiador + suero + hidratante + protector solar (productos de maquillaje matificantes)."
+          },
+          {
+            "question" : "¿Desde que edad es recomendable utilizar un suero?",
+            "answer" : "Dependiendo del suero. Van más por la necesidad de la piel, que por la edad. Por ejemplo el suero antigrasa se puede usar desde adolescentes, el Hidratante usualmente lo usan a partir de los 20 años en adelante."
+          },
+          {
+            "question" : "¿Qué otros sueros de nuestra línea Sentiva se puede recomendar, esto, teniendo en cuenta las pieles mixtas a grasa?",
+            "answer" : "Para pieles mixtas y grasas se recomienda el suero antigrasa y se puede combinar con suero hidratante de ácido hialurónico."
+          },
+          {
+            "question" : "¿Para que tipo de piel se recomienda utilizar suero?",
+            "answer" : "Tenemos sueros para todo tipo de piel, secas, grasas, con arrugas, con manchas, opacas. Hay que recomendar el suero adecuado según lo que queremos corregir en la piel."
+          },
+          {
+            "question" : "¿Cuál es el modo de uso de los sueros?",
+            "answer" : "Siempre se coloca el suero sobre el rostro limpio y seco, despúes del suero puedes aplicarte la hidratante, el protector solar y finalmente el maquillaje."
+          },
+          {
+            "question" : "¿Se puede aplicar varios sueros a la vez?",
+            "answer" : "Puedes usar uno solo o combinarlos. Sugerimos usar máximo 3. Los hemos puesto en parejas para que sea más facil tomar la desición sobre cuál o cuáles usar.<br><br><b>Para arrugas:</b> suero antiarrugas + óleo concentrado reaparador.<br><br><b>Para grasa y acné:</b> suero antigrasa + suero hidratante.<br><br><b>Para fatiga:</b> suero vitamina C + suero hidratante."
+          },
+          {
+            "question" : "¿Desde que edad se pueden usar las mascarillas y exfoliantes?",
+            "answer" : "Se recomiendan desde la adolescencia aproximadamente desde los 14 años. Pero lo importante es identificar la necesidad de la piel. Usualmente los adolescentes necesitan productos para controlar la grasa y el acné."
+          },
+          {
+            "question" : "¿La línea Sentiva también puede ser usada por hombres?",
+            "answer" : "Si por hombres y mujeres, según la necesidad específica de la piel. Línea Vivo mascarilla exfoliante energiz, + sueros hidratante + antigrasa."
+          },
+          {
+            "question" : "¿Qué producto recomiendan para el acné?",
+            "answer" : "Recomendamos usar el nuevo suero antigrasa en combinación con al suero hidratante de acido hialuronico y protector solar matificante. Si se quiere maquillar debe usar todos los productos matificante. Ojo, si tiene acné grave siempre debe ir con un médico especialista, porque el origen puede ser por temas de salud."
+          }
+        ]
+      },
+      {
+        "section":"Otros",
+        "questions":[
+          {
+            "question" : "¿Sus productos son veganos?",
+            "answer" : "¡No hacemos pruebas en animales!<br><br>Nuestra belleza está libre de crueldad animal, aplicamos reglamentaciones internacionales de la industria cosmética, cumpliendo con las exigencias normativas de la Unión Europea que prohíben hacer pruebas en animales, respecto a materias primas y producto final."
+          },
+          {
+            "question" : "¿Por qué se descontinúan los productos?",
+            "answer" : "En Yanbal actualizamos constantemente nuestro portafolio de productos, porque estamos siguiendo las tendencias y escuchando a nuestros clientes. Por eso nos renovamos contantemente."
+          },
+          {
+            "question" : "¿Qué cuidados debo tener con un producto Yanbal para que se conserve mejor? ",
+            "answer" : "Dependiendo de cada producto lo ideal es conservarlo según lo indicado en el empaque catálogo o por recomendación de nuestar cosultora de belleza. Los productos deben estar a temperatura ambiente, alejados de temperatura extremas."
+          },
+          {
+            "question" : "¿Cómo puedo saber la fecha de fabricación de un producto?",
+            "answer" : "Puedes identificarlo a través del número de lote que está en los envases."
+          }
+        ]
+      }
+    ]
+  },
+"legals":{
+    "title": "Documentos Legales y Comerciales",
+    "links":{
+
+      "privacyPolicies":{
+        "label":"Políticas de privacidad",
+        "url":"https://info01.yanbal.com/yanbal/CO/politica-tratamiento-datos-personales-colombia.pdf"
+      },
+      "codeOfEthics":{
+        "label":"Código de ética",
+        "url":"#"
+      },
+      "accreditationForm":{
+        "label":"Ficha de Acreditación",
+        "url":"#"
+      },
+      "CAPEVEDI":{
+        "label":"Información CAPEVEDI",
+        "url":"#"
+      },
+      "prosperityBrochure":{
+        "label":"Folleto Prosperity",
+        "url":"#"
+      }
+    }
+  },
+    "personalGroup":{
+      "title":"Gestión de tu Grupo Personal",
+      "reactivar":"Reactivar",
+      "deuda":"Deuda",
+      "retener":"Retener",
+      "inicioGanador":"Inicio Ganador",
+      "sinPrimerPedido":"Sin 1er Pedido",
+      "activas":"Activas",
+      "incorporables":"Incorporables",
+      "celebraciones":"Celebraciones"
+  }
+
+}

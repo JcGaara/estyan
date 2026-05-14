@@ -1,0 +1,132 @@
+@if(loading()) {
+<div style="border-radius: 12px; overflow: hidden;" class="sueno_load_desk">
+  <div class="skel-bold-card" style="--skel-width: 100%; --skel-height: 99px;"></div>
+  <div style="background-color: white; display: flex; justify-content: space-between; padding: 12px; padding-top: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <div class="skel-regular" style="--skel-width: 71px;"></div>
+      <div class="skel-regular" style="--skel-width: 87px;"></div>
+    </div>
+    <div class="skel-bold-circle" style="--skel-height: 20px; align-self: flex-end;"></div>
+  </div>
+</div>
+}@else {
+@if (data()) {
+  <div class="accordion sueno" id="accordionExample">
+    <header>
+      <div
+        (click)="toggleAccordion()"
+        class="sueno_img"
+        data-bs-toggle="collapse"
+        data-bs-target="#collapseOne"
+        [style]="
+          seguimientoService.seguimientoData.isBono
+            ? `background: #f1f1f1 url(/imagen-bono.jpg)`
+            : `background: #f1f1f1 url(${data().milestoneImg})`
+        "
+      ></div>
+      <button
+        (click)="toggleAccordion()"
+        class="accordion-button collapsed"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#collapseOne"
+      >
+        <div class="title">
+          <h3 class="book">
+            {{
+              "seguimiento.draeamTitle"
+                | translate: { star: data().milestoneDream }
+            }}
+          </h3>
+          <h1 class="demi">
+            @if (seguimientoService.seguimientoData.getDreamDescription()) {
+              ¡{{seguimientoService.seguimientoData.getDreamTranslateKey() | translate : { dream: seguimientoService.seguimientoData.isBono ? '' : seguimientoService.seguimientoData.getDreamDescriptionModal()} }}!
+            }
+          </h1>
+        </div>
+      </button>
+      @if (!calcSale() && week()) {
+        @if (isExpanded) {
+          <div class="notification">
+            <ynb-notification
+              [align]="'flex-start'"
+              icon="triangle"
+              theme="warning"
+              text="No estás cumpliendo con el monto de venta para lograr tu sueño PAR+."
+            />
+          </div>
+        }
+      }
+    </header>
+    <!-- BODY -->
+    <div
+      id="collapseOne"
+      class="accordion-collapse collapse"
+      data-bs-parent="#accordionExample"
+    >
+      <div class="accordion-body">
+        <!-- CDR         -->
+        <div class="cdr">
+          <div class="cdr-head">
+            <div class="book">Estrella actual:</div>
+            <div class="demi star">
+              {{ data().milestoneCurrent }} <img src="/icons/star.svg" />
+            </div>
+          </div>
+          <div class="cdr-body">
+            <div>
+              <label for="" class="book">Venta {{ camp() }}:</label>
+              @if(sale()?.mainStart == 70){
+              <span class="demi">{{ utils.formatPublicSale(sale()?.gv) }}</span>
+              }
+              @if(sale()?.mainStart >= 80){
+              <span class="demi">{{ utils.formatPublicSale(sale()?.familySaleCamp) }}</span>
+              }
+            </div>
+            <div>
+              <label for="" class="book">Meta {{ seguimientoService.seguimientoData.isBono ? 'Bono' : 'Sueño'}} PAR+:</label>
+              <span class="book">{{
+                utils.formatPublicSale(sale()?.growthGoal)
+              }}</span>
+            </div>
+          </div>
+        </div>
+        <!-- CDR END -->
+      @if (!calcSale() && week()) {
+          <div class="notification">
+            <ynb-notification
+              [align]="'flex-start'"
+              icon="triangle"
+              theme="warning"
+              text="No estás cumpliendo con el monto de venta para lograr tu sueño PAR+."
+            />
+          </div>
+        }
+        <div class="list">
+          <span>Recuerda que también necesitas estos requisitos:</span>
+          <ul>
+            <li>
+              Promedio IM anual: {{ data().milestoneDelinquencyRateGoal }}%
+            </li>
+            <li>
+              {{
+                seguimientoService.seguimientoData.isBono
+                  ? "Cuadrante"
+                  : "Formación"
+              }}: {{ data().milestoneGoalTrainerDirector }}
+            </li>
+          </ul>
+        </div>
+        <div class="content_button">
+          <ynb-button-round
+            text="Ir a Reporte PAR+"
+            type="orange-border"
+            [full]="true"
+            (accion)="btnAction()"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+}
+}

@@ -1,0 +1,109 @@
+<div class="content-area ggp-v2 view-incorpora-y-gana-boletin view-incorpora-y-gana-boletin-medios-pago" [ngClass]="{'sticky': isStickyActive}">
+  <div class="scroll-trigger"></div>
+  <div class="header" [ngClass]="{'sticky-active': isStickyActive}">
+      <div class="container">
+        <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+             <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+        </div>
+          <div class="flex-sw mb-16 sticky-active-hide">
+              <h1 class="s-24 mb-0">{{ "incorporaYGanaBoletinMediosPago.title" | translate }} </h1>
+          </div>
+          <div class="stick-content">
+              <div>
+                  <div class="page-title s-16 bold">
+                      {{ "incorporaYGanaBoletinMediosPago.title" | translate }}
+                  </div>
+              </div>
+          </div>
+          
+      </div>
+  </div>
+  <div class="body">
+      <div class="container">
+        <div class="card shadows-level-1 card-medios-pago mb-12">
+            <div class="s-16 bold mb-8">{{ "incorporaYGanaBoletinMediosPago.subTitle" | translate }}</div>
+            <div class="card mb-18">
+                <div class="card-medios-pago-item title mb-18">
+                    <div class="s-14 bold">{{ "incorporaYGanaBoletinMediosPago.cards.1.title1" | translate }}</div>
+                    <div class="s-14 bold">{{ "incorporaYGanaBoletinMediosPago.cards.1.title2" | translate }}</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/produbanco.svg"></div>
+                    <div class="s-14 text-gray">US$ 0.45</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/banco-pichincha.svg"></div>
+                    <div class="s-14 text-gray">US$ 0.50</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/banco-guayaquil.svg"></div>
+                    <div class="s-14 text-gray">US$ 0.50</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/banco-del-pacifico.svg"></div>
+                    <div class="s-14 text-gray">US$ 0.50</div>
+                </div>
+            </div>
+
+            <div class="card mb-18">
+                <div class="card-medios-pago-item title mb-18">
+                    <div class="s-14 bold">{{ "incorporaYGanaBoletinMediosPago.cards.2.title1" | translate }}</div>
+                    <div class="s-14 bold">{{ "incorporaYGanaBoletinMediosPago.cards.2.title2" | translate }}</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/servipagos.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/pagoagil.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/mi-vecino-banco-pichincha.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/banco-guayaquil.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/tu-banco-banco-aqui.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/facilito.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/banco-bolivariano.svg"></div>
+                    <div class="s-14 text-gray">Gratis</div>
+                </div>
+            </div>
+
+            <div class="card mb-18">
+                <div class="card-medios-pago-item title mb-18">
+                    <div class="s-14 bold">{{ "incorporaYGanaBoletinMediosPago.cards.3.title1" | translate }}</div>
+                    <div class="s-14 bold">{{ "incorporaYGanaBoletinMediosPago.cards.3.title2" | translate }}</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/banco-internacional.svg"></div>
+                    <div class="s-14 text-gray">US$ 0.39</div>
+                </div>
+                <div class="card-medios-pago-item mb-18">
+                    <div class="s-14"> <img loading="lazy" src="../../../../../assets/v2/images/medios-pago/western-union.svg"></div>
+                    <div class="s-14 text-gray">US$ 0.50</div>
+                </div>
+            </div>
+
+            <div class="msg msg-info mb-16">
+                 <img loading="lazy" src="../../../../../assets/v2/icons/info.svg"> 
+                <div>
+                    <span [innerHTML]="'incorporaYGanaBoletinMediosPago.alert' | translate" class="s-12"></span>
+                </div>
+            </div>
+
+        </div>
+        
+      </div>
+  </div>
+</div>

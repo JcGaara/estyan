@@ -1,0 +1,68 @@
+header .top-bar
+ {
+    padding: 0;
+    position: fixed;
+    width: 100%;
+    background-color: rgb(243, 243, 243);
+    box-shadow: none;
+    z-index: 1085;
+    min-height: 64px;
+    border-bottom: 0px;
+}
+
+
+header .top-bar.skeleton-v2 .container.header-container{
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+header .top-bar.skeleton-v2 .skeleton-head-small {
+    width: 80px;
+    height: 32px;
+    border-radius: 999px;
+}
+
+header .top-bar.skeleton-v2 .skeleton-head-medium {
+    width: 120px;
+    height: 32px;
+    border-radius: 999px;
+}
+
+header .top-bar.skeleton-v2 .skeleton-head-bigger {
+    width: 160px;
+    height: 32px;
+    border-radius: 999px;
+}
+
+
+.login-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.login-wrap .content{
+    flex:1;
+}
+
+header .brand img {
+    width: 120px;
+}
+
+header  .top-bar .container {
+    display: flex;
+    justify-content: center;
+}
+
+.login-container{
+    padding: 64px 0;
+}
+
+.centerRc{
+    
+    display: grid;
+    justify-content: center;
+
+}

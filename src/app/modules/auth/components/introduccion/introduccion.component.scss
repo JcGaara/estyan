@@ -1,0 +1,188 @@
+.modalTerminos {
+  display: flex;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  left: 0;
+  top: 0;
+  width: initial;
+  height: 100%;
+  right: 0;
+  //bottom: 0;
+  // overflow: auto;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 99999;
+}
+
+
+.contenedorModal {
+  background-color: white;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+}
+
+.contenedorModal-content {
+  height: 100vh;
+  padding: 0 18px;
+  width: 100%;
+}
+
+
+.contenedorModal-text {
+  overflow: auto;
+  height: calc(100vh - 8rem*2);
+  padding: 5px;
+}
+
+
+.contenedorModal-contenido {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1em;
+
+}
+
+.contenedorModal-imgSvg {
+  cursor: pointer;
+}
+
+.contenedorModal-img {
+  top: 40px;
+  right: 25px;
+  position: absolute;
+  z-index: 999999999;
+}
+
+.contenedorModal-imgSvg {
+  height: 14px;
+  width: 14px;
+}
+
+.wrapper {
+  position: relative;
+  height: 100vh;
+}
+
+owl-carousel-o {
+  position: absolute;
+  height: 100vh;
+  width: 100%;
+  top: 0;
+  left: 0;
+}
+
+.owl-item {
+  height: 100vh;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 50%;
+}
+
+
+.animated {
+  -webkit-animation-duration: 1000 ms;
+  animation-duration: 1000 ms;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+}
+
+/* .owl-animated-out - only for current item */
+/* This is very important class. Use z-index if you want move Out item above In item */
+.owl-animated-out {
+  z-index: 1
+}
+
+/* .owl-animated-in - only for upcoming item
+  /* This is very important class. Use z-index if you want move In item above Out item */
+.owl-animated-in {
+  z-index: 0
+}
+
+/* .fadeOut is style taken from Animation.css and this is how it looks in owl.carousel.css:  */
+.fadeOut {
+  -webkit-animation-name: fadeOut;
+  animation-name: fadeOut;
+}
+
+@-webkit-keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+::ng-deep .owl-theme .owl-nav {
+  margin-top: 0px !important;
+}
+
+::ng-deep .owl-theme .owl-nav .disabled {
+  display: none !important;
+}
+
+::ng-deep .owl-theme .owl-nav .owl-next {
+  position: absolute;
+  bottom: -5px;
+  right: 0px;
+  background: #fff;
+  color: #000;
+}
+
+::ng-deep .owl-theme .owl-nav .owl-prev {
+  position: absolute;
+  bottom: -5px;
+  left: 0px;
+  background: #fff;
+  color: #000;
+}
+
+::ng-deep .owl-theme .owl-dots {
+  padding-top: 32px;
+}
+
+.container-carousel {
+  height: calc(100vh - 110px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  text-align: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+::ng-deep .owl-theme .owl-nav [class*=owl-]:hover {
+  background: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+::ng-deep .carousel-introduction .owl-carousel .owl-item img{
+   display: table;
+   width: 339px;
+   max-width: 100%;
+   height: 60%;
+    width: auto;
+} 
+
+
+

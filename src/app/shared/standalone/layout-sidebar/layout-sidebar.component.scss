@@ -1,0 +1,207 @@
+.layoutside {
+  max-width: 100%;
+  min-height: 100%;
+  margin: auto;
+  background-color: #fff;
+
+  $asidePadLeft: 60px;
+  $asidePadRight: 40px;
+  $asideWidth: 340px;
+  $asideWidthDetail: 280px + $asidePadLeft;
+
+  &-head {
+    padding-top: 32px;
+    padding-bottom: 24px;
+    padding-left: $asidePadLeft;
+    padding-right: $asidePadLeft;
+  }
+
+  &-contentsticky {
+    z-index: 999;
+    position: sticky;
+    top: 80px;
+  }
+
+  &-body {
+    display: flex;
+
+    &-aside {
+      width: $asideWidth;
+      background-color: #F3F3F3;
+      padding: 40px $asidePadRight 40px $asidePadLeft;
+      min-height: 100%;
+
+      &.detail {
+        width: $asideWidthDetail;
+        background-color: #FFF;
+        padding: 0px 0px 40px $asidePadLeft;
+      }
+
+      &.asidesticky {
+        padding-top: var(--sticky-height);
+      }
+
+      &-fixed {
+        position: fixed;
+        width: $asideWidth - $asidePadRight - $asidePadLeft;
+
+        &.detail {
+          width: $asideWidthDetail - $asidePadLeft;
+        }
+      }
+
+    }
+
+    &-main {
+      flex: 1;
+      /*height: calc(100vh - 80px);*/
+      // overflow-y: auto;
+
+      &-content {
+        padding: 24px;
+        // margin-top: 64px;
+        padding-top: 0px;
+        padding-bottom: 80px;
+
+        &.detail {
+          padding-top: 0px;
+        }
+
+        &-wrapper {
+          background-color: #fff;
+          max-width: 800px;
+          margin: 0px auto;
+        }
+      }
+
+    }
+  }
+
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    $asideWidth: 300px;
+    $asidePadLeft: 24px;
+    $asidePadRight: 32px;
+    $asideWidthDetail: 256px + $asidePadLeft;
+
+
+    &-head {
+      padding-top: 32px;
+      padding-bottom: 32px;
+      padding-left: $asidePadLeft;
+      padding-right: $asidePadLeft;
+    }
+
+    &-contentsticky {
+      top: 64px;
+
+      &-detail {
+        padding-left: $asideWidthDetail;
+      }
+    }
+
+    &-body {
+
+      &-aside {
+        width: $asideWidth;
+        padding: 32px $asidePadRight 32px $asidePadLeft;
+
+        &.detail {
+          width: $asideWidthDetail;
+          padding: 0px 0px 32px $asidePadLeft;
+        }
+
+        &.asidesticky {
+          padding-top: var(--sticky-height);
+        }
+
+        &-fixed {
+          width: $asideWidth - $asidePadRight - $asidePadLeft;
+
+          &.detail {
+            width: $asideWidthDetail - $asidePadLeft;
+          }
+        }
+      }
+
+      &-main {
+        &-content {
+          // padding-top: 56px;
+          padding-bottom: 80px;
+
+          &-wrapper {
+            max-width: 544px;
+          }
+        }
+      }
+    }
+
+  }
+
+  @media (max-width: 767px) {
+    &-head {
+      display: none;
+    }
+
+    &-contentsticky {
+      top: 64px;
+    }
+
+    &-body {
+      width: 100%;
+      flex-direction: column;
+
+      &-aside {
+        background-color: #FFFFFF !important;
+        padding: 24px 24px 16px 24px;
+        flex: 1;
+        width: 100%;
+
+        &.detail {
+          width: 100%;
+          padding: 0px 0px 16px 0px;
+        }
+
+        &.asidesticky {
+          padding-top: 0px;
+        }
+
+        &-fixed {
+          position: relative;
+          width: 100%;
+
+          &.detail {
+            position: relative;
+            width: 100%;
+          }
+        }
+
+        &-bread {
+          display: none;
+        }
+      }
+
+      &-main {
+        flex: 1;
+
+        &-content {
+          // padding: 24px;
+          padding-top: 0px;
+        }
+      }
+    }
+
+  }
+}
+
+.scroll {
+  overflow-y: auto;
+  height: 100%;
+  padding: 0 0 160px 0; //espacio para sueño par+ de mi campaña
+  scrollbar-width: none;
+  min-height: calc(100% - 64px);
+
+  @media (max-width: 768px) {
+    padding: 0;
+  }
+}

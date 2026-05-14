@@ -1,0 +1,63 @@
+<div class="card mb-16">
+    <div class="card-header">
+        <div>
+            {{title}}
+        </div>
+
+        <div class="s-20 bold">
+            {{value}}
+        </div>
+        <div>
+            {{originalAmount}}
+        </div>
+        <div>
+            {{description}}
+        </div>
+         <img loading="lazy" src="{{image}}" alt="">
+    </div>
+    <div class="card-body">
+        <div class="flex-sw mb-16">
+            <div>{{ 'seguimiento.DeudaGPTotal.capital' | translate }}</div>
+            <div class="text-right">{{ personalCapitalFormatted }}</div>
+        </div>
+
+        <div class="flex-sw mb-16">
+            <div>{{ 'seguimiento.DeudaGPTotal.interesesYGastos' | translate }}</div>
+            <div class="text-right">{{ personalInterestExpensesFormatted }}</div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="debt?.payments != null"   >
+    <div class="card mb-16" *ngFor="let payment of debt?.payments index as i">
+        <div class="card-header white">
+            <div>
+                {{'seguimiento.DeudaGPTotal.paymentLabel' | translate}}
+            </div>
+            <div class="s-20 bold">
+                {{ getPaymentFormatted(payment.totalPayment) }}
+            </div>
+
+        </div>
+        <div class="card-body" *ngIf="payment?.paymentsDebts != null">
+            <div>
+                <div class="flex-sw mb-16" *ngFor="let debtpayment of payment?.paymentsDebts index as i">
+                    <div>
+                        {{ 'seguimiento.DeudaGPTotal.personalDebtCampaing' | translate: {campaign:
+                        getCampaignFormatted(debtpayment.campaign) } }}<br>
+                        <div *ngIf="debtpayment.flagPayment">
+                            <span [innerHTML]="'seguimiento.DeudaGPTotal.DebtPaid' | translate" class="text-checked"> </span>
+                        </div>
+                        <div *ngIf="!debtpayment.flagPayment">
+                            {{'seguimiento.DeudaGPTotal.DueDateDebt' | translate: {dueDateDebt : getDueDateFormatted(debtpayment.expiration) } }}
+                        </div>
+                    </div>
+                    <div>{{ getTotalPaymentAmountFormatted(debtpayment.paymentAmount)}}</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

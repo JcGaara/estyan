@@ -1,0 +1,37 @@
+<div class="ggp-v2 modal-header header-image">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+     <img loading="lazy" src="../../../../../assets/v2/images/dream.svg" />
+</div>
+<div class="modal-body ggp-v2">
+    <ng-container>
+    <h1 class="mb-24">{{'seguimiento.dreamModal.title' | translate }}</h1>
+        <div class="mb-24">
+
+            <form #dreamForm="ngForm" (ngSubmit)="submit(dreamForm)" autocomplete="off">
+                <div class="mb-40">
+                    <div class="custom-control custom-radio mb-16"  *ngFor="let dream of this.dreamList; let index = index" >
+                        <input type="radio" [id]="dream.key" [value]="dream.key" name="dream" [(ngModel)]="this.dreamKey"
+                        class="custom-control-input" required   (change)="onRadioChange($event)"/>
+                        <label class="custom-control-label " [for]="dream.key">{{dream.valueString}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn-v2 secondary medium m-b4" (click)="closeModal($event)">
+                            {{'seguimiento.dreamModal.btnClose' | translate }}
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class="btn-v2 primary medium m-b4 submit"
+                                [ngClass]="{'disabled': savingDisable }"
+                                [disabled]="savingDisable">
+                            <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"
+                                *ngIf="saving"></span>
+                                {{'seguimiento.dreamModal.btnSubmit' | translate }}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </ng-container>
+</div>

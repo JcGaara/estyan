@@ -1,0 +1,297 @@
+
+
+<div class="ggp-v3">
+  <div class="content-area" *ngIf="this.generalService.getCountryCode()">
+    <div class="sidebar">
+      <div class="maya-container">
+
+        <app-header-home [userName]="getUserName" [campaign]="campaign" [week]="week"
+          [lastUpdate]="this.lastUpdateService.lastUpdate"
+          [endCampaign]="this.homeService.currentcampaign?.endDateCampaign"
+          [alertaFinCampanaDias]="alertaFinCampanaDias" [alertaFinCampanaHoras]="alertaFinCampanaHoras"
+          [isStickyActive]="isStickyActive" [completeIsHeader]="completeIsHeader"></app-header-home>
+       
+        <div class="maya-desk">
+
+          <app-indicadores [completeHome]="completeHome"></app-indicadores>
+
+          <div class="indicadores-de-negocio-list skeleton-v2" *ngIf="!completeHome">
+            <div class="head">
+              <div class="head  gradien-100"></div>
+            </div>
+
+            <div class="frame-1321318095">
+
+              <!-- Card 1 -->
+              <div class="card-indicadores">
+                <div class="frame-1321318219">
+                  <div class="tag-status gradien-400 "></div>
+                  <div class="frame-1321318007">
+                    <div class="frame-1321318218">
+                      <div class="rectangle-2520 gradien-100"></div>
+                      <div class="frame-1598733">
+                        <div class="rectangle-2520 gradien-100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rectangle-2521 gradien-100"></div>
+              </div>
+              <div class="card-indicadores">
+                <div class="frame-1321318219">
+                  <div class="tag-status gradien-400 "></div>
+                  <div class="frame-1321318007">
+                    <div class="frame-1321318218">
+                      <div class="rectangle-2520 gradien-100"></div>
+                      <div class="frame-1598733">
+                        <div class="rectangle-2520 gradien-100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rectangle-2521 gradien-100"></div>
+              </div>
+              <div class="card-indicadores">
+                <div class="frame-1321318219">
+                  <div class="tag-status gradien-400 "></div>
+                  <div class="frame-1321318007">
+                    <div class="frame-1321318218">
+                      <div class="rectangle-2520 gradien-100"></div>
+                      <div class="frame-1598733">
+                        <div class="rectangle-2520 gradien-100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rectangle-2521 gradien-100"></div>
+              </div>
+              <div class="card-indicadores">
+                <div class="frame-1321318219">
+                  <div class="tag-status gradien-400 "></div>
+                  <div class="frame-1321318007">
+                    <div class="frame-1321318218">
+                      <div class="rectangle-2520 gradien-100"></div>
+                      <div class="frame-1598733">
+                        <div class="rectangle-2520 gradien-100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="rectangle-2521 gradien-100"></div>
+              </div>
+
+
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- <a class="position-fixed left-0 bottom-0 text-white" (click)="signalNotificationService.clearSessionOnError()">clear</a>-->
+
+    </div>
+    <div class="content">
+      <div class="maya-container maya-bg-mob">
+        <app-quick-links class="full-width" [completeIsQuickLinks]="completeIsQuickLinks"></app-quick-links>
+
+        <div class="maya-mob full-width">
+          <app-indicadores [completeHome]="completeHome" [isMobile]="true"></app-indicadores>
+          <div class="indicadores_negocio_slider skeleton-v2" *ngIf="!completeHome">
+
+            <div class="head_row">
+              <div class="head_label gradien-100"></div>
+            </div>
+            <div class="frame_1321318095">
+              <div class="card_indicadores">
+                <div class="frame_1321318190">
+                  <div class="tag_status gradien-400"></div>
+                </div>
+                <div class="frame_1321318007">
+                  <div class="frame_1321318218">
+                    <div class="rectangle_2520 gradien-100"></div>
+
+                    <div class="rectangle_2520 gradien-100"></div>
+
+                  </div>
+                </div>
+                <div class="rectangle_2521 gradien-100"></div>
+              </div>
+              <div class="card_indicadores">
+                <div class="frame_1321318190">
+                  <div class="tag_status gradien-400"></div>
+                </div>
+                <div class="frame_1321318007">
+                  <div class="frame_1321318218">
+                    <div class="rectangle_2520 gradien-100"></div>
+
+                    <div class="rectangle_2520 gradien-100"></div>
+
+                  </div>
+                </div>
+                <div class="rectangle_2521 gradien-100"></div>
+              </div>
+              <div class="card_indicadores">
+                <div class="frame_1321318190">
+                  <div class="tag_status gradien-400"></div>
+                </div>
+                <div class="frame_1321318007">
+                  <div class="frame_1321318218">
+                    <div class="rectangle_2520 gradien-100"></div>
+
+                    <div class="rectangle_2520 gradien-100"></div>
+
+                  </div>
+                </div>
+                <div class="rectangle_2521 gradien-100"></div>
+              </div>
+
+            </div>
+            <div class="frame_1321318191">
+              <div class="scroll"></div>
+            </div>
+          </div>
+        </div>
+
+        <app-anuncios class="full-width" [showByRank]="isUserCNS" [withTracking]="true"
+          [completeIsBanner]="completeIsBanner"></app-anuncios>
+
+        <app-premios-ganamas [campaign]="campaign" *ngIf="this.homeService.showGanamas"></app-premios-ganamas>
+
+
+
+        <app-grupo-personal *ngIf="showGrupoPersonal" [inactives]="inactives" [debtors]="debtors"
+          [debtorsExpireTodayQty]="debtorsExpireTodayQty" [debtorsExpireWeekQty]="debtorsExpireWeekQty"
+          [debtorsExpireCampaignQty]="debtorsExpireCampaignQty" [firstorder]="firstorder" [active]="active"
+          [inactiveRetainQty]="inactiveRetainQty" [debtorsExpiredCampaignQty]="debtorsExpiredCampaignQty"
+          [winningStartQty]="winningStartQty" [phoenixQty]="phoenixQty" [celebrationQty]="celebrationQty"
+          [isLoaded]="isLoadedHomeRequest"></app-grupo-personal>
+
+
+        <app-anuncios class="full-width" [showByRank]="!isUserCNS" [withTracking]="false"
+          [completeIsBanner]="completeIsBanner"></app-anuncios>
+
+        <app-material-campanhal
+          *ngIf="parametersService.parameters && parametersService.parameters.length > 0"></app-material-campanhal>
+        <div class="materiales_de_campana skeleton-v2" *ngIf="parametersService.parameters.length == 0">
+          <div class="head">
+
+            <div class="head_chip gradien-400"></div>
+
+            <div class="head_chip gradien-400"></div>
+          </div>
+          <div class="slider_container">
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_skeleton">
+              <div class="card_content">
+                <div class="card_body">
+                  <div class="image_placeholder gradien-100"></div>
+                  <div class="text_placeholder_container">
+                    <div class="text_placeholder gradien-100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="scroll_bar_container">
+            <div class="scroll_bar"></div>
+          </div>
+        </div>
+
+
+      </div>
+      <app-home-footer></app-home-footer>
+
+    </div>
+  </div>
+</div>

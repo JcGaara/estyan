@@ -1,0 +1,207 @@
+<div class="venta mb-24">
+    <app-bubble-group-template [Titulo]="title | translate"  (onOpen)="open()"  [Collapsed]="true" [TagComponent]="this.tagComponent">
+        <ng-container value>
+            {{saleAmountFormatted}}
+        </ng-container>
+        <ng-container body>
+            <div>
+                <div *ngIf="!this.isUserDirSenior" [ngClass]="{'card bg-gray cardPublicSale': isUserCNS}">
+                    <div class="row mb-16">
+                        <div [ngClass]="isUserCNS ? 'col-12' : 'col-6'">
+                            <div class="mb-c5" [ngClass]="{'subTitleSale': isUserCNS}">{{subTitle | translate}}</div>
+                            <div class="s-16 bold">{{personalSaleFormatted}}
+                                <span class="oval red" *ngIf="!isUserCNS"></span>
+                            </div>
+                        </div>
+                        <div class="col-6" *ngIf="!isUserCNS">
+                            <div class="mb-c5">{{'home.bubbles.personalGroupSales.groupSaleLabelGP' | translate}}</div>
+                            <div class="s-16 bold">
+                                {{netSalesGpFormatted}} <span class="oval soft_orange" >   </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div [ngClass]="{'mb-16': !isUserCNS}">
+                        <app-public-sale-bar-lite 
+                            [currencySymbol]="detalleService?.detail?.currencySymbol" 
+                            [totalAmount]="getTotalAmount"
+                            [bar1Amount]="personalSale"
+                            [bar2Amount]="netSalesGp"
+                            [bar3Amount]="0"
+                            [campaign]="campaign"
+                            class="mb-8"
+                            >
+                        </app-public-sale-bar-lite>
+                        <div class="flex-sw">
+                            <div
+                                [innerHTML]="labelGoal | translate: {campaign: getLastCampaignFormatted, ganaMasLevel: ganaMasLevel.key}">
+                            </div>
+                            <div class="text-right" *ngIf="!isUserCNS">
+                                <div>{{growthGoalFormatted}}</div>
+                                <div *ngIf="growthGoalPercentage">{{ 'home.bubbles.personalGroupSales.growthGoalPercentage' | translate : { growthGoalPercentage:growthGoalPercentage }  }}</div>
+                            </div>
+                            <div class="text-right" *ngIf="isUserCNS">
+                                <div>{{ ganaMasLevelAmountFormatted }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="this.isUserDirSenior"  >
+
+                    <div  class="card bg-gray mb-16"  >
+                        <div [class.opacity50]="isBarSelected" class="mb-16"  >
+                        <div  *ngIf="isMobile" class="flex-sw mb-8" [class.opacity100]="barNameSalected == 'bar1'"    (click)="openToolTip1($event)"  >
+                            <div>
+                                <div class="flex-v">
+                                    <span class="oval primary-90" *ngIf="!isUserCNS"></span>
+                                    <div class="s-16">Vta. Personal</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-16">{{personalSaleFormatted}}</div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="!isMobile" class="flex-sw mb-8" [class.opacity100]="barNameSalected == 'bar1'"    (mouseover)="openToolTip1($event)" (mouseleave)="openToolTip1Close($event)" >
+                            <div>
+                                <div class="flex-v">
+                                    <span class="oval primary-90" *ngIf="!isUserCNS"></span>
+                                    <div class="s-16">Vta. Personal</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-16">{{personalSaleFormatted}}</div>
+                            </div>
+                        </div>
+
+
+
+                        <div *ngIf="isMobile" class="flex-sw mb-8" [class.opacity100]="barNameSalected == 'bar2'"  (click)="openToolTip2($event)" >
+                            <div>
+                                <div class="flex-v">
+                                    <span class="oval primary-70" >   </span>
+                                    <div class="s-16">Vta. GP</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-16">
+                                    {{gvSaleFormatted}} 
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="!isMobile" class="flex-sw mb-8" [class.opacity100]="barNameSalected == 'bar2'"  (mouseover)="openToolTip2($event)" (mouseleave)="openToolTip2Close($event)">
+                            <div>
+                                <div class="flex-v">
+                                    <span class="oval primary-70" >   </span>
+                                    <div class="s-16">Vta. GP</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-16">
+                                    {{gvSaleFormatted}} 
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div *ngIf="isMobile"  class="flex-sw" [class.opacity100]="barNameSalected == 'bar3'" (click)="openToolTip3($event)" >
+                            <div>
+                                <div class="flex-v">
+                                    <span class="oval primary-50" >   </span>
+                                    <div class="s-16">Vta. Familiar</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-16">
+                                    {{familiarSaleFormatted}} 
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="!isMobile"  class="flex-sw" [class.opacity100]="barNameSalected == 'bar3'"  (mouseover)="openToolTip3($event)" (mouseleave)="openToolTip3Close($event)">
+                            <div>
+                                <div class="flex-v">
+                                    <span class="oval primary-50" >   </span>
+                                    <div class="s-16">Vta. Familiar</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="s-16">
+                                    {{familiarSaleFormatted}} 
+                                </div>
+                            </div>
+                        </div>
+
+
+                        </div>
+                        <div >
+                    
+                            <app-public-sale-bar-lite
+                                [isUserDirSenior]="isUserDirSenior" 
+                                [currencySymbol]="detalleService?.detail?.currencySymbol" 
+                                [totalAmount]="getTotalAmount"
+                                [bar1Amount]="personalSale"
+                                [bar2Amount]="gvSale"
+                                [bar3Amount]="familiarSale"
+                                [campaign]="campaign"
+                                [toolTipOpen]="barNameSalected"
+                                (tooltipOpened) = "onTooltipOpened($event)"
+                                (tooltipHidden) = "onTooltipHidden($event)"
+                                class="mb-8"
+                                >
+                            </app-public-sale-bar-lite>
+
+
+
+
+                            <div class="flex-sw">
+                                <div
+                                    [innerHTML]="labelGoal | translate: {campaign: getLastCampaignFormatted, ganaMasLevel: ganaMasLevel.key}">
+                                </div>
+                                <div class="text-right" *ngIf="!isUserCNS">
+                                    <div>{{growthGoalFormatted}}</div>
+                                    <div *ngIf="growthGoalPercentage">{{ 'home.bubbles.personalGroupSales.growthGoalPercentage' | translate : { growthGoalPercentage:growthGoalPercentage }  }}</div>4444
+                                </div>
+                                <div class="text-right" *ngIf="isUserCNS">
+                                    <div>{{ ganaMasLevelAmountFormatted }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+
+                <ng-container *ngIf="flagCampaign == 'current'">
+                    <div class="mb-12">
+                        <div class="alert info iconalert d-flex align-items-center" *ngIf="growGoalDiffNumber > 0">
+                            <div class="flex-v"><span
+                                    [innerHTML]="'home.bubbles.personalGroupSales.growGoalDiffMajorZeroLabel' | translate: {growGoalDiff: growGoalDiff}"></span>
+                            </div>
+                        </div>
+                        <div class="alert success iconcheck" *ngIf="growGoalDiffNumber == 0"  [innerHTML]="'home.bubbles.personalGroupSales.growGoalDiffMajorZeroLabel' | translate: {growGoalDiff: growGoalDiff}">
+                        </div>
+                        <div class="alert success iconcheck" *ngIf="growGoalDiffNumber < 0" [innerHTML]="'home.bubbles.personalGroupSales.growGoalDiffMinorZeroLabel' | translate: {growGoalDiff: growGoalDiff}">
+                        </div>
+                    </div>
+                    <div *ngIf="!isUserCNS">
+                        <a href="#" class="btn-v2 secondary medium " (click)="openModalMRM($event)">{{'home.bubbles.personalGroupSales.textButtonLabel.' + consultantRolDef | translate}}
+                        </a>
+                    </div>
+
+                    <div *ngIf="this.urlredirect!=''" style="padding:7px;">
+                        <div class="row">
+                            <a class="btn-v2 secondary medium mb-8" href="{{this.urlredirect}}">
+                            Ver Reporte
+                            </a>
+                        </div>
+                    </div>
+
+                </ng-container>
+            </div>
+
+        </ng-container>
+    </app-bubble-group-template>
+</div>

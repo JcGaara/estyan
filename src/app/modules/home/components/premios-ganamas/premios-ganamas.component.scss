@@ -1,0 +1,343 @@
+::ng-deep .wrap-carrousel-hide-dots {
+  .threshold {
+    position: absolute;
+    bottom: 0px !important;
+  }
+}
+
+#premios-ganamas .owl-carousel {
+  padding-bottom: 0px;
+}
+
+#premios-ganamas .tag.medium {
+  width: 120px;
+  min-width: initial;
+}
+
+#premios-ganamas .nav-tabs-two .tag.medium {
+  width: 100%;
+  min-width: 120px;
+}
+
+
+
+#premios-ganamas .nav-tabs-two.nav {
+
+  justify-content: space-between;
+
+}
+
+#premios-ganamas .premio-ganamas {
+  width: 156px;
+  border-radius: 8px;
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+
+
+
+
+#premios-ganamas .premio-ganamas figure {
+  height: 162px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+
+}
+
+
+.premios-ganamas-carrousel .owl-carousel .owl-dots {
+  position: initial !important;
+}
+
+
+
+
+.tag-status {
+  padding: 4px;
+  background: var(--Primary-Neutral-Neutral-10, white);
+  border-radius: 4px;
+  outline: 1px var(--Brand-Yanbal, #DC582A) solid;
+  outline-offset: -1px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px;
+  display: inline-flex;
+}
+
+.tag-text {
+  color: var(--Brand-Yanbal, #DC582A);
+  font-size: 10px;
+  font-family: 'Maison Neue', sans-serif;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  word-wrap: break-word;
+}
+
+.img-download {
+  display: none;
+  cursor: pointer;
+}
+
+
+.alert {
+  align-self: stretch;
+  padding: 8px 12px;
+  background: var(--State-Marigold-Marigold-20, #FFE9C6);
+  border-radius: 8px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.alert-image {
+  width: 34px;
+  height: 33px;
+}
+
+.alert-message {
+  flex: 1 1 0;
+  color: var(--Brand-Yanbal-Black, #1C1F28);
+  font-size: 14px;
+  font-family: 'Maison Neue', sans-serif;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  word-wrap: break-word;
+}
+
+
+
+.alert-message span:not(.bold) {
+  font-weight: 400;
+}
+
+/*Ganamas*/
+
+.carousel_ganamas {
+
+  padding-top: 24px;
+  padding-bottom: 16px;
+  padding-left: 24px;
+  padding-right: 24px;
+
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+}
+
+.carousel_ganamas .carousel_ganamas_container {
+  align-self: stretch;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+}
+
+.carousel_ganamas .carousel_ganamas_head {
+  width: 103px;
+  height: 24px;
+
+  border-radius: 999px;
+}
+
+.carousel_ganamas .carousel_ganamas_tag {
+  width: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  display: inline-flex;
+}
+
+.carousel_ganamas .carousel_ganamas_tag_black {
+  flex: 1 1 0;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  display: flex;
+  height: 28px;
+}
+
+.carousel_ganamas .carousel_ganamas_card_text {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+}
+
+.carousel_ganamas .carousel_ganamas_card {
+
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  display: inline-flex;
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward {
+  width: 156px;
+  height: 266px;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: 1px var(--Primary-Neutral-Neutral-20, #F3F3F3) solid;
+  outline-offset: -1px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_image {
+  align-self: stretch;
+  flex: 1 1 0;
+  position: relative;
+  background: var(--Primary-Neutral-Neutral-50, #D2D2D4);
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_rectangle_1185 {
+  width: 156px;
+  height: 142px;
+  left: 0px;
+  top: 0px;
+  position: absolute;
+
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_text {
+  align-self: stretch;
+  padding: 16px;
+  background: var(--Primary-Neutral-Neutral-20, #F3F3F3);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  display: flex;
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_tag_status {
+  width: 82px;
+  height: 20px;
+  padding-left: 12px;
+  padding-right: 12px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+
+  border-radius: 999px;
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_rectangle_2528 {
+  align-self: stretch;
+  height: 16px;
+
+  border-radius: 999px;
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_rectangle_2529 {
+  width: 82px;
+  height: 16px;
+
+  border-radius: 999px;
+}
+
+.carousel_ganamas .carousel_ganamas_atom_reward_rectangle_2530 {
+  width: 61px;
+  height: 16px;
+  border-radius: 999px;
+}
+
+.carousel_ganamas .frame_1321318191 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  display: flex
+}
+
+.carousel_ganamas .scroll {
+  width: 114px;
+  height: 4px;
+  background: var(--Primary-Neutral-Neutral-40, #A4A5A9);
+  border-radius: 999px
+}
+
+.premios-ganamas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.ver-todo-btn {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: #DC582A;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0px;
+}
+
+.ver-todo-btn span {
+  color: #DC582A;
+  font-size: 16px;
+  font-family: Maison-Neue-Demi;
+}
+
+.ver-todo-btn span {
+  white-space: nowrap;
+}
+
+
+
+
+@media only screen and (max-width: 1023px) {
+
+  #premios-ganamas {
+    padding: 24px 24px;
+  }
+
+  .premios-ganamas-carrousel .owl-carousel .owl-stage-outer {
+    margin-bottom: 0px;
+  }
+
+
+  .owl-carousel {
+    padding-bottom: 108px !important; 
+  }
+
+  .premio-ganamas {
+   
+    border: 1px solid #D2D2D4;
+}
+
+
+}
+
+@media only screen and (max-width: 500px) {
+
+  .premios-ganamas-carrousel .owl-carousel .owl-stage-outer {
+    margin-bottom: 0;
+  }
+
+  .owl-carousel {
+    padding-bottom: 108px !important;
+  }
+
+}
+

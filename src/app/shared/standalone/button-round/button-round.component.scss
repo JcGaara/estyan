@@ -1,0 +1,127 @@
+:host {
+  &.full {
+    flex: 1;
+    display: flex;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: inherit;
+  border-radius: 999px;
+  border: 1px solid #1c1f28;
+  color: #1c1f28;
+  padding: var(--padY) var(--padX);
+  width: max-content;
+  box-sizing: content-box;
+  z-index: 1;
+  // transition: all 0.3s ease-in-out;
+
+  &.load {
+    pointer-events: none;
+  }
+
+  &.pointer {
+    pointer-events: none;
+  }
+
+  .text {
+    font-weight: 600;
+    font-size: var(--textSize);
+    line-height: 20px;
+  }
+
+  &.no-text {
+    padding: 14px;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+
+  &.orange {
+    background: #dc582a;
+    border: 1px solid #dc582a;
+    text-align: center;
+    display: block;
+
+    span {
+      color: white !important;
+    }
+
+    app-icon {
+      color: white;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    &-border {
+      background: white;
+      border: 1px solid #dc582a;
+      text-align: center;
+      display: block;
+
+      app-icon {
+        color: #dc582a;
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+
+      span {
+        color: #dc582a !important;
+      }
+    }
+  }
+
+  &:disabled {
+    pointer-events: none;
+    border-color: #77797e;
+
+    span {
+      color: #77797e !important;
+    }
+
+    &.orange {
+      border-color: #d2d2d4;
+      background-color: #d2d2d4;
+
+      span {
+        color: #8e8f93 !important;
+      }
+
+      app-icon {
+        color: #8e8f93;
+        margin-right: 8px;
+        vertical-align: middle;
+      }
+
+      &-border {
+        app-icon {
+          color: #77797e;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  button {
+    padding-top: 8px;
+    padding-bottom: 8px;
+
+    .text {
+      // font-size: 12px;
+      line-height: 16px;
+    }
+  }
+}
+
+@media (max-width: 768px) {}

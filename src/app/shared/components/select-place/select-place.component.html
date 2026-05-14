@@ -1,0 +1,14 @@
+
+<div class="select-control" [ngClass]="{'error-border':controlTarget?.touched && controlTarget?.invalid}">
+  <input readonly type="text"  id="{{id}}_form" name="{{id}}_form" class="select-selected form-control"
+   [ngClass]="{ 'disabled': this.controlTarget.disabled}" placeholder="" required autocomplete="off">
+  <label class="placeholder bg-transparent" for="{{id}}_form">{{labelHTML}}<span *ngIf="required">*</span></label>
+  <select  [formControl]="controlTarget" (focus)="ngFocusIn($event)" (blur)="ngBlur($event)" (change)="ngChange($event)" class="form-control">
+      <option value="" selected>Elige una opción</option>       
+      <option  *ngFor="let item of model" [value]="item.value" [attr.data-text]="item.text" [attr.selected]="controlTarget.value==item.text?'true':null" >{{item.text}}</option>      
+  </select>
+</div>
+<div class="error-text"
+[ngStyle]="{ visibility: (controlTarget?.touched && controlTarget?.errors?.['required'] && controlTarget?.invalid ) ? 'visible' : 'hidden' }">
+El campo {{labelHTML.toLocaleLowerCase()}} es obligatorio.
+</div> 

@@ -1,0 +1,115 @@
+<div id="credito" class="mb-24">
+  <app-bubble-group-template (onOpen)="open()" (onToggle)="toggle($event)" [TagComponent]="this.tagComponent"
+    [showHeaderOld]="false" [titleIcon]="'award'" [title]="'home.bubbles.yanbalCredit.title' | translate"
+    [titleIcon]="'coinpurse'">
+
+    <ng-container headerRigth>
+      @if (showBadgeHead()) {
+      <ynb-badge [text]="textBadgeHead()" theme="gray"></ynb-badge>
+      }
+    </ng-container>
+
+    <ng-container body>
+      <section class="credit">
+        <section class="credit-divider"></section>
+        @if(isUserDir() && false) {
+        <section class="credit-gp">
+          <p class="credit-gp-title">{{'home.bubbles.yanbalCredit.titleGP' | translate}}:</p>
+          <section class="credit-gp-list">
+            <section class="credit-gp-list-item">
+              <p class="credit-gp-list-item-label">{{'home.bubbles.yanbalCredit.creditPending' | translate}}:</p>
+              <p class="credit-gp-list-item-value">{{inData().pendingCreditsCount}} CNS</p>
+            </section>
+            <section class="credit-gp-list-item">
+              <p class="credit-gp-list-item-label">{{'home.bubbles.yanbalCredit.creditReject' | translate}}:</p>
+              <p class="credit-gp-list-item-value">{{inData().rejectedCreditsCount}} CNS</p>
+            </section>
+          </section>
+        </section>
+        }
+        <section class="credit-my" [class.isNoDir]="!isUserDir()">
+          <section class="credit-my-detail">
+            <section class="credit-my-detail-main">
+              <section class="credit-my-detail-main-head">
+                <p class="credit-my-detail-main-head-title">{{'home.bubbles.yanbalCredit.titleMy' | translate}}:</p>
+                <ynb-badge [text]="valuesByStatusCredit().badgeText"
+                  [theme]="valuesByStatusCredit().badgeTheme"></ynb-badge>
+              </section>
+              <section class="credit-my-detail-main-info">
+                @if(showUseCredit()) {
+                <p class="credit-my-detail-main-info-label">{{'home.bubbles.yanbalCredit.creditUseLabel' | translate}}:
+                  <span class="credit-my-detail-main-info-value">{{creditUseFormatted()}}</span>
+                </p>
+                }
+                @if (showAvailableCredit()) {
+                <p class="credit-my-detail-main-info-label">{{'home.bubbles.yanbalCredit.creditAvaliable' | translate}}:
+                  <span class="credit-my-detail-main-info-value">{{creditAvaliableFormatted()}}</span>
+                </p>
+                }
+                @if (showCreditTotalNoDir()) {
+                <p class="credit-my-total-label">{{'home.bubbles.yanbalCredit.total' | translate}}: <span
+                    class="credit-my-total-value">{{totalCreditFormatted()}}</span>
+                  @if(showTooltip()){
+                  <app-icon class="credit-my-total-icon" name="icon-ask" [size]="20" [ngbTooltip]="tipContent"
+                    [placement]="'top'" />
+                  }
+                </p>
+                }
+              </section>
+            </section>
+            @if (showBtnCredit()) {
+            <section class="credit-my-detail-btn">
+              <ynb-button-round [text]="'home.bubbles.yanbalCredit.applyForCredit' | translate" [full]="false"
+                (accion)="openSatelite()" [padX]="'24px'"></ynb-button-round>
+            </section>
+            }
+          </section>
+          @if(showCreditTotalDir()) {
+          <section class="credit-my-total">
+            <p class="credit-my-total-label">{{'home.bubbles.yanbalCredit.total' | translate}}: <span
+                class="credit-my-total-value">{{totalCreditFormatted()}}</span>
+              @if(showTooltip()) {
+              <app-icon class="credit-my-total-icon" name="icon-ask" [size]="20" [ngbTooltip]="tipContent"
+                [placement]="'top'" />
+              }
+            </p>
+          </section>
+          }
+          @if(valuesByStatusCredit().alertText) {
+          <section class="credit-my-alert">
+            <ynb-notification [theme]="valuesByStatusCredit().alertTheme" [icon]="valuesByStatusCredit().alertIcon"
+              [font]="'14px'"
+              [text]="'home.bubbles.yanbalCredit.alerts.' + valuesByStatusCredit().alertText | translate" />
+          </section>
+          }
+          @if(showBtnCredit()) {
+          <section class="credit-my-btn">
+            <ynb-button-round [text]="'home.bubbles.yanbalCredit.applyForCredit' | translate" [full]="true"
+              (accion)="openSatelite()"></ynb-button-round>
+          </section>
+          }
+        </section>
+      </section>
+
+    <!-- <div *ngIf="this.urlredirect!=''" style="padding:7px;">
+      <div class="row">
+        <a class="btn-v2 secondary medium mb-8" href="{{this.urlredirect}}">
+          Ver Reporte
+        </a>
+      </div>
+    </div> -->
+    </ng-container>
+  </app-bubble-group-template>
+</div>
+
+<ng-template #tipContent>
+  <div class="tooltip_credit">
+    <p class="tooltip_credit-title">{{'home.bubbles.yanbalCredit.ask.title' | translate}}:</p>
+    <section class="tooltip_credit-list">
+      <p class="tooltip_credit-list-item">{{'home.bubbles.yanbalCredit.ask.balanceInFavorLabel' | translate}}:
+        {{creditBalanceInFavorFormatted()}}</p>
+      <p class="tooltip_credit-list-item">{{'home.bubbles.yanbalCredit.ask.creditYanbalLabel' | translate}}:
+        {{totalCreditYanbalFormatted()}}</p>
+    </section>
+  </div>
+</ng-template>

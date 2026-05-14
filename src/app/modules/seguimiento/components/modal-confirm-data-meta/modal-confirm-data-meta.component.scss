@@ -1,0 +1,50 @@
+.md_data_meta {
+  &-head {
+    background-color: #E0EEFE;
+  }
+
+  &-img {
+    background-color: #E0EEFE;
+    text-align: center;
+
+    img {
+      width: 170px;
+      height: 128px;
+    }
+  }
+
+  &-info {
+    padding: 0px 32px;
+    padding-top: 24px;
+
+    &-text {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      text-align: center;
+    }
+  }
+
+  &-btns {
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .md_data_meta {
+    &-img {
+
+      img {
+        width: 194px;
+        height: 146px;
+      }
+    }
+
+    &-info {
+      padding: 0px 24px;
+      padding-top: 24px;
+    }
+  }
+}

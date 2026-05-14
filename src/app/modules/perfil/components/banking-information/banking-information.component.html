@@ -1,0 +1,82 @@
+<div class="card-v3  mb-16">
+  <div class="mb-24">
+    <div class="s-18 xs-20 bold white">
+      {{ 'profile.bankingInformation.title' | translate }}
+    </div>
+  </div>
+  <div>
+    <div class="banking-information">
+
+
+      <div class="row">
+        <div class="col-12 col-md-6 field-wraps">
+          <div class="field-wrap" >
+            <div>
+              <label class="s-16 mb-0 bold">{{ 'profile.bankingInformation.withdrawalMethod' | translate }}</label>
+            </div>
+            <div>
+              <label class="s-16 mb-0">{{ 'profile.bankingInformation.bankDeposit' | translate }}</label>
+            </div>
+          </div>
+          <div class="field-wrap" *ngIf="isDir">
+
+
+            <div>
+              <label class="s-16 mb-0 bold">{{ 'profile.bankingInformation.bankNameLabel' | translate }}</label>
+            </div>
+            <div>
+              <label class="s-16 mb-0">{{ model?.banking?.bankName | defaultValue }}</label>
+            </div>
+
+          </div>
+
+          <div class="field-wrap" *ngIf="isDir">
+
+
+            <div>
+              <label class="s-16 mb-0 bold">Tipo de Banco:</label>
+            </div>
+            <div>
+              <label class="s-16 mb-0">Cuenta Bancaria</label>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="col-12 col-md-6">
+
+          <div class="field-wrap"  *ngIf="isDir">
+
+
+            <div>
+              <label class="s-16 mb-0 bold">{{ 'profile.bankingInformation.accountNumberLabel' | translate }}</label>
+            </div>
+            <div>
+              <label class="s-16 mb-0">{{ model?.banking?.accountNumber | defaultValue}}</label>
+            </div>
+
+          </div>
+          <div class="field-wrap"  *ngIf="isDir && getTypeLabel(model?.banking?.accountType) !=''">
+            <div>
+              <label class="s-16 mb-0 bold">{{ 'profile.bankingInformation.accountTypeLabel' | translate }}</label>
+            </div>
+            <div>
+              <label class="s-16 mb-0">{{ getTypeLabel(model?.banking?.accountType) | defaultValue}}</label>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div>
+    <div class="alert info iconinfo mt-24" *ngIf="!isAssisstant && !isStaff">
+      <div [innerHTML]="'profile.bankingInformation.editMessage' | translate: {whastappLink:this.getWhatsAppLink}">
+      </div>
+    </div>
+
+  </div>
+</div>

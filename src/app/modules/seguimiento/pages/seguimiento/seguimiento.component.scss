@@ -1,0 +1,265 @@
+// card
+@property --bg-color-card-gray {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8f7f4;
+}
+
+@property --bg-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8f7f4;
+}
+
+@property --borde-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d2d2d4;
+}
+
+// END card
+@property --ft-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #33353d;
+}
+
+@property --ft-color-bold {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c1f28;
+}
+
+@property --btn-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dc582a;
+}
+
+@property --orange-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dc582a;
+}
+
+@property --bg-color-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
+}
+
+@property --bg-color-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #333;
+}
+
+@property --bg-color-aside {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3f3f3;
+}
+
+@property --container-base {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1360px;
+}
+
+@property --container-aside {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 340px;
+}
+
+@property --spacing-unit {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 24px;
+}
+
+.header-content.camp {
+  display: none;
+
+  &.sticky-active {
+    display: block;
+    background: #e3e0d5;
+
+    .page-title {
+      display: none !important;
+
+      @media (max-width: 767.99px) {
+        display: block !important;
+      }
+    }
+  }
+}
+
+.tabs_aside {
+  margin-bottom: 24px;
+
+  ul {
+    list-style: none;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0px;
+      cursor: pointer;
+
+      .tabs_aside_title {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      &.active {
+        border-bottom: 2px solid #DC582A;
+
+        .tabs_aside_title {
+          color: #DC582A;
+          font-weight: 600;
+          transition: color 250ms ease-out;
+        }
+
+        .tabs_aside_icon {
+          color: #DC582A;
+          transition: color 250ms ease-out;
+        }
+      }
+    }
+  }
+}
+
+.tabs_camp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #E3E0D5;
+  padding: 8px 24px;
+
+  &-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    margin: 0px;
+    opacity: 0;
+  }
+
+  &-items {
+    display: flex;
+    gap: 12px;
+
+    &-item {
+      cursor: pointer;
+      width: 40px;
+      text-align: center;
+      background-color: #fff;
+      color: #1C1F28;
+      font-size: 14px;
+      line-height: 20px;
+      padding: 4px 8px;
+      border-radius: 8px;
+
+      &.active {
+        background-color: #1C1F28;
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.info {
+  margin-bottom: 24px;
+
+  &-head {
+
+    &-title {
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 600;
+      margin: 0px !important;
+    }
+  }
+
+  &-camp {
+    display: flex;
+    flex-direction: row;
+    margin-top: 12px;
+    margin-bottom: 0px;
+
+    &-sem {
+      font-size: 14px;
+      line-height: 20px;
+      margin: 0px !important;
+      color: #606269;
+    }
+
+    &-date {
+      font-size: 14px;
+      line-height: 20px;
+      margin: 0px !important;
+      color: #606269;
+    }
+
+    &-date {
+      &::before {
+        content: "|";
+        margin: 0px 4px;
+      }
+    }
+
+    &-mobi {
+      display: none;
+    }
+  }
+}
+
+.dreamv2 {
+  display: block;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {}
+
+@media (max-width: 767px) {
+  .info {
+    margin-bottom: 0px;
+
+    &-head {
+
+      &-title {
+        font-size: 24px;
+        line-height: 32px;
+      }
+    }
+
+    &-camp {
+      margin-top: 0px;
+      margin-bottom: 12px;
+
+      &-desk {
+        display: none;
+      }
+
+      &-mobi {
+        display: flex;
+      }
+    }
+  }
+
+  .tabs_camp {
+    &-title {
+      opacity: 1;
+    }
+  }
+
+  .dreamv2 {
+    display: none;
+  }
+}

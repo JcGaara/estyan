@@ -1,0 +1,31 @@
+@if(loading()) {
+  <div class="skel-bold sueno_load_mobi" style="--skel-width: 90px; --skel-height: 24px;"></div>
+}@else {
+@if (seguimientoService.seguimientoData) {
+  <div
+    class="sueno"
+    [ngClass]="{ alert: !calcSale() && week() }"
+    (click)="openModalDream()"
+  >
+    {{
+      seguimientoService.seguimientoData.getDreamTranslateKey()
+        | translate
+          : {
+              dream: seguimientoService.seguimientoData.isBono
+                ? " PAR+"
+                : seguimientoService.seguimientoData.getDreamDescriptionModal(),
+            }
+    }}
+    <div
+      class="sueno_img"
+      [style]="
+        'background: #f1f1f1 url(' +
+        (seguimientoService.seguimientoData.isBono
+          ? '/bono-img.png'
+          : seguimientoService.seguimientoData.milestoneImgIco) +
+        ')'
+      "
+    ></div>
+  </div>
+}
+}

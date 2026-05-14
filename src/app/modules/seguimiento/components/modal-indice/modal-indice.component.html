@@ -1,0 +1,29 @@
+<div class="modal-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+</div>
+<div class="modal-body ggp-v2">
+    <h6 class="text-center mb-24 bold">{{'seguimiento.indiceMorosidadModal.title' | translate}}</h6>
+    
+    <div class="mb-16">{{'seguimiento.indiceMorosidadModal.subTitle' |translate   }}</div>
+ 
+<div class="card mb-24">
+    <div class="mb-16 flex-v"  *ngIf="data.maxImSano!=''">
+    <div><div class="oval green"></div></div><span>{{'grupoPersonal.detail.imModal.light.range1' | translate:{maxImSano:data.maxImSano | number:this.currentNumberFormat:this.getLocaleID()} }}</span>
+    </div>
+    <div class="mb-16 flex-v" *ngIf="data.minImContralado!='' && data.maxImControlado!=''" >
+        <div><div class="oval black"></div></div><span>{{'grupoPersonal.detail.imModal.light.range2' | translate:{minImContralado:data.minImContralado| number:this.currentNumberFormat:this.getLocaleID(), maxImControlado:data.maxImControlado| number:this.currentNumberFormat:this.getLocaleID()} }}</span>
+    </div>
+    <div class="mb-16 flex-v" *ngIf="data.minImAlto!='' && data.maxImAlto!=''">
+        <div><div class="oval yellow"></div></div><span>{{'grupoPersonal.detail.imModal.light.range3' | translate:{minImAlto:data.minImAlto| number:this.currentNumberFormat:this.getLocaleID(),maxImAlto:data.maxImAlto| number:this.currentNumberFormat:this.getLocaleID()} }}</span>
+    </div>
+    <div class="mb-16 flex-v" *ngIf="data.minImNoCobro!=''">
+        <div><div class="oval red"></div></div><span>{{ 'grupoPersonal.detail.imModal.light.range4' | translate:{minImNoCobro:(data.minImNoCobro | number:this.currentNumberFormat:this.getLocaleID() ) } }}</span>
+    </div>
+</div>
+
+
+<div class="ggp-v2">
+    <a href="#" class="btn-v2 primary medium"  (click)="closeModal($event)">Entendido</a>
+</div> 
+
+</div>

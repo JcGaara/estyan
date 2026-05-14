@@ -1,0 +1,42 @@
+<div ngbAccordion class="mb-24">
+    <div ngbAccordionItem class="card" [collapsed]="isCollapsed">
+        <h2 ngbAccordionHeader>
+            <button ngbAccordionButton>
+                <div>
+                    <div class="s-18 bold">{{order.client_name}}</div>
+                    <div class="s-14 bold">#{{order.order_code}}</div>
+                </div>
+            </button>
+        </h2>
+        <div ngbAccordionCollapse>
+            <div ngbAccordionBody>
+                <div *ngIf="this.order.length">
+                <div class="order-track">
+                    
+                        <app-status-pedido *ngFor="let status of this.order.order_status; let index = index"  [status]="status"></app-status-pedido>
+                </div>
+                
+                <div class="mb-24" *ngIf="this.showOrderDetailButton">
+                    <ng-container *ngIf="this.isAssistant">
+                        <a target="_blank"  class="btn secondary medium separ" [routerLink]="[detailrOrderUrl(order.order_code)]" target="_blank" >{{"reporteDePedidos.seeOrderDetail" |
+                            translate}}</a>
+                    </ng-container>
+                    <ng-container *ngIf="!this.isAssistant">
+                        <a [href]="order.url_order"  target="_blank"  class="btn secondary medium separ">{{"reporteDePedidos.seeOrderDetail" |
+                            translate}}</a>
+                    </ng-container>
+                </div>
+
+                <div class="text-center mb-3" *ngIf="showCheckEvidence">
+                    <a  class="link s-18 bold" [routerLink]="[evidenceURL(this.order.order_code, this.order.delivery_day)]"  target="_blank"  (click)="goToEvidence($event)">{{'reporteDePedidos.seeProofDeflivery' | translate}}</a>
+                </div>
+
+                <div class="text-center s-16 bold">
+                    {{"reporteDePedidos.deliveryDate" | translate}} {{this.deliveryDate}}
+                </div>
+
+            </div>
+            </div>
+        </div>
+    </div>
+</div>

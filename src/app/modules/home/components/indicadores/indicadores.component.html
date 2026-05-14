@@ -1,0 +1,40 @@
+<div class="indicadores-card" [ngClass]="{'desktop-mode-width': !isMobile,'mobile-mode-width': isMobile}"
+    *ngIf="completeHome">
+    <h6 class="mb-2 bold color-white">Indicadores</h6>
+    <div>
+        <ng-template #tipContent>
+            <div class="tooltip-content">
+                <div class="s-14  bold mb2-4">¿Qué significa esto?</div>
+                <div class="s-11">
+                    No estas cumpliendo con los indicadores de tu estatus oficial por lo que calificas con uno menor.
+                </div>
+            </div>    
+            
+        </ng-template>
+        <div class="mb-2 indicadores-card-label-info  d-flex justify-content-between"
+            *ngIf="showAlertStatus"  >
+            <small class="bold">Estás calificando como</small>
+            <div [ngbTooltip]="tipContent"  [popperOptions]="popperOptions"  placement="top" [triggers]="isMobile ? 'click:blur' : 'hover'">
+            <div class="badge bg-dark ms-2" >{{profileService.userData.StatusTitleCode.toUpperCase()}}</div>
+            </div>
+        </div>
+
+        <div class="wrap-carrousel" *ngIf="isMobile">
+            <owl-carousel-o [options]="optionsDesktop">
+                <ng-template carouselSlide [width]="128" *ngFor="let kpi of filteredKpis; trackBy: trackByKpiCode">
+                    <app-indicadores-item [isEmployee]="isEmployee" [isMobile]="isMobile" [icon]="kpi.icon"
+                        [title]="kpi.title" [value]="valueAmount(kpi.value,kpi.code)" [url]="kpi.url" [alert]="kpi.alert"
+                        [isNew]="kpi.isNew"></app-indicadores-item>
+                </ng-template>
+            </owl-carousel-o>
+        </div>
+
+        <div *ngIf="!isMobile">
+            <ng-container *ngFor="let kpi of filteredKpis; trackBy: trackByKpiCode">
+                <app-indicadores-item [isMobile]="isMobile" [isEmployee]="isEmployee"
+                    [icon]="kpi.icon" [title]="kpi.title" [value]="valueAmount(kpi.value,kpi.code)" [url]="kpi.url"
+                    [alert]="kpi.alert" [isNew]="kpi.isNew"></app-indicadores-item>
+            </ng-container>
+        </div>
+    </div>
+</div>

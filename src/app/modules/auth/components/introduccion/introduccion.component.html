@@ -1,0 +1,29 @@
+<div class="modalTerminos">
+    <div class="contenedorModal">
+        <div class="contenedorModal-content">
+            <span class="contenedorModal-img">
+                <h6 class="bold center" *ngIf="!isLastSlide" (click)="closeModal()" style="cursor: pointer;">SALTAR</h6>
+                <h6 class="bold center" *ngIf="isLastSlide" (click)="closeModal()" style="cursor: pointer;">INICIAR SESIÓN</h6>
+            </span>
+
+            <div class="wrapper">
+                <owl-carousel-o  class="carousel-introduction" [options]="customOptions" (changed)="getData($event)">
+                    <ng-container *ngFor="let slide of apiData">
+                        <ng-template class="slide" carouselSlide [id]="slide.id!.toString()">
+                            
+                            
+                                <div class="container-carousel">
+                                    <h6 class="center s-20" style="margin-bottom: 48px;">{{ slide.title | translate }}</h6>
+                                     <img loading="lazy" [src]="slide.url" [alt]="slide.id" [title]="slide.id">
+                                    
+                                </div>
+                            
+                        </ng-template>
+                    </ng-container>
+
+                </owl-carousel-o>
+                <h6 class="bold center s-14" (click)="closeModal()" *ngIf="isLastSlide" style="cursor: pointer; position: absolute; bottom: 46px; right: 16px;">INICIAR SESIÓN</h6>
+            </div>
+        </div>
+    </div>
+</div>

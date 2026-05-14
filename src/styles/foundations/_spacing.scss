@@ -1,0 +1,11 @@
+:root {
+  --space-bubble-x: 32px;
+
+  --sticky-height: 44px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --space-bubble-x: 24px;
+  }
+}

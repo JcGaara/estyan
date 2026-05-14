@@ -1,0 +1,230 @@
+.onboarding-dialog {
+  align-self: stretch;
+  padding: 4px 24px 24px;
+  background: var(--Primary-Neutral-Neutral-10, white);
+  overflow: hidden;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+}
+
+.onboarding-dialog-title {
+  width: 265px;
+  text-align: center;
+}
+
+
+
+.onboarding-content {
+  width: 100%;
+  
+  &.text-center {
+    text-align: center;
+  }
+  
+  p {
+    margin: 0;
+    text-align: left;
+  }
+  
+  // Cuando está centrado, el párrafo también se centra
+  &.text-center p {
+    text-align: center;
+  }
+}
+
+// Estilos para el contenido insertado dinámicamente con innerHTML
+::ng-deep .onboarding-content {
+  h4 {
+    margin: 0;
+    
+    span {
+      color: #DC582A !important;
+    }
+  }
+  
+  h4 > span {
+    color: #DC582A !important;
+  }
+}
+
+.title-text {
+  color: var(--Brand-Yanbal-Black, #1C1F28);
+  font-size: 24px;
+  font-family: Maison Neue;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0.20px;
+  word-wrap: break-word;
+}
+
+.title-text-brand {
+  color: var(--Brand-Yanbal, #DC582A);
+  font-size: 24px;
+  font-family: Maison Neue;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0.20px;
+  word-wrap: break-word;
+}
+
+.onboarding-image {
+  width: 191.32px;
+  height: 262px;
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.onboarding-buttons {
+  width: 262px;
+margin: 0 auto;
+}
+
+.onboarding-btn {
+  width: 125px;
+  padding: 12px 24px;
+  border-radius: 998.18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.onboarding-btn-secondary {
+  outline: 1px var(--Primary-Neutral-Neutral-60, #77797E) solid;
+  outline-offset: -1px;
+  background: transparent;
+}
+
+.onboarding-btn-primary {
+  background: var(--bg-brand-default, #DC582A);
+}
+
+.btn-label {
+  text-align: center;
+  font-size: 14px;
+  font-family: Maison Neue;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.20px;
+  word-wrap: break-word;
+}
+
+.onboarding-btn-secondary .btn-label {
+  color: var(--Primary-Neutral-Neutral-60, #77797E);
+}
+
+.onboarding-btn-primary .btn-label {
+  color: var(--content-inverse-default, white);
+}
+
+// Estilos para el carrusel
+.onboarding-carousel {
+  width: 100%;
+}
+
+.onboarding-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+
+
+
+// Estilos para los controles de navegación del carrusel
+::ng-deep .onboarding-carousel {
+  .owl-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    
+    button {
+      padding: 12px 24px;
+      border-radius: 998.18px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+      &.owl-prev,
+      &.owl-next {
+        background: transparent;
+        outline: 1px var(--Primary-Neutral-Neutral-60, #77797E) solid;
+        outline-offset: -1px;
+        
+        &:hover {
+          background: var(--Primary-Neutral-Neutral-20, #F5F5F6);
+        }
+      }
+    }
+  }
+  
+  .owl-dots {
+    text-align: center;
+    margin-top: 16px;
+    
+    .owl-dot {
+      span {
+        width: 24px;
+        height: 4px;
+        background: var(--Primary-Neutral-Neutral-30, #D2D2D4);
+        border-radius: 23.98px;
+        margin: 0 4px;
+      }
+      
+      &.active span {
+        width: 40px;
+        background: var(--Brand-Yanbal, #DC582A);
+      }
+    }
+  }
+
+  .owl-theme .owl-dots .owl-dot span {
+    background-color: #D2D2D4;
+    border: 1px solid #D2D2D4;
+  }
+  
+  .owl-theme .owl-dots .owl-dot.active span {
+    width: 40px;
+    height: 4px;
+    background: var(--Brand-Yanbal, #DC582A);
+    border-radius: 24px;
+    border: 1px solid var(--Brand-Yanbal, #DC582A);
+  }
+
+  .owl-theme .owl-dots .owl-dot span {
+    width: 24px;
+    height: 4px;
+ 
+    border-radius: 24px;
+    margin: 0  2px;
+    background-color: #D2D2D4;
+    border: 1px solid #D2D2D4;
+}
+
+
+
+}
+
+@media only screen and (max-width: 1023px) {
+  .onboarding-buttons {
+    width: 100%;
+  }
+}

@@ -1,0 +1,101 @@
+
+.theme-03.content-area .header {
+    border-radius:0px 0px 60px 60px;
+    background: var(--background-orange-60, #F8AE95);
+    padding: 20px 18px 41px 18px;
+    
+}
+
+.theme-03.content-area .body {
+   margin-top: -54px;
+    
+}
+
+.contenedor-comp {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .contenedor-comp > a {
+    display: contents;
+  }
+
+  /* Cada item */
+  .report-item {
+    align-self: stretch;
+    height: 64px;
+    padding: 12px 16px;
+    background: var(--Primary-Neutral-Neutral-20, #F3F3F3);
+    border-radius: 8px;
+    outline: 1px solid var(--Primary-Neutral-Neutral-40, #A4A5A9);
+    outline-offset: -1px;
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  /* Mensaje de texto */
+  .message {
+    flex: 1 1 0;
+    color: var(--Brand-Yanbal-Black, #1C1F28);
+    font-size: 14px;
+    font-family: "Maison Neue", sans-serif;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.20px;
+    word-wrap: break-word;
+  }
+  
+
+  .icon-chevron:not(.select-control .icon-chevron) {
+    position: relative;
+    overflow: hidden;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* Vectores e iconos internos */
+  .icon-statistics .vector {
+    width: 20.5px;
+    height: 18.5px;
+    left: 1.75px;
+    top: 2.75px;
+    position: absolute;
+    background: var(--Brand-Yanbal-Black, #1C1F28);
+  }
+  
+  .icon-style-advisor .style-advisor {
+    width: 16px;
+    height: 20px;
+    left: 4px;
+    top: 2px;
+    position: absolute;
+    background: var(--Brand-Yanbal-Black, #1C1F28);
+    outline: 0.2px solid var(--Brand-Yanbal-Black, #1C1F28);
+    outline-offset: -0.1px;
+  }
+  
+  .icon-archive .vector {
+    width: 18.5px;
+    height: 20.5px;
+    left: 2.75px;
+    top: 1.75px;
+    position: absolute;
+    background: var(--Brand-Yanbal-Black, #1C1F28);
+  }
+  
+  .icon-chevron .chevron-right {
+    width: 16px;
+    height: 8px;
+    left: 8px;
+    top: 20px;
+    position: absolute;
+    transform: rotate(-90deg);
+    transform-origin: top left;
+    background: var(--Brand-Yanbal-Black, #1C1F28);
+  }

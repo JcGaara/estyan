@@ -1,0 +1,6 @@
+<section class="avatar" [style.--color]="colorsAvatar.color" [style.--border]="colorsAvatar.border" [style.--bg]="colorsAvatar.bg" [style.--size]="inSize()+'px'">
+  <img [src]="'assets/v2/images/avatars/avatar-' + inAvatar()" alt="avatar" />
+  <div class="avatar-badge">
+    <div class="avatar-badge-main">{{inTitle()}}</div>
+  </div>
+</section>

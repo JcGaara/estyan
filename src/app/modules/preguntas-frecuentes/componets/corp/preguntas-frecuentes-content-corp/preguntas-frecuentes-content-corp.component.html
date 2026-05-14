@@ -1,0 +1,60 @@
+<div class="content-area ggp-v2 ggp-v3 faqs">
+    <div class="header">
+        <div class="container maya-container">
+            <h1 class="bold mb-8">{{ 'preguntasFrecuentes.title' | translate }}</h1>
+            <div class="s-16">{{ 'preguntasFrecuentes.description' | translate }}</div>
+        </div>
+    </div>
+        <div class="body">
+            <div class="container maya-container">
+
+                <div class="search mb-24 sticky-active-hide">
+                    <div class="form-field search">
+                    <input type="text" class="form-control" name="searchTerm" required minlength="3" maxlength="50" 
+                    placeholder="{{ 'preguntasFrecuentes.searchPlaceHolder' | translate }}" [(ngModel)]="searchTerm" (input)="search()"/>
+                    <i class="icon-search"></i>
+                    </div>
+                </div>
+                
+                <div   *ngFor="let item of this.preguntasFrec">
+                    <div class="card-title mb-12 pt-24">
+                        <div class="s-18 bold">{{item.section}}</div>
+                    </div>
+                   
+                    <div ngbAccordion>
+                        <div *ngFor="let opcion of item.questions" ngbAccordionItem class="card mb-8">
+                            <h2 ngbAccordionHeader >
+                                <button ngbAccordionButton>
+                                    <div class="flex-sw  flex-1 s-16 bold">
+                                        <div class="row flex-1">
+                                            <div class="col-12 flex-sw s-16 bold text-start">{{opcion.question}}</div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div ngbAccordionCollapse >
+                                <div ngbAccordionBody>
+                                    <p  [innerHTML]="opcion.answer"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="not-found" *ngIf="this.preguntasFrec.length==0">
+                    <img class="mb-16" src="../../../../../../assets/v3/images/questions.png"/>
+                    <h1 class="mb-1 bold">
+                        Lo sentimos
+                    </h1>
+                    <div class="mb-16" >
+                        <p class="s-14">No pudimos encontrar la información que estas buscando.</p>
+                    </div>
+                    <div class="ggp-v3  text-center">
+                        <a href="#" class="btn-v2 primary medium inline m-b4">Ir al inicio</a>
+                    </div>       
+                </div>
+
+            </div>
+        </div>
+</div>

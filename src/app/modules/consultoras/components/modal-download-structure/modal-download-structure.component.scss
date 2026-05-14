@@ -1,0 +1,52 @@
+.md_down_str {
+  &-head {
+    background-color: var(--bg);
+    height: 80px;
+  }
+
+  &-avatar {
+    margin-top: -40px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  &-info {
+    padding: 0px 24px;
+    margin-bottom: 32px;
+    text-align: center;
+
+    &-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      margin-bottom: 4px;
+
+    }
+
+    &-name {
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 4px;
+      text-transform: capitalize;
+
+    }
+
+    &-code {
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 16px;
+    }
+
+    &-desc {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &-btns {
+    padding: 0px 24px;
+    padding-bottom: 24px;
+    display: flex;
+    gap: 16px;
+  }
+}

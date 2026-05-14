@@ -1,0 +1,71 @@
+<div id="materials">
+    <div>
+        <div class="s-20 bold mb-24">
+            {{"home.materialsCampaign.title" | translate}}
+        </div>
+
+        <div class="wrap-carrousel" #wrapCarrousel>
+            <div class="material-carrusel">
+                <owl-carousel-o [options]="optionsMateriales">
+                    <ng-template carouselSlide>
+                        <div class="material-item" (click)="openExternal($event,1,'catálogo',currentcampaign)">
+                            <div class="icon">
+                                 <img loading="lazy" src="../../../../../assets/v2/icons/icon-book.svg" alt="icon-book" />
+                            </div>
+                            <div class="title s-16 bold">
+                                {{ "home.materialsCampaign.catalogue" | translate :{campaign:currentcampaign } }}
+                            </div>
+                        </div>
+                    </ng-template>
+
+                    <ng-template carouselSlide>
+                        <div class="material-item" (click)="openExternal($event,3,'entrenos',currentcampaign )">
+                            <div class="icon">
+                                 <img loading="lazy" src="../../../../../assets/v2/icons/icon-book.svg" alt="icon-book" />
+                            </div>
+                            <div class="title s-16 bold">
+                                {{ "home.materialsCampaign.betweenus" | translate :{campaign:currentcampaign } }}
+                            </div>
+                        </div>
+                    </ng-template>
+
+                    <ng-template carouselSlide>
+                        <div class="material-item" (click)="openExternal($event,5,'materiales',currentcampaign)">
+                            <div class="icon">
+                                 <img loading="lazy" src="../../../../../assets/v2/icons/icon-book.svg" alt="icon-book" />
+                            </div>
+                            <div class="title s-16 bold">
+                                {{ "home.materialsCampaign.materials" | translate :{campaign:currentcampaign } }}
+                            </div>
+                        </div>
+                    </ng-template>
+
+                    <ng-template carouselSlide>
+                        <div class="material-item" (click)="openExternal($event,2,'catátalo',nextCampaign )">
+                            <div class="icon">
+                                 <img loading="lazy" src="../../../../../assets/v2/icons/icon-book.svg" alt="icon-book" />
+                            </div>
+                            <div class="title s-16 bold">
+                                {{ "home.materialsCampaign.catalogue" | translate :{campaign:nextCampaign } }}
+                            </div>
+                        </div>
+                    </ng-template>
+
+                    <ng-template carouselSlide>
+                        <div class="material-item" (click)="openExternal($event,4,'entrenos',nextCampaign)">
+                            <div class="icon">
+                                 <img loading="lazy" src="../../../../../assets/v2/icons/icon-book.svg" alt="icon-book" />
+                            </div>
+                            <div class="title s-16 bold">
+                                {{ "home.materialsCampaign.betweenus" | translate :{campaign:nextCampaign } }}
+                            </div>
+                        </div>
+                    </ng-template>
+                    
+                </owl-carousel-o>
+            </div>
+
+        </div>
+    </div>
+
+</div>

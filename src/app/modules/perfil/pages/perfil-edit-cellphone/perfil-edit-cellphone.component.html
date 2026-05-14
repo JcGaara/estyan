@@ -1,0 +1,82 @@
+<!-- style="border-top: 1px solid #E8E8E9;" -->
+<div class="container mt-4">
+    <div class="d-flex mb-2 mb-2 col-1 align-items-center" style="width: 106px;" (click)="ngBackProfile()">
+        <div class="d-flex mt-1 mb-1 cursor-pointer">
+            <span class="ms-2 mb-0 cap bold me-3">
+                 <img loading="lazy" _ngcontent-ink-c39="" alt="" src="../../../../assets/v2/icons/chevron-left.svg">
+            </span>
+            <H6 class="s-16 ms-2 bold" style="display: contents;">Regresar</H6>
+        </div>
+    </div>
+    <div class="mb-4">
+        <H1 class="s-24 mb-0 cap bold">Editar Telefonos</H1>
+    </div>
+</div>
+<div class="content-area ggp-v2 home pb-4" style="height: 70vh;">
+    <div class="container pb-4">
+        <div class="col-md-4 offset-md-4">
+            <div class="mt-4 position-relative pr-top-1">
+
+                <form class="mt-3" [formGroup]="formData" autocomplete="off">
+                    <div class="form-field mb-2 row" style="height: 50vh;">
+                        <div class="col-4">
+                        <div class="select-control ">
+                         <div class="form-control">
+                               <div class="{{COUNTRY_DATA.iconText}} flag"> </div>
+                               <div class="color-grey">{{COUNTRY_DATA.text}}</div>
+                         </div>
+                        </div>
+                        </div>
+                        <div class="col-8" style="position: relative;">
+                            <input 
+                               style="line-height:20px !important"
+                               (focus)="movil?.markAsTouched()" (input)="movil?.markAsTouched(); onInputChange()"
+                                class="form-control " id="movil" required="" formControlName="movil"
+                                [ngClass]="{'error-border':movil?.touched  && movil?.invalid}" [maxlength]="maxLength"
+                                pattern="[0-9]*" inputmode="numeric"
+                                (keypress)="validateKeyPress($event)"
+                                (paste)="validatePaste($event)"
+                                (drop)="validateDrop($event)" />
+                            <label class="placehold" for="movil">{{'profile.cellphone.movil' | translate}}</label>                            
+                            <div class="error-text" *ngIf="isDuplicateNumber">
+                                <span *ngIf="isDuplicateNumber" class="error-text">
+                                    {{'profile.cellphone.errorMessages.duplicate' | translate}}
+                                </span>
+                            </div>
+                            <div class="error-text"
+                                [ngStyle]="{ visibility: ((movil?.touched && movil?.invalid)) ? 'visible' : 'hidden' }">
+                                <span *ngIf="movil?.errors?.['required']" class="error-text">
+                                    {{'profile.cellphone.errorMessages.movil' | translate}}
+                                </span>
+                                <span *ngIf="!movil?.errors?.['required'] && movil?.errors?.['invalidLength']" class="error-text">
+                                    {{'profile.cellphone.errorMessages.lessAndGran10' | translate:{length: COUNTRY_DATA.text === '502' ? this.minLength : this.maxLength} }}
+                                </span>
+                                <span *ngIf="!movil?.errors?.['required'] && !movil?.errors?.['invalidLength'] && movil?.errors?.['validateNumbers']" class="error-text">
+                                    {{'profile.cellphone.errorMessages.digit' | translate}}
+                                </span>
+                                <span *ngIf="!movil?.errors?.['required'] && movil?.errors?.['invalidLengthPE']" class="error-text">
+                                    {{'profile.cellphone.errorMessages.lessAndGran9' | translate:{length: COUNTRY_DATA.text === '502' ? this.minLength : this.maxLength} }}
+                                </span>
+                                <span *ngIf="!movil?.errors?.['required'] && !movil?.errors?.['invalidLengthPE'] && movil?.errors?.['validateNumbers']" class="error-text">
+                                    {{'profile.cellphone.errorMessages.digit9' | translate}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="login-button" (click)="ngConfirmModal()" 
+                        [disabled]="IS_LOADER || !(!this.formData.invalid && IS_CHANGE_DATA && !isDuplicateNumber)" type="submit"
+                        [class.disabled]="!(!formData.invalid && IS_CHANGE_DATA) || IS_LOADER"
+                        class="btn primary btn-primary medium mt-5 submit">
+                        <span *ngIf="IS_LOADER" class="spinner-grow spinner-grow-sm" aria-hidden="false"></span> Guardar
+                        cambios
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-dialog [isOpen]="OPEN_MODAL" [config]="dialogConfirmModel" (closedEvent)="ngClosedModal($event)"
+    (confirmEvent)="ngConfirmModal()">
+</app-dialog>

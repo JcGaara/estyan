@@ -1,0 +1,42 @@
+<div class="modal-header  ggp-v2">
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+</div>
+<div class="modal-body ggp-v2">
+  <div *ngIf="directorOnBehalf">
+      <div class="s-20 bold mb-16 text-center" *ngIf="directorOnBehalf" [innerHtml]="('profile.security.orderPass.modal.activateTitle' | translate)">
+
+      </div>
+    <div class="s-16 text-center mb-24" [innerHtml]="('profile.security.orderPass.modal.activateDescription' | translate)">
+    
+    </div>
+  </div>
+  <div *ngIf="!directorOnBehalf">
+      <div class="s-20 bold mb-16 text-center" *ngIf="!directorOnBehalf" [innerHtml]="('profile.security.orderPass.modal.deActivateTitle' | translate)">
+        
+      </div>
+    <div class="s-16 text-center mb-24" [innerHtml]="('profile.security.orderPass.modal.deActivateDescription' | translate)">
+
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6">
+
+      <button type="button" class="btn-v2 secondary medium m-b4" (click)="closeModal($event)">
+        {{'Cancelar' | translate }}
+      </button>
+    </div>
+    <div class="col-6">
+      <button  *ngIf="directorOnBehalf" type="button" class="btn-v2 primary medium m-b4 submit" (click)="aceptarModal($event)">
+        <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true" *ngIf="saving"></span>
+        {{'profile.security.orderPass.modal.active' | translate}}
+      </button>
+
+      <button *ngIf="!directorOnBehalf" type="button" class="btn-v2 primary medium m-b4 submit" (click)="aceptarModal($event)">
+        <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true" *ngIf="saving"></span>
+        {{'profile.security.orderPass.modal.deactivate' | translate}}
+      </button>
+    </div>
+  </div>
+
+
+</div>

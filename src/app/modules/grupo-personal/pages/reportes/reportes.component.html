@@ -1,0 +1,58 @@
+<div class="theme-03 content-area">
+
+
+    <div class="header">
+        <div class="container">
+
+            <div class="flex-sw page-title">
+                <h1 class="title s-24 bold">Reportes</h1>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="container">
+            <div *ngIf="showGrupoFamiliar">
+               
+                <ul ngbNav #navActivas="ngbNav" class="nav-tabs mb-32  tabs-list  ">
+                    <li ngbNavItem>
+                        <button ngbNavLink #btnGrupoPersonal >Grupo Personal</button>
+                        <ng-template ngbNavContent>
+
+                            <div *ngFor="let item of grupoPersonalList" class="reports-list">
+
+                              <app-select-report [labelTitulo]="item.titulo" [urlImagen]="item.urlImagen" [TagComponent]="item.tag" [urlRedirect]="item.urlRedirect"></app-select-report>
+                            
+                            </div>
+                           
+                        </ng-template>
+                    </li>
+                    <li ngbNavItem>
+                        <button ngbNavLink #btnGrupoFamiliar>Grupo Familiar</button>
+                        <ng-template ngbNavContent>
+
+                            <div *ngFor="let item of grupoFamiliarList" class="reports-list">
+                                
+                              <app-select-report [labelTitulo]="item.titulo" [urlImagen]="item.urlImagen" [TagComponent]="item.tag" [urlRedirect]="item.urlRedirect"></app-select-report>
+
+                              </div>
+                           
+                        </ng-template>
+                    </li>
+                </ul>
+                <div [ngbNavOutlet]="navActivas"></div>
+                
+            </div>
+            <div class="single-list"  *ngIf="!showGrupoFamiliar">
+                <div *ngFor="let item of grupoPersonalList" class="reports-list">
+
+                    <app-select-report [labelTitulo]="item.titulo" [urlImagen]="item.urlImagen" [TagComponent]="item.tag" [urlRedirect]="item.urlRedirect"></app-select-report>
+                
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

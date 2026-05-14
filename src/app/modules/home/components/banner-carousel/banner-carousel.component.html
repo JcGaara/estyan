@@ -1,0 +1,88 @@
+<div id="banner-main">
+  <div *ngIf="!this.isDesktop"
+    [ngClass]="{'wrap-carrousel': this.homeService.fillBannerList.length+ this.homeService.carouselBanner.length > 1, 'wrap-carrousel-full': this.homeService.fillBannerList.length  + this.homeService.carouselBanner.length == 1}">
+
+     <div  *ngIf="(this.homeService.fillBannerList.length  + this.homeService.carouselBanner.length) == 1"  >
+        <div *ngFor="let item of this.homeService.fillBannerList ; index as i">
+          
+            <div class="banner-carousel-slide">
+              <app-banner [typeBanner]="item.key"></app-banner>
+            </div>
+        </div>
+        <div *ngFor="let slide of this.homeService.carouselBanner ; index as i">
+            <div class="banner-carousel-slide">
+              <a class="banner-carousel-link" *ngIf="slide.urlAccionable && !authService.isStaff()" [href]="slide.urlAccionable"
+                [target]="slide.target">
+                <img class="banner-background" loading="lazy" [src]="getUrlImagen(slide)">
+              </a>
+              <a class="banner-carousel-link" *ngIf="!slide.urlAccionable || authService.isStaff()" href="javascript:void(0);">
+              <img class="banner-background" loading="lazy"  [src]="getUrlImagen(slide)">
+              </a>
+            </div>
+        </div>
+     </div>
+
+
+     <div  *ngIf="(this.homeService.fillBannerList.length  + this.homeService.carouselBanner.length) > 1" class="banner-carousel"
+      [ngClass]="{'wrap': this.homeService.fillBannerList.length  + this.homeService.carouselBanner.length > 1, 'wrap-full':this.homeService.fillBannerList.length  + this.homeService.carouselBanner.length == 1}">
+      <owl-carousel-o [options]="options">
+        <ng-container *ngFor="let item of this.homeService.fillBannerList ; index as i">
+          <ng-template carouselSlide [width]="312" [id]="i.toString()">
+            <div class="banner-carousel-slide">
+              <app-banner [typeBanner]="item.key"></app-banner>
+            </div>
+
+          </ng-template>
+        </ng-container>
+        <ng-container *ngFor="let slide of this.homeService.carouselBanner ; index as i">
+          <ng-template carouselSlide [width]="312" [id]="(i+this.homeService.fillBannerList.length).toString()">
+            <div class="banner-carousel-slide">
+              <a class="banner-carousel-link" *ngIf="slide.urlAccionable && !authService.isStaff()" [href]="slide.urlAccionable"
+                [target]="slide.target">
+                <img class="banner-background" loading="lazy" [src]="getUrlImagen(slide)">
+              </a>
+              <a class="banner-carousel-link" *ngIf="!slide.urlAccionable || authService.isStaff()" href="javascript:void(0);">
+              <img class="banner-background" loading="lazy"  [src]="getUrlImagen(slide)">
+              </a>
+            </div>
+
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </div>
+  </div>
+
+
+  <div *ngIf="this.isDesktop" class="wrap-carrousel-full">
+
+    <div class="banner-carousel wrap-full">
+
+      <owl-carousel-o [options]="optionsDesktop">
+        <ng-container *ngFor="let item of this.homeService.fillBannerList ; index as i">
+          <ng-template carouselSlide [width]="312" [id]="i.toString()">
+            <div class="banner-carousel-slide">
+              <app-banner [typeBanner]="item.key"></app-banner>
+            </div>
+
+          </ng-template>
+        </ng-container>
+        <ng-container *ngFor="let slide of this.homeService.carouselBanner ; index as i">
+          <ng-template carouselSlide [width]="312" [id]="(i+this.homeService.fillBannerList.length).toString()">
+            <div class="banner-carousel-slide">
+              <a class="banner-carousel-link" *ngIf="slide.urlAccionable && !authService.isStaff()" [href]="slide.urlAccionable"
+                [target]="slide.target">
+                <img class="banner-background" loading="lazy" [src]="getUrlImagen(slide)">
+              </a>
+               <a class="banner-carousel-link" *ngIf="!slide.urlAccionable || authService.isStaff()" href="javascript:void(0);">
+              <img class="banner-background" loading="lazy"  [src]="getUrlImagen(slide)">
+              </a>
+            </div>
+
+          </ng-template>
+        </ng-container>
+      </owl-carousel-o>
+    </div>
+  </div>
+
+
+</div>

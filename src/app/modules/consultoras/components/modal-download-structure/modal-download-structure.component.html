@@ -1,0 +1,26 @@
+<section class="md_down_str">
+  <div class="modal-header md_down_str-head" [style.--bg]="colorsAvatar.bg">
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+  </div>
+
+  <section class="md_down_str-avatar">
+    @let auxAvatar = this.dataDetail?.titleCode.toLowerCase() + '-' + (this.dataDetail?.gender==='1'?'male':'female') +
+    '.svg';
+    <app-avatar [inTitle]="this.dataDetail?.titleCode" [inAvatar]="auxAvatar" [inColor]="this.dataDetail?.color"
+      [inSize]="96" />
+  </section>
+
+  <section class="md_down_str-info">
+    <p class="md_down_str-info-title">{{ "grupoPersonal.modalViewStructure3.title" | translate }}</p>
+    <p class="md_down_str-info-name">{{ name }}</p>
+    <p class="md_down_str-info-code">Código: {{ codeValue }}</p>
+    <p class="md_down_str-info-desc" [innerHtml]="'grupoPersonal.modalViewStructure3.content' | translate"></p>
+  </section>
+
+  <section class="md_down_str-btns">
+    <ynb-button-round text="{{ 'grupoPersonal.sorting.cancelLabel' | translate }}" [full]="true"
+      [type]="'orange-border'" (accion)="activeModal.dismiss()"></ynb-button-round>
+    <ynb-button-round text="{{ 'grupoPersonal.modalViewStructure3.labelDownload' | translate }}" [full]="true"
+      [type]="'orange'" (accion)="downloadPDF()" iconName="download" [loading]="donwnloading()"></ynb-button-round>
+  </section>
+</section>

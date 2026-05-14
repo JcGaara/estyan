@@ -1,0 +1,20 @@
+<div class="ggp-v2 modal-header header-image bg-color-header">
+    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal($event)"></button>
+     <img loading="lazy" src="../../../../../assets/v2/images/im-info-credit.svg" />
+</div>
+<div class="modal-body ggp-v2">
+    <ng-container>
+        <h4 class="mb-24 pt-2 bold text-center fs-5 "
+            [innerHtml]="'seguimiento.solicitCreditStatus.title' | translate">
+        </h4>
+        <div class="mb-24">
+
+            <div class="fs-6 text-center mb-4" [innerHtml]="'seguimiento.solicitCreditStatus.text-info' | translate">
+            </div>
+
+            <a id="login-button"   class="btn-v2 primary medium mt-2 submit"
+                (click)="!auth.isStaff() && openSatelite()" target="_blank">{{'seguimiento.solicitCreditStatus.link-credit' | translate}}</a>
+
+        </div>
+    </ng-container>
+</div>

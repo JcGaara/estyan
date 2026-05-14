@@ -1,0 +1,296 @@
+<header>
+    <div class="top-bar">
+        <div class="container header-container">
+            <div class="flex-v g-32">
+                <div id="btn-menu" (click)="onToggle()">
+                    <div class="over-content-h">
+                        <img loading="lazy" class="new-icon-header" src="../../../../../assets/v2/icons/icon-menu.svg"
+                            alt="">
+                        <span class="menu-title s-18 bold">Menú</span>
+                    </div>
+                </div>
+                <div>
+                    <div id="place-order" *ngIf="isPlaceOrder && this.authService.isThemeTEC && isDesktop">
+                        <div>
+
+                            <ng-container *ngIf="isAndinoCountries()  ; then andinosHeader; else latamHeader">
+                            </ng-container>
+                            <ng-template #andinosHeader>
+                                <a *ngIf="isStaff" class="btn-place-order" (click)="openPlaceOrder($event)">
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+
+                                <a *ngIf="!isStaff" [routerLink]="['/external', this.applicationCodes.Pedidos]"
+                                    target="_blank" class="btn-place-order" (click)="openPlaceOrder($event)">
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+                            </ng-template>
+
+                            <ng-template #latamHeader>
+                                <a *ngIf="isStaff" class="btn-place-order"
+                                    (click)="openPlaceOrder($event)">
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+
+                                <a *ngIf="!isStaff" [attr.href]="getUrlPlaceOrderLatam"
+                                    class="btn-place-order" (click)="openPlaceOrder($event)">
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+                            </ng-template>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="brand text-center">
+                <img loading="lazy" src="../../../../../assets/v2/images/yanbal-logo.svg?v=1.1" alt="" />
+            </div>
+            <div class="d-flex align-items-center xg-8 g-16">
+                <div>
+                    <div class="user-options">
+                        <ul ngbNav #nav="ngbNav" [activeId]="2" class="justify-content-center">
+                            <li ngbDropdown placement="bottom-end" class="nav-item" role="presentation">
+                                <button type="button" ngbDropdownToggle>
+
+                                    <div class="flex">
+                                        <div class="flex-sw current-user-name-and-status">
+                                            <div class="current-user-name">
+                                                <div class="name s-14 bold cap">{{userName.toLowerCase()}}</div>
+                                                <div>
+                                                    <span class="text-muted s-12">Cód.<span class="text-muted s-12">
+                                                            {{codeCns}}</span></span>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="img-profile-container">
+                                            <img loading="lazy" class="img-profile"
+                                                *ngIf="profileService.userData.LinkProfile"
+                                                src="{{profileService.userData.LinkProfile}}" alt="" />
+                                            <div class="role-badge-cns color-{{colorRole}}">
+                                                {{profileService.userData.Role}}
+                                            </div>
+                                        </div>
+
+                                        <div class="bag-user-icon bag-user-arrow d-flex align-items-center">
+
+                                        </div>
+
+                                    </div>
+
+                                </button>
+
+                                <ul class="unstyle" ngbDropdownMenu>
+                                    <li>
+                                        <a ngbDropdownItem
+                                            *ngIf="isEditProfile && !this.authService.isStaff()  && isAndinoCountries()"
+                                            target="_blank" class="user-profile"
+                                            [routerLink]="['/external',this.applicationCodes.PortaldeNegocioEditProfile]">
+                                            <img src="../../../../../assets/v2/icons/icon-user-bold.svg" width="24px"
+                                                class="new-icon" />
+                                            <span>Ver perfil</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a ngbDropdownItem *ngIf="isEditProfile  && !isAndinoCountries()"
+                                            class="user-profile" [routerLink]="['/perfil']" (click)="closeMenu()">
+                                            <img src="../../../../../assets/v2/icons/icon-user-bold.svg" width="24px"
+                                                class="new-icon" />
+                                            <span>Ver perfil</span>
+                                        </a>
+                                    </li>
+                                    <li *ngIf="showStaff">
+                                        <a ngbDropdownItem (click)="switchAccount()" class="user-profile">
+                                            <img src="../../../../../assets/v2/icons/icon-style-advisor-bold.svg"
+                                                alt="" />
+                                            <span>Cambiar perfil</span>
+                                        </a>
+                                    </li>
+
+
+
+                                    <app-menu (close)="closeMenu()"
+                                        [menuList]="this.profileService.userData.MenuBottomList"></app-menu>
+                                    <li>
+                                        <a href="" (click)="logOut($event)"> <img
+                                                src="../../../../../assets/v2/icons/icon-logout-2.svg" width="24px"
+                                                class="new-icon" alt="" /> <span>{{ "logOut" | translate }}</span></a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div [ngbNavOutlet]="nav"></div>
+                </div>
+
+                <div class="bag-container" *ngIf="sizeShoppingCart">
+                    <a *ngIf="getUrlPlaceOrderTEC()" [attr.href]="getUrlPlaceOrderTEC()"
+                        (click)="openPlaceOrder($event)">
+                        <div class="bag-user-parent d-flex g-4 align-items-center">
+
+                            <span>
+                                <img class="bag-user-icon-img" loading="lazy"
+                                    src="../../../../../assets/v3/icons/icon-bag.svg" alt="" />
+                            </span>
+
+                            <span class="bag-user-icon-text" *ngIf="!isLoadingCart">{{sizeShoppingCart}}</span>
+                            <span class="bag-user-icon-text" *ngIf="isLoadingCart">...</span>
+
+
+                        </div>
+                    </a>
+                </div>
+                <div>
+                    <button *ngIf="isRefreshEnabled" [disabled]="refreshDisabled" class="btn-refresh"
+                        (click)="refreshPage()">
+                        <img class="icon-refresh" src="../../../../../assets/v3/icons/reload.svg" alt="">
+                    </button>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+
+
+    <div class="sidebar" [class.show]="this.generalService.showToggle">
+        <div class="overlay-menu" (click)="onToggle()" [class.toggle]="this.generalService.showToggle"></div>
+        <div id="divNavBar" class="nav-bar" [class.toggle]="this.generalService.showToggle">
+            <div>
+                <div class="navbar-header-card">
+                    <div class="navbar-header showStaff d-flex justify-content-between">
+                        <div class="bold s-18 title" *ngIf="showStaff">{{'loginStaff.title' | translate}}</div>
+
+                        <img loading="lazy" *ngIf="!showStaff" width="100px"
+                            src="../../../../../assets/v2/images/yanbal-logo.svg?v=1.1" alt="" />
+
+                        <button (click)="onToggle()">
+
+                            <img loading="lazy" src="../../../../assets/v2/icons/close-menu.svg">
+                        </button>
+                    </div>
+                    <div class="current-user flex">
+
+                        <div class="img-profile-container">
+                            <img loading="lazy" class="img-profile" *ngIf="profileService.userData.LinkProfile"
+                                src="{{profileService.userData.LinkProfile}}" alt="" />
+                        </div>
+
+                        <div class="flex-sw current-user-name-and-status">
+                            <div>
+                                <div class="name mb-1 cap">{{userName.toLowerCase()}}</div>
+                                <div class="role-badge-container color-{{colorRole}}">{{profileService.userData.Role}}
+                                </div>
+                            </div>
+                            <div>
+                                <span class=" s-14">Cód.<span class=" s-14"> {{codeCns}}</span></span>
+                            </div>
+                        </div>
+
+                        <div class="flex-sw">
+                            <a *ngIf="isEditProfile && !this.authService.isStaff()  && isAndinoCountries()"
+                                target="_blank" class="user-profile"
+                                [routerLink]="['/external',this.applicationCodes.PortaldeNegocioEditProfile]">
+                                <img loading="lazy" class="user-profile-chevron"
+                                    src="../../../../../assets/v2/icons/chevron.svg" alt="" />
+                            </a>
+
+                            <a *ngIf="isEditProfile  && !isAndinoCountries()" class="user-profile"
+                                [routerLink]="['/perfil']" (click)="closeMenu()">
+                                <img loading="lazy" class="user-profile-chevron"
+                                    src="../../../../../assets/v2/icons/chevron.svg" alt="" />
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div id="place-order" class="place-order flex" *ngIf="isPlaceOrder ">
+                        <div>
+                            <ng-container *ngIf="isAndinoCountries(); then andinosHeader; else latamHeader">
+                            </ng-container>
+                            <ng-template #andinosHeader>
+                                <a *ngIf="isStaff" class="btn-place-order" (click)="openPlaceOrder($event)">
+                                    <span class="shopping-bag">
+                                        <img loading="lazy" src="../../../../../assets/v3/icons/icon-bag-v2.svg" alt=""
+                                            class="bag-user-icon-img">
+                                    </span>
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+
+                                <a *ngIf="!isStaff" [routerLink]="['/external', this.applicationCodes.Pedidos]"
+                                    target="_blank" class="btn-place-order" (click)="openPlaceOrder($event)">
+                                    <span class="shopping-bag">
+                                        <img loading="lazy" src="../../../../../assets/v3/icons/icon-bag-v2.svg" alt=""
+                                            class="bag-user-icon-img">
+                                    </span>
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+                            </ng-template>
+
+                            <ng-template #latamHeader>
+                                <a *ngIf="isStaff" class="btn-place-order"
+                                    (click)="openPlaceOrder($event)">
+                                    <span class="shopping-bag">
+                                        <img loading="lazy" src="../../../../../assets/v3/icons/icon-bag-v2.svg" alt=""
+                                            class="bag-user-icon-img">
+                                    </span>
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+                                <a *ngIf="!isStaff" [attr.href]="getUrlPlaceOrderLatam"
+                                    class="btn-place-order" (click)="openPlaceOrder($event)">
+                                    <span class="shopping-bag">
+                                        <img loading="lazy" src="../../../../../assets/v3/icons/icon-bag-v2.svg" alt=""
+                                            class="bag-user-icon-img">
+                                    </span>
+                                    {{'header.placeOrder' | translate}}
+                                </a>
+                            </ng-template>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="navbar-content body">
+                    <nav>
+                        <ul class="unstyle">
+                            <app-menu (close)="closeMenu()" [isDesktop]="isDesktop"
+                                [menuList]="this.profileService.userData.Menu"></app-menu>
+                            <app-menu class="navbar-footer" (close)="closeMenu()"
+                                [menuList]="this.profileService.userData.MenuBottomList"></app-menu>
+                            <li id="CNGPRO" class="navbar-footer" *ngIf="showStaff">
+                                <a id="CNGPRO" target="_blank" (click)="switchAccount()">
+                                    <div class="nav-item-content">
+                                        <img loading="lazy" alt="" class="new-icon"
+                                            src="../../../../../assets/v2/icons/icon-style-advisor-bold.svg">
+                                        <span>Cambiar Perfil</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="navbar-footer">
+                <nav class="navbar-content">
+                    <ul class="unstyle">
+
+                        <li>
+                            <a href="" (click)="logOut($event)"> <img
+                                    src="../../../../../assets/v2/icons/icon-logout.svg" width="24px" class="new-icon"
+                                    alt="" /> <span>{{ "logOut" | translate }}</span></a>
+                        </li>
+
+
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+</header>

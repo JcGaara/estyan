@@ -1,0 +1,103 @@
+{
+    "is_login_staff_new":true,
+    "is_loader_banner": false,
+    "signupUrl":"https://minegocioyanbal.com/",
+    "ipExterna":{
+        "status": true,
+        "url": "https://api.ipify.org/?format=json"
+    },
+    "api": {
+        "ggpGw":"https://uat4-grupopersonal-gw-api.yanbal.com",
+        "urlFunction": "https://notificador-yanbal-fdewfch3fzhgfyej.westus2-01.azurewebsites.net",
+        "ggpShared" : "https://uat4-compartidomaya.yanbal.com"
+	},
+    "linkCatalogo":{
+        "PE":"https://catalogo.yanbal.com/catalogodigital/es/{country-code}/{year}/{campaign}/oficial/{consultant-code}",
+        "BO":"https://catalogo.yanbal.com/catalogodigital/es/{country-code}/{year}/{campaign}/oficial/{consultant-code}",
+        "CO":"https://catalogo.yanbal.com/catalogodigital/es/{country-code}/{year}/{campaign}/oficial/{consultant-code}",
+        "EC":"https://catalogo.yanbal.com/catalogodigital/es/{country-code}/{year}/{campaign}/oficial/{consultant-code}",
+        "MX":"https://catalogo.yanbal.com/catalogodigital/es/{country-code}/{year}/{campaign}/oficial/{consultant-code}",
+        "GT":"https://catalogo.yanbal.com/catalogodigital/es/{country-code}/{year}/{campaign}/oficial/{consultant-code}"
+    },
+    "linkImagenProducto":{
+        "PE": "https://pro2842ynb001.blob.core.windows.net/peru/{year}_{campaign}/{product-code}.jpg",
+        "EC": "https://pro2842ynb001.blob.core.windows.net/ecuador/{year}_{campaign}/{product-code}.jpg",
+        "BO": "https://pro2842ynb001.blob.core.windows.net/bolivia/{year}_{campaign}/{product-code}.jpg",
+        "CO": "https://pro2842ynb001.blob.core.windows.net/colombia/{year}_{campaign}/{product-code}.jpg",
+        "MX": "https://pro2842ynb001.blob.core.windows.net/mexico/{year}_{campaign}/{product-code}.jpg",
+        "GT": "https://pro2842ynb001.blob.core.windows.net/guatemala/{year}_{campaign}/{product-code}.jpg"
+    },
+    "linkCheckEvidence":{
+        "PE": true
+    },
+    "countriesPolicy": [
+        { "value": "pe", "codePrefix": "11", "companyText": "Yanbal S.A.", "identificador": "RUC N°20100102413", "privacyPolicyUrl":"https://info01.yanbal.com/yanbal/PE/politica_de_privacidad_de_datos_personales_2021.pdf", "termsOfServiceUrl":"https://info01.yanbal.com/yanbal/portal_tyc/terminos_y_condiciones_pe.pdf", "numberPhoneContactUs": "0801 13131", "emailContactUs": "contactanos@yanbal.com", "andino": true, "dam_b2c": false},
+        { "value": "ec", "codePrefix": "30", "companyText": "Yanbal Ecuador S.A.", "identificador": "RUC N°0990340234001", "privacyPolicyUrl":"https://info01.yanbal.com/yanbal/EC/politica-tratamiento-datos-personales-EC-2023.pdf", "termsOfServiceUrl":"https://info01.yanbal.com/yanbal/portal_tyc/terminos_y_condiciones_ec.pdf", "numberPhoneContactUs": "0989500041", "emailContactUs": "yanbalrespondeec@yanbal.com", "andino": true, "dam_b2c": false},
+        { "value": "bo", "codePrefix": "14", "companyText": "Yanbal de Bolivia S.A.", "identificador": "NIT N°1028663025", "termsOfServiceUrl":"https://info01.yanbal.com/yanbal/portal_tyc/terminos_y_condiciones_bo.pdf", "numberPhoneContactUs": "901105111", "emailContactUs": "yanbalrespondebo@yanbal.com", "andino": true, "dam_b2c": false},
+        { "value": "co", "codePrefix": "19", "companyText": "Yanbal de Colombia S.A.S.", "identificador": "NIT 860.512.249-4", "privacyPolicyUrl":"https://info01.yanbal.com/yanbal/CO/politica-tratamiento-datos-personales-colombia.pdf", "termsOfServiceUrl":"https://info01.yanbal.com/yanbal/portal_tyc/terminos_y_condiciones_co.pdf", "numberPhoneContactUs": "8764000", "emailContactUs": "yanbalrespondeco@yanbal.com", "andino": true, "dam_b2c": false},
+        { "value": "mx", "codePrefix": "", "companyText": "YANMEX S.A. DE C.V. ", "identificador": "RFC N° YAN-810728-RW7 ", "privacyPolicyUrl":"https://info01.yanbal.com/yanbal/MX/aviso_de_privacidad_mx.pdf", "termsOfServiceUrl":"https://info01.yanbal.com/yanbal/portal_tyc/terminos_y_condiciones_mx.pdf", "numberPhoneContactUs": "+52 55 500 03949", "emailContactUs": "yanbalrespondemx@yanbal.com", "andino": false, "dam_b2c": false},
+        { "value": "gt", "codePrefix": "", "companyText": "Yanbal S.A.", "identificador": "NIT N°2559421-4", "termsOfServiceUrl":"https://info01.yanbal.com/yanbal/portal_tyc/terminos_y_condiciones_gt.pdf", "numberPhoneContactUs": "+502 23297800", "emailContactUs": "yanbalrespondegt@yanbal.com", "andino": false, "dam_b2c": false}
+    ],
+    "countriesLogin": [
+        { "value": "pe", "text": "Perú", "flag": "peru", "urlLogin":"/login", "enabled":true, "codePrefix": "11", "forgotPasswordUrl":"https://uat-j6.yanbalperu.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword", "urlEditProfile":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=EditProfile&Token={token}","placeOrder":true, "urlPlaceOrder":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=ViewOrders&Token={token}", "urlLoginChangePassword": "https://uat-j6.yanbalperu.com/Portaldenegocio/login?ExternalAuth=1", "urlEligeCrecer": "https://pe.serviciosyanbal.com/BoosterEligeCrecer", "desktop_theme": "TEC" },
+        { "value": "ec", "text": "Ecuador", "flag": "ecuador", "urlLogin":"/login", "enabled":true, "codePrefix": "30", "forgotPasswordUrl":"https://uat-j6.yanbalecuador.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword", "urlEditProfile":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=EditProfile&Token={token}","placeOrder":true, "urlPlaceOrder":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=ViewOrders&Token={token}", "urlLoginChangePassword": "https://uat-j6.yanbalecuador.com/Portaldenegocio/login?ExternalAuth=1", "urlEligeCrecer": "https://ec.serviciosyanbal.com/BoosterEligeCrecer", "desktop_theme": "TEC" },
+        { "value": "bo", "text": "Bolivia", "flag": "bolivia", "urlLogin":"/login", "enabled":true, "codePrefix": "14", "forgotPasswordUrl":"https://uat-j6.yanbalbolivia.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword", "urlEditProfile":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=EditProfile&Token={token}","placeOrder":true, "urlPlaceOrder":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=ViewOrders&Token={token}", "urlLoginChangePassword": "https://uat-j6.yanbalbolivia.com/Portaldenegocio/login?ExternalAuth=1", "urlEligeCrecer": "https://www.serviciosyanbal.com/misreportes/BoosterEligeCrecer", "desktop_theme": "TEC" },
+        { "value": "it", "text": "Italia", "flag": "italia", "urlLogin":"https://maya-it.yanbal.com", "enabled":true, "codePrefix": "", "forgotPasswordUrl":"", "urlEditProfile":"","placeOrder":true, "urlPlaceOrder":"", "urlLoginChangePassword": "", "urlEligeCrecer": "", "desktop_theme": "TEC","sharedButton":false },
+        { "value": "co", "text": "Colombia", "flag": "colombia", "urlLogin":"/login", "enabled":true, "codePrefix": "19", "forgotPasswordUrl":"https://uat-j6.yanbalcolombia.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword", "urlEditProfile":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=EditProfile&Token={token}","placeOrder":true, "urlPlaceOrder":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=ViewOrders&Token={token}", "urlLoginChangePassword": "https://uat-j6.yanbalcolombia.com/Portaldenegocio/login?ExternalAuth=1", "urlEligeCrecer": "https://co.serviciosyanbal.com/BoosterEligeCrecer", "desktop_theme": "TEC" },
+        { "value": "mx", "text": "Mexico", "flag": "mexico", "urlLogin":"/id", "enabled":true, "codePrefix": "", "forgotPasswordUrl":"", "urlEditProfile":"","placeOrder":true, "urlPlaceOrder":"", "urlLoginChangePassword": "", "urlEligeCrecer": "", "desktop_theme": "TEC" },
+        { "value": "gt", "text": "Guatemala", "flag": "guatemala", "urlLogin":"/id", "enabled":true, "codePrefix": "", "forgotPasswordUrl":"", "urlEditProfile":"","placeOrder":true, "urlPlaceOrder":"", "urlLoginChangePassword": "", "urlEligeCrecer": "", "desktop_theme": "TEC" },
+        { "value": "es", "text": "España", "flag": "espana", "urlLogin":"https://maya-es.yanbal.com", "enabled":true, "codePrefix": "", "forgotPasswordUrl":"", "urlEditProfile":"","placeOrder":true, "urlPlaceOrder":"", "urlLoginChangePassword": "", "urlEligeCrecer": "", "desktop_theme": "TEC","sharedButton":false }
+
+    ],
+    "countriesLoginStaff": [
+        { "value": "pe", "text": "Perú", "flag": "peru", "forgotPasswordUrl":"https://uat-j6.yanbalperu.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword"},
+        { "value": "ec", "text": "Ecuador", "flag": "ecuador", "forgotPasswordUrl":"https://uat-j6.yanbalecuador.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword"},
+        { "value": "bo", "text": "Bolivia", "flag": "bolivia", "forgotPasswordUrl":"https://uat-j6.yanbalbolivia.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword"},
+        { "value": "co", "text": "Colombia", "flag": "colombia", "forgotPasswordUrl":"https://uat-j6.yanbalcolombia.com/Portaldenegocio/login?ExternalAuth=1#/forgotpassword"},
+		{ "value": "mx", "text": "Mexico", "flag": "mexico", "codePrefix": "", "forgotPasswordUrl":""},
+		{ "value": "gt", "text": "Guatemala", "flag": "guatemala", "codePrefix": "", "forgotPasswordUrl":""}
+    ],
+    "menu" : [
+        { "code":"HOME",  "url":"/inicio" } ,
+        { "code":"SEGU",  "url":"/mi-campanha-actual" },
+        { "code":"NEGO_N1",  "url":"" },
+        { "code":"GPER",  "url":"/grupo-personal" },
+        { "code":"CATD",  "url":"https://catalogo.yanbal.com/catalogodigital/{idioma}/{codigo-pais}/{año}/{campaña}/oficial/{codigo-consultora}" },
+        { "code":"PEDI_N1",  "url":"" },
+        { "code":"PEDI",  "url":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=ViewOrders&Token={token}" },
+        { "code":"MPED",  "url":"/mis-pedidos/reporte-de-pedidos" },
+        { "code":"CREDY", "url":"https://www.creditoyanbal.com" },
+        { "code":"HERR",  "url":"" },
+        { "code":"DDIR",  "url":"https://uat-asc.yanbalperu.com/dashboardsdirectorasweb/sso?type=web&token={token}&countrycode={countryCode}&module=minegocio" },
+        { "code":"CURS",  "url":"" },
+        { "code":"ACRD",  "url":"https://uat-asc.yanbalperu.com/appcuadrante/access?pais={countryCode}&token={token}" },
+        { "code":"APPL",  "url":"https://uat-asc.yanbalperu.com/appParplus/access?pais={countryCode}&token={token}" },
+        { "code":"CONT",  "url":"/contactanos" },
+        { "code":"AACT",  "url":"https://desacorp.yanbalperu.com/actualizaresganar/Datos/ActualizarConsultora?countryCode={countryCode}&token={token}" },
+        { "code":"INCY",  "url":"https://descubre.yanbal.com/{codigo-pais}/?code={codigo-consultora}" },
+        { "code":"INYG",  "url":"/mi-campanha-actual/incorpora-y-gana" },
+        { "code":"APYA_N1",  "url":"" },
+        { "code":"PNEG",  "url":"https://uat-j6.yanbal{pais}.com/portaldenegocio/login?Module=HomePage&Token={token}" },
+        { "code":"APWS",  "url":"https://uat-asc.yanbalperu.com/appPWS/loading?pais={countryCode}&origin=P&token={token}" },
+        { "code":"PNEGDET", "url":"https://uat-j6.yanbal{pais}.com/Business/login?Token={token}&Module=OrderReceipt&Ord={order}"}
+    ],
+    "geolocation": {
+        "enabled": true,
+        "geotargetlyId": "-OgA7WUVmukkmk_lfMgG"
+    },
+    "msalAzureB2C":{
+        "auth": {
+            "authority": "https://uatyanbalcustomers.b2clogin.com/uatyanbalcustomers.onmicrosoft.com/B2C_1A_SEAMLESSMIGRATION_SIGNUPORSIGNIN_LOCAL",
+            "client_id": "d284b33f-b692-4868-abde-ff532056d394"
+        }
+    },
+    "msalAzureAD":{
+        "auth": {
+            "authority": "https://login.microsoftonline.com/8cc9b063-d75c-433d-80d0-912c7c002e0b",
+            "client_id": "ae751346-360a-478e-a599-c57f9fce1e6f"
+        }
+    },
+    "countriesNewVersion": [],
+    "editPhone": true,
+    "minutesInactiveMs": 5
+}

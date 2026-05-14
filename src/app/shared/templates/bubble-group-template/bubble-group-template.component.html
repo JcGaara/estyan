@@ -1,0 +1,40 @@
+<div ngbAccordion #myElement class="my_accord">
+  <div ngbAccordionItem (shown)="onShow()" (hidden)="onHidden()" [collapsed]="isCollapsed()">
+    <h2 ngbAccordionHeader [class.isGanancia]="isGanancia() && !showHeaderOld()">
+      <button ngbAccordionButton [class.noChevron]="hideChevron()"
+        [style.align-items]="'center'">
+        @if (showHeaderOld()) {
+        <div class="flex-sw  flex-1 s-16 bold">
+          <div class="flex-swt flex-1">
+            <div class="flex-sw s-16 bold" [ngClass]="wrapTitle ? 'wrap-title' : ''">{{Titulo}}</div>
+            <div class="s-16 bold text-right bubble-value">
+              <ng-content select="[value]"></ng-content>
+            </div>
+          </div>
+        </div>
+        } @else {
+        <section class="my_accord-header">
+          <section class="my_accord-header-titles">
+            <section class="my_accord-header-titles-left">
+              @if(titleIconUrl()) {
+              <img class="my_accord-header-titles-left-img" [src]="titleIconUrl()" alt="icon" (load)="onIconLoad()" (error)="onIconError()">
+              }
+              <p class="my_accord-header-titles-left-title">{{title()}}@if(titleValue()) {<span
+                  class="my_accord-header-titles-left-titleValue">: {{titleValue()}}</span>}</p>
+            </section>
+            <ng-content select="[headerRigth]"></ng-content>
+          </section>
+        </section>
+        }
+      </button>
+      @if (!showHeaderOld()) {
+        <ng-content select="[headerExtra]"></ng-content>
+      }
+    </h2>
+    <div ngbAccordionCollapse>
+      <div ngbAccordionBody>
+        <ng-content select="[body]"></ng-content>
+      </div>
+    </div>
+  </div>
+</div>

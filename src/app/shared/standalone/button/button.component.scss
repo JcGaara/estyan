@@ -1,0 +1,32 @@
+button {
+  align-items: center;
+  background: #0155a3;
+  border-radius: 4px;
+  color: white;
+  display: flex;
+  font-size: 14px;
+  padding: 6px 15px;
+  gap: 8px;
+  svg {
+    fill: white;
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    @media (max-width: 1023.99px) {
+      width: 24px;
+      height: 24px;
+    }
+  }
+  &.toright {
+    flex-direction: row-reverse;
+    svg {
+      width: 24px;
+      height: 24px;
+      padding: 2px;
+    }
+  }
+  &.danger {
+    background: #f00;
+  }
+}
+

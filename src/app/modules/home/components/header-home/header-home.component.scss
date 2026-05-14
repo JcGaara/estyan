@@ -1,0 +1,504 @@
+// Variables
+$primary-color: #FBCFCD;
+$text-color: #606269;
+$border-color: #1C1F28;
+$campaign-text-color: #1C1F28;
+$white: white;
+$black: #1C1F28;
+
+.weekend-mode-wrap {
+  gap: 4px;
+}
+
+.calendar-debt {
+  position: relative;
+}
+
+.calendar-debt img.campaign-icon-orange {
+  display: none;
+}
+
+.calendar-debt:hover {
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+
+  .campaign-badge {
+    background-color: #fff7ee !important;
+
+    border-color: rgb(220, 88, 42) !important;
+
+    * {
+      color: rgb(220, 88, 42) !important;
+    }
+
+    img.campaign-icon {
+      display: none;
+    }
+
+    img.campaign-icon-orange {
+      display: block;
+    }
+  }
+
+}
+
+.calendar-debt::after,
+.calendar-debt::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  right: 0;
+  top: -3px;
+  height: 12px;
+  background: #DC582A;
+  border-radius: 20px;
+}
+
+.calendar-debt::before {
+  animation: pulse 1.5s infinite;
+}
+
+
+.campaign-section img.campaign-icon-orange {
+  display: none;
+}
+
+.campaign-section:hover {
+  
+
+  .campaign-badge {
+    background-color: #fff7ee !important;
+
+    border-color: rgb(220, 88, 42) !important;
+
+    * {
+      color: rgb(220, 88, 42) !important;
+    }
+
+    img.campaign-icon {
+      display: none;
+    }
+
+    img.campaign-icon-orange {
+      display: block;
+    }
+  }
+
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.sticky-active {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  border-radius: 0px !important;
+  top: 64px;
+
+  transition: all 0.3s ease-in-out !important;
+
+  *:not(.countdown-number) {
+    font-family: Maison-Neue-Demi;
+    font-size: 14px !important;
+    line-height: 20px !important;
+  }
+}
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Responsive breakpoints
+@mixin desktop {
+  @media (min-width: 1360px) {
+    @content;
+
+
+    .weekend-mode {
+      margin: 0px !important;
+      padding: 12px 12px 8px 12px !important;
+    }
+
+    .greeting-text.text-start,
+    .countdown-label {
+      font-size: 14px !important;
+      line-height: 20px;
+    }
+
+    .countdown-number,
+    .countdown-unit {
+      font-size: 14px !important;
+      line-height: 20px;
+    }
+
+    .update-timestamp .weekend-timestamp {
+      margin: 0px !important;
+      padding: 0px !important;
+    }
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 1359px) and (min-width: 1024px) {
+    @content;
+
+    .weekend-mode-wrap {
+      flex-wrap: wrap;
+    }
+
+    .weekend-info {
+      flex: initial !important;
+      margin-bottom: 4px;
+    }
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 1023px) {
+    @content;
+  }
+
+
+}
+
+// Main header container
+.home-header {
+  padding: 8px 24px;
+  background: var(--Primary-Neutral-Neutral-10, $white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  // Desktop styles (default)
+  @include desktop {
+    padding: 24px 0;
+
+    .header-container {
+      padding: 0;
+
+      &.weekend-mode {
+        margin: 0px !important;
+        padding: 20px !important;
+        border-radius: 16px !important;
+      }
+    }
+
+    .greeting-text {
+      font-size: 20px;
+    }
+
+    .countdown-number {
+      font-size: 16px;
+      padding: 8px 10px;
+      min-width: 32px;
+    }
+  }
+
+  // Skeleton styles
+  &.skeleton-v2 {
+    .skeleton-head {
+      @include flex-between;
+      width: 100%;
+    }
+
+    .skeleton-head-small {
+      width: 135px;
+      height: 32px;
+      border-radius: 999px;
+    }
+
+    .skeleton-head-medium {
+      width: 90px;
+      height: 24px;
+      border-radius: 999px;
+    }
+
+    .skeleton-head-bar {
+      width: 180px;
+      height: 16px;
+      border-radius: 999px;
+    }
+  }
+
+  // Header container
+  .header-container {
+    padding: 0 0px;
+    margin-bottom: 0;
+  }
+
+  .weekend-mode {
+    background: $primary-color;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+
+
+  }
+
+  // Main content area
+  .header-main-content {
+    @include flex-between;
+    margin-bottom: 12px;
+    max-width: 100%;
+    gap: 4px;
+
+    &.weekend-content {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+
+      @include mobile {
+        gap: 16px;
+      }
+    }
+  }
+
+  .greeting-section {
+    flex: 1;
+    overflow: hidden;
+  }
+
+  // Greeting section
+  .greeting-section {
+    .greeting-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: $black;
+      margin: 0;
+      line-height: 32px;
+
+      width: 100%;
+      max-width: 100%;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+
+      @include mobile {
+        font-size: 24px;
+      }
+    }
+  }
+
+  // Campaign section
+  .campaign-section {
+    .campaign-badge {
+      @include flex-center;
+      gap: 4px;
+      background: $white;
+      border: 1px solid $border-color;
+      border-radius: 999px;
+      padding: 4px 12px;
+      min-width: 90px;
+      cursor: pointer;
+
+      .campaign-text {
+        color: $campaign-text-color;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+
+      }
+
+      .campaign-icon {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Weekend info
+  .weekend-info {
+
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+
+    h2 {
+      max-width: 100%;
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .greeting-text {
+      font-size: 16px;
+      font-family: Maison-Neue-Demi;
+      color: $black;
+      margin: 0;
+      line-height: 24px;
+      display: block;
+
+
+    }
+
+    .countdown-label {
+      font-size: 14px;
+      color: $black;
+      margin: 0;
+      font-weight: 400;
+      display: block;
+      line-height: 20px;
+
+
+    }
+  }
+
+  // Countdown section
+  .countdown-section {
+    @include flex-center;
+    gap: 8px;
+    margin-top: 8px;
+
+    .countdown-timer {
+      @include flex-center;
+      gap: 4px;
+
+      .countdown-number {
+        background: $black;
+        color: $white;
+        font-family: Maison-Neue-Demi;
+        font-size: 14px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        text-align: center;
+        width: 32px;
+        max-width: 32px;
+
+
+
+      }
+
+      .countdown-separator {
+        font-family: Maison-Neue-Demi;
+        font-size: 14px;
+        color: $black;
+
+
+      }
+
+      .countdown-unit {
+        font-family: Maison-Neue-Demi;
+        font-size: 12px;
+        color: $black;
+        margin-left: 1px;
+
+
+      }
+
+      .countdown-icon {
+        width: 16px;
+        height: 16px;
+
+        object-fit: contain;
+        cursor: pointer;
+
+        @include mobile {
+          width: 15px;
+          height: 15px;
+          margin-left: 6px;
+        }
+      }
+    }
+  }
+
+  // Update timestamp
+  .update-timestamp {
+    text-align: left;
+
+    &.weekend-timestamp {
+      text-align: center;
+      margin-top: 0;
+      padding-top: 8px;
+      border-top: none;
+    }
+
+    .timestamp-text {
+      color: $text-color;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+
+      @include mobile {
+        font-size: 11px;
+      }
+    }
+  }
+}
+
+// Tablet styles
+@include tablet {
+  .home-header {
+    padding: 24px 0;
+
+    .header-container {
+      padding: 0;
+
+      &.weekend-mode {
+        margin: 0 0px;
+        padding: 16px;
+      }
+    }
+  }
+}
+
+// Mobile styles
+@include mobile {
+  .home-header {
+    padding: 24px 0 12px 0;
+
+    .header-container {
+      padding: 0;
+
+      &.weekend-mode {
+        margin: 0 0px;
+        padding: 12px;
+      }
+    }
+
+    .header-main-content {
+      margin-bottom: 6px;
+    }
+  }
+}
+
+@media only screen and (max-width: 1023px) {
+
+  .sticky-active {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    border-radius: 0px !important;
+    top: 64px;
+    transition: all 0.3s ease-in-out !important;
+  }
+}

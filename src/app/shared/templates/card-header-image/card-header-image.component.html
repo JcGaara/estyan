@@ -1,0 +1,50 @@
+<div class="card mb-16">
+    <div class="card-header">
+        <div>
+           {{title}}
+        </div>
+
+        <div class="s-20 bold">
+           {{value}}
+        </div>
+        <div>
+            {{description}}
+        </div>
+         <img loading="lazy" src="{{image}}" alt="">
+    </div>
+    <div class="card-body">
+        <div class="flex-sw mb-16"  *ngFor="let item of list index as i" >
+            <div>{{item.label}}</div>
+            <div class="text-right">{{item.value}}</div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="payments == null">
+    <div class="card mb-16">
+        <div class="card-header white">
+            <div>
+                Pago a cuenta
+            </div>
+            <div class="s-20 bold">
+                $ 0.00
+            </div>
+    
+        </div>
+        <div class="card-body">
+    
+            <div>
+                <div class="flex-sw">
+                    <div>
+                        Cupón 1<br>
+                        Vence 5/13/23
+                    </div>
+                    <div>$33.33</div>
+                </div>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+</div>

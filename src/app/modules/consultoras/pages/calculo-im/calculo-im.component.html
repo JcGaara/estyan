@@ -1,0 +1,93 @@
+
+<div class="content-area ggp-v2 view-calculo-im" [ngClass]="{'sticky': isStickyActive}">
+    <div class="scroll-trigger"></div>
+    <div class="header" [ngClass]="{'sticky-active': isStickyActive}">
+      
+      <div class="container" [class.overflowhidden]="this.homeService.step !=0">
+        <div *ngIf="this.backService.showBack" class="link-back mb-24" (click)="onBack()">
+           <img loading="lazy" class="new-icon-header-img" src="../../../../../assets/v2/icons/icon-chevron-left.svg" alt="">  {{ "backLink.title" | translate }}
+      </div>
+        <div class="flex-sw mb-16 sticky-active-hide">
+          <h1 class="s-24 mb-0"> {{'seguimiento.indiceDeMorosidad.textoBotonCalculoIM' | translate }}</h1>
+        </div>
+        <div class="stick-content">
+          <div>
+            <div class="page-title s-16 bold">
+              {{ "seguimiento.indiceDeMorosidad.textoBotonCalculoIM" | translate }}
+            </div>
+          </div>
+          <div class="mb-16 updateAt" *ngIf="this.lastUpdateService.showLastUpdate">
+            <div> {{ 'grupoPersonal.updateAt' | translate }} </div>
+            <div> {{ this.lastUpdateService.lastUpdate}}</div>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  
+    <div class="body">
+      <div class="container">
+
+        <div class="card mb-24 shadows-level-1">
+            <div class="s-16 bold">
+                {{ "seguimiento.indiceMorosidadModal.titleCard" | translate :{campaign: this.campaign} }}
+            </div>
+            <div class="mt-8">
+                <span>{{ "seguimiento.indiceMorosidadModal.period" | translate: {periodo: this.detalleService.detail.periodCampaign} }}</span>
+                <div class="card mb-16 mt-8">
+                    <div class="card-body">
+                        <div class="flex-sw mb-16">
+                            <div>{{ "seguimiento.indiceMorosidadModal.overdueDebts" | translate }}<br>{{ "seguimiento.indiceMorosidadModal.personalGroup" | translate }}</div>
+                            <div class="text-right">{{this.detalleService.detail.currencySymbol}} {{this.detalleService.detail.overdueDebtGp  | number:'1.2-2':this.authService.getLocaleID()}}</div>
+                        </div>
+                        <div class="flex-sw mb-16">
+                            <div>{{ "seguimiento.indiceMorosidadModal.netSale" | translate }}<br>{{ "seguimiento.indiceMorosidadModal.personalGroup" | translate }}</div>
+                            <div class="text-right">{{this.detalleService.detail.currencySymbol}} {{ this.detalleService.detail.netSaleGp | number:'1.2-2':this.authService.getLocaleID() }}</div>
+                        </div>
+                        <hr>
+                        <div class="flex-sw">
+                            <div class="bold">{{ "seguimiento.indiceMorosidadModal.imPercentage" | translate }}</div>
+                            <div class="text-right bold">{{ this.detalleService.detail.im*100 | number:'1.2-2':this.authService.getLocaleID()}}%</div>
+                        </div> 
+                    </div>
+                </div>
+              
+                <div class="mb-12"  *ngIf="this.detalleService.consultant.rank=='40'">
+                    <div class="">
+                        <div class="alert info iconalert mb-20">
+                            <div class="s-14" [innerHTML]="'seguimiento.indiceMorosidadModal.alert' | translate:{campaign:this.campaign}"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-24 shadows-level-1">
+            <div class="s-16 bold mb-8">
+                {{'seguimiento.indiceMorosidadModal.title' | translate}}
+            </div>
+            <div class="mb-16">{{'seguimiento.indiceMorosidadModal.subTitle' |translate   }}</div>
+
+            <div class="card mb-16 mt-8">
+                <div class="card-body">
+                    <div class="mb-16 flex-v"  *ngIf="maxImSano!=''">
+                    <div><div class="oval green"></div></div><span>{{'grupoPersonal.detail.imModal.light.range1' | translate:{maxImSano:maxImSano | number:this.currentNumberFormat:this.authService.getLocaleID()} }}</span>
+                    </div>
+                    <div class="mb-16 flex-v" *ngIf="minImContralado!='' && maxImControlado!=''" >
+                        <div><div class="oval black"></div></div><span>{{'grupoPersonal.detail.imModal.light.range2' | translate:{minImContralado:minImContralado| number:this.currentNumberFormat:this.authService.getLocaleID(), maxImControlado:maxImControlado| number:this.currentNumberFormat:this.authService.getLocaleID()} }}</span>
+                    </div>
+                    <div class="mb-16 flex-v" *ngIf="minImAlto!='' && maxImAlto!=''">
+                        <div><div class="oval yellow"></div></div><span>{{'grupoPersonal.detail.imModal.light.range3' | translate:{minImAlto:minImAlto| number:this.currentNumberFormat:this.authService.getLocaleID(),maxImAlto:maxImAlto| number:this.currentNumberFormat:this.authService.getLocaleID()} }}</span>
+                    </div>
+                    <div class="mb-16 flex-v" *ngIf="minImNoCobro!=''">
+                        <div><div class="oval red"></div></div><span>{{ 'grupoPersonal.detail.imModal.light.range4' | translate:{minImNoCobro:(minImNoCobro | number:this.currentNumberFormat:this.authService.getLocaleID() ) } }}</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+      
+      </div>
+    </div>
+  
+  </div>

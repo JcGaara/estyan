@@ -1,0 +1,146 @@
+.md_logro_meta {
+  &-head {
+    background-color: #D2F5F2;
+    padding-bottom: 0px !important;
+  }
+
+  &-img {
+    height: 264px;
+    overflow: hidden;
+    background-color: #D2F5F2;
+    text-align: center;
+
+    img {
+      width: auto;
+      height: 289px;
+    }
+  }
+
+  &-info {
+    padding: 24px;
+    padding-bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+
+    &-suptitle {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: #77797E;
+    }
+
+    &-title {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      color: #DC582A;
+    }
+
+    &-subtitle1 {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 600;
+    }
+
+    &-subtitle2 {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+  }
+
+  &-btns {
+    padding: 24px 16px;
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.content_print_logro {
+  width: 412px;
+  margin: 0 auto;
+  position: fixed;
+  top: -10000px;
+  left: -10000px;
+
+  .md_logro_meta_print {
+    &-img {
+      height: 327px;
+      overflow: hidden;
+      background-color: #D2F5F2;
+      text-align: center;
+
+      &-woman {
+        padding-top: 5px;
+        width: 348px;
+        height: auto;
+        object-fit: cover;
+      }
+
+      &-man {
+        padding-top: 20px;
+        width: 275px;
+        height: auto;
+        object-fit: cover;
+      }
+    }
+
+    &-info {
+      padding: 48px 24px 60px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+
+      &-suptitle {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 400;
+        color: #77797E;
+      }
+
+      &-title {
+        font-size: 32px;
+        line-height: 40px;
+        font-weight: 600;
+        color: #DC582A;
+      }
+
+      &-subtitle1 {
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 600;
+      }
+
+      &-subtitle2 {
+        font-size: 20px;
+        line-height: 32px;
+        font-weight: 400;
+      }
+    }
+  }
+}
+
+.tooltip_social {
+  padding: 16px;
+  padding-right: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &-item {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &-label {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+  }
+}

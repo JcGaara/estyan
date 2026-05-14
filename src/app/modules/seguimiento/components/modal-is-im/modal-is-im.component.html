@@ -1,0 +1,107 @@
+<div class="modal-header">
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="closeModal()"
+  ></button>
+</div>
+<!-- {{  dataRecibida() | json}} -->
+<div class="modal-body">
+  <h2 class="demi">
+    Índice de
+    <span class="demi"
+      >Morosidad {{ dataRecibida().campanings.displayName }}</span
+    >
+    <!-- {{
+      dataRecibida()?.isProjectionEditable
+        ? ("home.bubbles.meta.title" | translate)
+        : ("home.bubbles.meta.titleDetail" | translate)
+    }} -->
+    <!-- {{ currentCamp()?.displayName.replace("C", "") }} -->
+  </h2>
+  <span class="mb-16 subtitle book"
+    >Es la división de las deudas vencidas con la venta neta de tu Grupo
+    Personal</span
+  >
+  @if (!lastUpdateService.lastUpdate) {
+    <div class="skel-bold" style="--skel-width: 136px"></div>
+  } @else {
+    <span class="update book"
+      >{{ "grupoPersonal.updateAt" | translate }}
+      {{ lastUpdateService.lastUpdate }}</span
+    >
+  }
+
+  <!-- <span class="update book">Actualizado hoy a las 09:30 a.m.</span> -->
+  <div class="cdr">
+    <div class="cdr-header book">
+      {{ "seguimiento.indiceMorosidadModal.period" | translate: {periodo: dataRecibida()?.detail?.periodCampaign} }}
+    </div>
+    <div class="cdr-body">
+      <div>
+        <label for="" class="book">{{ "seguimiento.indiceMorosidadModal.overdueDebts" | translate }} GP</label>
+        <span>{{
+          utils.formatAmount(detalleService.detail.overdueDebtGp)
+        }}</span>
+      </div>
+      <div>
+        <label for="">{{ "seguimiento.indiceMorosidadModal.netSale" | translate }} GP</label>
+        <span>{{ utils.formatAmount(detalleService.detail.netSaleGp) }}</span>
+      </div>
+      <hr />
+      <div>
+        <p class="demi">{{ "seguimiento.indiceMorosidadModal.imPercentage" | translate }}</p>
+        <ynb-badge
+        clase="demi"
+        font="14px"
+          [text]="(detalleService.detail.im * 100 | number : '1.2-2') + '%'"
+          [theme]="badgeTheme"
+        />
+      </div>
+    </div>
+  </div>
+  @if (
+    detalleService.detail.mainStart == 40 ||
+    detalleService.detail.mainStart == 60
+  ) {
+    <div class="notification">
+      <ynb-notification
+        [align]="'flex-start'"
+        icon="triangle"
+        theme="warning"
+        text="<b>¡Plazo de Extendido!</b></br>
+  Tu Grupo Personal puede pagar sus deudas vencidas hasta el <b>término de la C12</b>"
+      />
+    </div>
+  }
+
+  <h3 class="demi">Identifica facilmente tu IM</h3>
+  <span class="mb-16 subtitle"
+    >Los colores incorporados en tu IM te permitirán saber rápidamente cómo
+    vas.</span
+  >
+  <div class="cdr-color">
+    @if(maxImSano!='') {
+      <div>
+        <div class="circle success"></div>
+        {{'grupoPersonal.detail.imModal.light.range1' | translate:{maxImSano: maxImSano | number:this.currentNumberFormat:this.authService.getLocaleID()} }}
+      </div>
+    }
+    @if(minImAlto!='' && maxImAlto!='') {
+      <div>
+        <div class="circle warning"></div>
+        {{'grupoPersonal.detail.imModal.light.range3' | translate:{minImAlto: minImAlto | number:this.currentNumberFormat:this.authService.getLocaleID() ,maxImAlto: maxImAlto | number:this.currentNumberFormat:this.authService.getLocaleID()} }}
+      </div>
+    }
+    @if(minImNoCobro!='') {
+      <div>
+        <div class="circle danger"></div>
+        {{ 'grupoPersonal.detail.imModal.light.range4' | translate:{minImNoCobro: minImNoCobro | number:this.currentNumberFormat:this.authService.getLocaleID() } }}
+      </div>
+    }
+    <!-- <div class="mb-16 flex-v" *ngIf="minImContralado!='' && maxImControlado!=''" >
+        <div><div class="oval black"></div></div><span>{{'grupoPersonal.detail.imModal.light.range2' | translate:{minImContralado:minImContralado| number:this.currentNumberFormat:this.authService.getLocaleID(), maxImControlado:maxImControlado| number:this.currentNumberFormat:this.authService.getLocaleID()} }}</span>
+    </div> -->
+  </div>
+</div>

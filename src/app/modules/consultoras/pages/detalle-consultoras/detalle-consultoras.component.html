@@ -1,0 +1,20 @@
+@let auxListCamp = this.campaginsChunksCompleteervice.getCampaigns$ | async;
+<app-layout-sidebar [inBread]="bread" [inLayout]="'detail'" [inShowSticky]="auxListCamp?.length! > 1">
+
+  <ng-container aside>
+    <app-card-personal-data (onBack)="btnBack()" [inDataDetail]="this.detalleService.detail"
+      [inDataDetailShort]="this.detalleShortService.detail" [inCardName]="cardName"
+      [inLastUpdate]="lastUpdateService.lastUpdateHora" [inShowLastUpdate]="lastUpdateService.showLastUpdate" [inContentPage]="content_page"
+      [inContentPageName]="content_page_with_name" />
+  </ng-container>
+
+  <ng-container main>
+    @if(from) {
+    <app-consultora-detalle [code]="this.code" [name]="this.name" [rank]="this.detalleShortService.detail.main_Start"
+      [statusRank]="this.detalleShortService.detail.main_PaidAs" [from]="from"
+      [detail]="this.detalleShortService.detail" [cardName]="cardName" [inShowTabs]="true"></app-consultora-detalle>
+    }@else {
+    <ynb-skeleton-campaing [type]="'all'" [viewCamp]="false" />
+    }
+  </ng-container>
+</app-layout-sidebar>

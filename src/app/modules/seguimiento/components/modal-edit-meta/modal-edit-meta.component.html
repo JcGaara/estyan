@@ -1,0 +1,340 @@
+<div class="modal-header">
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    (click)="closeModal()"
+  ></button>
+</div>
+
+@if(dataRecibida()){
+<div class="modal-body">
+  <h2 class="demi" [class.s1]="dataRecibida()?.isProjectionEditable">
+    {{
+      dataRecibida()?.isProjectionEditable
+        ? ("home.bubbles.meta.title" | translate)
+        : ("home.bubbles.meta.titleDetail" | translate)
+    }}
+    {{ currentCamp()?.displayName.replace("C", "") }}
+  </h2>
+  <form
+    [formGroup]="formMeta"
+    [ngClass]="{
+      completed: !dataRecibida()?.isProjectionEditable
+    }"
+  >
+    @for (item of dataForm(); track item.id; let i = $index) {
+    <div class="fila">
+      <div [ngClass]="{ vcenter: item.span == '' }">
+        <label [for]="item.name">{{ item.label | translate }}</label>
+        @if(item.span != '') {
+        <span>{{
+          (item.span | translate) + (previusCamp()?.displayName ?? "")
+        }}</span>
+        }
+      </div>
+      @if(!dataRecibida()?.isProjectionEditable) {
+      <div
+        class="counter"
+        [class.metacumplida]="
+          dataRecibida()?.GoalCompleted ||
+          dataRecibida()?.week !== semana_edicion
+        "
+      >
+        <span></span><span>{{ this.dataRecibida()[item.name] }}</span
+        ><span></span>
+      </div>
+      }@else {
+      <div class="counter">
+        <button (click)="decrement(item.name)">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+            fill="#1f1f1f"
+          >
+            <path d="M200-440v-80h560v80H200Z" />
+          </svg>
+        </button>
+        <div class="slot-machine-wrapper">
+          <input
+            [id]="item.name"
+            (keypress)="onKeyPress($event)"
+            (input)="onInput($event, item.name)"
+            (blur)="onBlur($event, item.name)"
+            [formControlName]="item.name"
+            type="text"
+            noLetters
+            [class.spinning-increment]="
+              spinningInputs()[item.name] === 'increment'
+            "
+            [class.spinning-decrement]="
+              spinningInputs()[item.name] === 'decrement'
+            "
+          />
+        </div>
+        <button (click)="increment(item.name)">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+            fill="#1f1f1f"
+          >
+            <path
+              d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"
+            />
+          </svg>
+        </button>
+      </div>
+      }
+    </div>
+    }
+    <!-- VENTA PÚBLICA -->
+    <div class="fila">
+      <div>
+        <label class="book gray" for="average">{{
+          "home.bubbles.meta.ventaPublica" | translate
+        }}</label>
+        <span class="line-one"
+          >{{ "home.bubbles.meta.promedio" | translate }}
+          <app-icon
+            class="head-info-title-activa-icon"
+            name="icon-ask-dark"
+            color="#606269"
+            [size]="14"
+            [ngbTooltip]="publicSale"
+            tooltipClass="tooltip_meta_ref"
+            triggers="click"
+            placement="top"
+          ></app-icon
+        ></span>
+      </div>
+      @if(!dataRecibida()?.isProjectionEditable) {
+      <div
+        class="counter"
+        [class.metacumplida]="
+          dataRecibida()?.GoalCompleted ||
+          dataRecibida()?.week !== semana_edicion
+        "
+      >
+        <span class="currency-symbol" class="book"></span
+        ><span class="book">{{ this.formMeta.get("average")?.value }}</span
+        ><span></span>
+      </div>
+      }@else {
+      <div>
+        <div class="counter line">
+          <div class="slot-machine-wrapper">
+            <input
+              required
+              id="average"
+              class="fw-normal book"
+              maxlength="10"
+              formControlName="average"
+              style="width: 100%;"
+              [value]="formMeta.get('average')"
+              type="text"
+              noLetters
+              (change)="onInputRemoveDecimals($event)"
+              />
+          </div>
+        </div>
+        @if(validate()) {
+        <div class="validate">
+          {{ "home.bubbles.meta.montoValidate" | translate }}
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </form>
+  <!-- CDR VENTA PROYECTADA -->
+  <div
+    class="venta-proyectada"
+    [ngClass]="{
+      completed: missing
+    }"
+  >
+    <div class="venta-proyectada-header">
+      <label for="">{{
+        missing
+          ? ("home.bubbles.meta.ventaLograda" | translate)
+          : ("home.bubbles.meta.ventaProyectada" | translate)
+      }}</label>
+      <div class="book f-16">
+        {{ dataRecibida()?.symbol }}
+        <span class="amount">{{
+              utils.formatAmount(dataRecibida().projectedSale, false)
+            }}
+        </span>
+      </div>
+    </div>
+    <div class="venta-proyectada-body">
+      @if(!dataRecibida()?.assistant && !dataRecibida()?.staff) {
+      <div>
+        <div class="venta">
+          <label class="me-2">{{ "home.bubbles.meta.ganancia" | translate }}: </label>
+
+          <span class="amount">
+            <b class="f-16">{{ utils.formatAmount(calcEstimatedProfit()) }}</b>
+            <app-icon
+              style="align-self: center; margin-left: 6px;"
+              class="head-info-title-activa-icon"
+              name="icon-ask-dark"
+              color="#1C1F28"
+              [size]="14"
+              [ngbTooltip]="gananciaEstimada"
+              tooltipClass="tooltip_meta_ref"
+              triggers="click"
+              placement="top"
+              container="body"
+            />
+          </span>
+        </div>
+      </div>
+      }
+      <label for=""
+        >{{ "home.bubbles.meta.activas" | translate }}:
+        <strong>
+            {{ dataRecibida().actives || activas }}
+            </strong
+        ></label
+      >
+    </div>
+    @if(missing) {
+    <img src="/bolsa-dinero-done.png" alt="" />
+    } @else {
+    <img src="/3D-moneybag-ventaactualGP.png" alt="" />
+    }
+  </div>
+  <!-- NOTIFICACIONES -->
+  @if(!dataRecibida().isProjectionEditable && missing) {
+  <h4>¡Excelente! Ahora enfócate en estos puntos extra para tu campaña:</h4>
+  }
+  <div class="content-notifications">
+    <!-- HONORARIOS -->
+    <ynb-notification
+      [goal]="!dataRecibida().isProjectionEditable && missing"
+      [icon]="
+        dataRecibida().projectedSale < dataRecibida()?.mrm
+          ? 'facesad'
+          : 'facehappy'
+      "
+      [theme]="
+        dataRecibida().projectedSale < dataRecibida()?.mrm
+          ? 'danger'
+          : 'success'
+      "
+      text="Venta para cobro de honorarios: <b>{{
+        utils.formatAmount(dataRecibida()?.mrm)
+      }}</b>"
+    ></ynb-notification>
+
+    <!-- BONO -->
+    <ynb-notification
+      [goal]="!dataRecibida().isProjectionEditable && missing"
+      [icon]="
+        dataRecibida()?.projectedSale >= dataRecibida().campaignGoal &&
+        dataRecibida()?.quadrantFirstOrders <=
+          this.formMeta.get('firstOrders')?.value
+          ? dataRecibida()?.quadrantBonusExtra != 0 &&
+            dataRecibida()?.quadrantFirstOrders ==
+              this.formMeta.get('firstOrders')?.value
+            ? 'facesad'
+            : 'facehappy'
+          : 'facesad'
+      "
+      [theme]="
+        dataRecibida()?.projectedSale >= dataRecibida().campaignGoal &&
+        dataRecibida()?.quadrantFirstOrders <=
+          this.formMeta.get('firstOrders')?.value
+          ? dataRecibida()?.quadrantBonusExtra != 0 &&
+            dataRecibida()?.quadrantFirstOrders ==
+              this.formMeta.get('firstOrders')?.value
+            ? 'danger'
+            : 'success'
+          : 'danger'
+      "
+      [text]="dataRecibida()?.quadrantBonusExtra != 0 &&
+        (dataRecibida()?.projectedSale >= dataRecibida().campaignGoal &&
+        dataRecibida()?.quadrantFirstOrders <=
+          this.formMeta.get('firstOrders')?.value)
+          ? `Bono Extra cuadrante A ${
+        utils.formatAmount(dataRecibida()?.quadrantBonusExtra)
+      }: <b>${ dataRecibida()?.quadrantFirstOrders + 1 } PPED</b>`: `Meta Cuadrante A y bono de ${
+        utils.formatAmount(dataRecibida()?.quadrantBonus)
+      }: <b>${ dataRecibida()?.quadrantFirstOrders } PPED</b>`
+      "
+    ></ynb-notification>
+
+    <!-- SUEÑO PAR -->
+     @if(showAlertSaleDream()) {
+       <ynb-notification
+         [goal]="!dataRecibida().isProjectionEditable && missing"
+         [icon]="
+           dataRecibida().projectedSale > dataRecibida()?.dreamGoal
+             ? 'facehappy'
+             : 'facesad'
+         "
+         [theme]="
+           dataRecibida().projectedSale > dataRecibida()?.dreamGoal
+             ? 'success'
+             : 'danger'
+         "
+         text="Meta de venta Sueño PAR+: <b>{{
+           utils.formatAmount(dataRecibida()?.dreamGoal)
+         }}</b>"
+       ></ynb-notification>
+     }
+  </div>
+  <!-- BOTONES -->
+  <div class="content-buttons">
+    @if(dataRecibida().isProjectionEditable) {
+    <ynb-button-round
+      [text]="'home.bubbles.meta.btnReiniciar' | translate"
+      type="orange-border"
+      [full]="true"
+      (accion)="btnReboot()"
+      [inDisabled]="disabledReboot()"
+    />
+    <ynb-button-round
+      [text]="'home.bubbles.meta.btnGuardar' | translate"
+      type="orange"
+      [full]="true"
+      (accion)="saveMeta()"
+      [inDisabled]="!!this.dataRecibida()?.projectionUpdateDate && (disabledSave() || this.validate())"
+      [loading]="loadingSave()"
+      />
+    } @if(!dataRecibida().isProjectionEditable && !missing) {
+    <ynb-button-round
+      [text]="'home.bubbles.meta.btnEntendido' | translate"
+      type="orange"
+      [full]="true"
+      (accion)="closeModal()"
+    />
+    } @if(!dataRecibida().isProjectionEditable && missing) {
+    <ynb-button-round
+      [text]="'home.bubbles.meta.btnLogro' | translate"
+      type="orange"
+      [full]="true"
+      iconName="cup"
+      (accion)="btnLogro()"
+    />
+    }
+  </div>
+</div>
+}
+
+<ng-template #publicSale>
+  <section class="tooltip-meta">
+    <p class="tooltip-meta-content">
+      {{ "home.bubbles.meta.tooltip" | translate }}.
+    </p>
+  </section>
+</ng-template>
+
+<ng-template #gananciaEstimada>
+  <section class="tooltip-meta">
+    <p class="tooltip-meta-content">
+      {{ "home.bubbles.meta.tooltipGanancia" | translate : {percentage: percentageTooltip()} }}
+    </p>
+  </section>
+</ng-template>

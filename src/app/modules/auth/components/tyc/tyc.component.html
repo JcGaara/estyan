@@ -1,0 +1,20 @@
+<div class="modalTerminos">
+    <div class="contenedorModal">
+        <div class="contenedorModal-content">
+            <span class="contenedorModal-img"> 
+                 <img loading="lazy" class="contenedorModal-imgSvg" (click)="rejecting()" src="../../../../../assets/v2/images/close-icon.svg" alt=""/>
+            </span>
+            <h6 class="bold center">{{ 'tyc.title' | translate }}</h6>
+           
+            <div class="contenedorModal-text">
+               
+               <div [innerHTML]="serviceAuth.termsText"></div>
+
+            </div>
+
+            <button class="btn primary medium separ" (click)="acceptTerminos()">{{ 'tyc.labelAccept' | translate }}</button>
+            <button class="btn link-button large" (click)="rejecting()">{{ 'tyc.labelReject' | translate }}</button>
+
+        </div>
+    </div>
+</div>

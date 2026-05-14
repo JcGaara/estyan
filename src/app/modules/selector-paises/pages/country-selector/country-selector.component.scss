@@ -1,0 +1,60 @@
+
+.login-wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+.login-wrap .content{
+    flex:1;
+}
+
+header .brand img {
+    width: 120px;
+}
+
+header  .top-bar .container {
+    display: flex;
+    justify-content: center;
+}
+
+.login-container{
+    padding: 64px 0;
+}
+
+.centerRc{
+    
+    display: grid;
+    justify-content: center;
+
+}
+
+.banner img{
+    width: 100%;
+}
+
+.flags div {
+    margin-bottom: 8px;
+}
+
+.flags div img {
+    margin-right: 12px;
+}
+.flags a {
+    color: #1C1F28;
+}
+
+.flags .flag {
+    padding: 24px 16px;
+    background: #f3f3f3;
+    border-radius: 16px;
+}
+
+
+.link a:hover,
+.link a {
+    color:#DC582A;
+    text-decoration: underline;
+    font-family: 'Maison Neue Demi', arial;
+}
+
+
